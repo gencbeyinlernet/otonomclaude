@@ -110,8 +110,10 @@ Tahmini tutar ≈ 105.000 TL (kargo hariç; Jetson 31.137,60 TL/adet OpenZeka, V
 
 **Sonradan sipariş edildi:** Hobbywing UBEC 5A ×2, 16 AWG siyah kablo ×2. **Takımda var:** microSD 128 GB, DP kablosu/adaptör, micro USB kablo ×3, pin header ×3.
 
-**Zorunlu eksik kalmadı.**
+**Tek eksik:** 5 A bıçak sigorta ×4 (Jetson hattı, 2 takılı + 2 yedek). Jetson ayrı güç kaynağı istemez: bataryadan doğrudan, 15 A sigorta → ana şalter → XT60 Y → 5 A sigorta → 5,5 × 2,5 mm DC jak (giriş 9–20 V, en fazla 4,2 A; 3S 10,5–12,6 V aralıkta).
 
-**Önerilen:** ProFuse 2200 ×2 (toplam 4) · Arducam ×1 yedek · 5 A bıçak sigorta ×2.
+**Önerilen:** ProFuse 2200 ×2 (toplam 4) · Arducam ×1 yedek.
+
+Word: [Alinan_Urunler_Son_Hali.docx](Alinan_Urunler_Son_Hali.docx)
 
 **İptal/iade:** MG995 ×4, 12 V 107 RPM motor ×4, TB6612 ×4 (VNH5019 alındı).
