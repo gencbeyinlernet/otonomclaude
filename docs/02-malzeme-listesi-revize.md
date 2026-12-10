@@ -42,32 +42,29 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 
 **Genişlik 20 cm'yi aşarsa:** 1) enkodersiz motor, 2) dar teker/kısa kaplin, 3) 3B baskı yeni arka motor braketi.
 
-## 3. Son liste
+## 3. Son liste (takımın kesinleştirdiği hâl)
 
-| # | Malzeme | Adet | Birim ₺ | Tutar ₺ | Not |
-|---|---|---|---|---|---|
-| 1 | Hiwonder Ackermann şasi | 2 | 18.000,00 | 36.000,00 | **ALINDI** (taslak fiyatı) |
-| 2 | NVIDIA Jetson Orin Nano Super 8 GB Developer Kit | 2 | 36.540,00 | 73.080,00 | Fan ve 19 V adaptör kitte |
-| 3 | 128 GB A2 microSD | 4 | 500,00 | 2.000,00 | Araç başı 1 + 1 yedek (yarış imajı kopyası); bütçe payı |
-| 4 | Arducam 1080P düşük ışık USB kamera (B0200, IMX291, 100°) – Samm | 3 | 4.090,58 | 12.271,74 | Araç başı 1 + 1 yedek; mikrofon kullanılmayacak |
-| 5 | JGB37-520 12 V **1:30 (≈ 333 RPM), enkodersiz** | 6 | 415,75 | 2.494,50 | Araç başı 2 + 2 yedek |
-| 6 | Hiwonder LD-1501MG servo (yedek) | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
-| 7 | Raspberry Pi Pico (**W olmayan**) | 3 | 1.500,00 | 4.500,00 | Araç başı 1 + 1 yedek; üst sınır |
-| 8 | Cytron MDD10A motor sürücü (veya eşdeğeri: 12 V, kanal başı ≥ 5 A, 3,3 V lojik) | 2 | 4.500,00 | 9.000,00 | Üst sınır |
-| 9 | Akıllı Li-Po şarj cihazı + 3S batarya seti | 1 | 12.000,00 | 12.000,00 | Balanslı şarj |
-| 10 | Ek 3S Li-Po 2200–3000 mAh, XT60, ≥ 25C | 3 | 2.000,00 | 6.000,00 | Toplam ≥ 4 batarya; bütçe payı |
-| 11 | DC-DC: Jetson için **19 V ≥ 60 W step-up** + servo için **6 V ≥ 5 A UBEC** | 2 | 5.500,00 | 11.000,00 | Servo asla doğrudan 3S'e bağlanmaz |
-| 12 | Ana güç anahtarı / acil durdurma + sigorta | 2 | 3.500,00 | 7.000,00 | Her araçta bağımsız |
-| 13 | Montaj seti: XT60, 14–16 AWG kablo, sigorta yuvası, 5,5 × 2,5 mm DC fiş, 3,3→5 V seviye dönüştürücü, USB kabloları, vida/aralayıcı | 1 | 7.000,00 | 7.000,00 | İki araca yeter |
-| 14 | Başlatma butonu + hazır LED'i | 2 | 500,00 | 1.000,00 | Bütçe payı; buton = 50 puan |
-| 15 | Yedek/dar tekerlek seti | 1 | 4.500,00 | 4.500,00 | **Şasi ölçüldükten sonra al** |
-| 16 | Dijital multimetre | 1 | 4.000,00 | 4.000,00 | Ortak |
-| 17 | Ayarlı havya + lehim teli + pens seti | 1 | 2.500,00 | 2.500,00 | Bütçe payı (istasyon yerine) |
-| 18 | Test parkuru, trafik işareti, çizgi seti | 1 | 15.000,00 | 15.000,00 | Ortak |
-| 19 | Kablolu USB gamepad + Li-Po güvenlik çantası | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
-| | **TAHMİNİ GENEL TOPLAM** | | | **212.346,24** | 220.000'e **7.653,76** pay |
+| # | Malzeme | Adet | Tutar ₺ | Siparişte yazılacak net özellik |
+|---|---|---|---|---|
+| 1 | Hiwonder Ackermann şasi | 2 | 36.000,00 | **ALINDI** |
+| 2 | Jetson Orin Nano Super 8 GB Developer Kit | 2 | 73.080,00 | Fan ve 19 V adaptör kitte |
+| 3 | NVMe SSD 500/512 GB | 2 | 6.000,00 | M.2 2280, PCIe NVMe (SATA değil) |
+| 4 | Arducam IMX291 USB kamera | 3 | 12.271,74 | B0200, 100°; biri yedek; mikrofon kullanılmayacak |
+| 5 | Enkodersiz motor | 6 | 2.494,50 | **JGB37-520, 12 V, 1:30 (≈ 333 RPM), enkodersiz**, 6 mm D mil |
+| 6 | Yedek servo | 1 | 1.500,00 | **Hiwonder LD-1501MG** (şasidekiyle aynı) |
+| 7 | Raspberry Pi Pico | 3 | 4.500,00 | **W olmayan**; biri yedek |
+| 8 | Çift kanallı motor sürücü | 2 | 9.000,00 | **Cytron MDD10A** veya eşdeğeri: 12 V, kanal başı ≥ 5 A, 3,3 V lojik |
+| 9 | Batarya + balanslı şarj sistemi | 4 batarya + şarj | 24.000,00 | **3S Li-Po 2200–3000 mAh, XT60, ≥ 25C** + balanslı Li-Po şarj cihazı |
+| 10 | Orin güç dönüştürücü + servo BEC + dağıtım | 2 set | 11.000,00 | **19 V ≥ 60 W step-up** (Jetson) + **6 V ≥ 5 A UBEC** (servo) |
+| 11 | Ana şalter, motor acil durdurma, sigorta | 2 set | 7.000,00 | |
+| 12 | Kablo, konnektör, braket, montaj | İki araçlık | 7.000,00 | XT60, 14–16 AWG, 5,5 × 2,5 mm DC fiş, **3,3→5 V seviye dönüştürücü**, USB kablolar |
+| 13 | Başlatma butonu + hazır LED'i | 2 set | 1.000,00 | Acil durdurmadan ayrı |
+| 14 | Yedek tekerlek seti | 1 set | 4.500,00 | **Şasi ölçüldükten sonra al** |
+| 15 | Test pisti, tabelalar, görev objeleri | 1 set | 15.000,00 | |
+| | **TOPLAM** | | **214.346,24** | 220.000'e **5.653,76** pay |
 
-- Şasi hariç verilecek yeni sipariş: **176.346,24 ₺**.
+**Listede olmayan, okulda yoksa gerekenler:** multimetre, havya seti, Li-Po güvenlik çantası, 3D yazıcı erişimi, Jetson ilk kurulumu için 1 adet 64–128 GB microSD.
+Okulda multimetre/havya yoksa: batarya satırı 18.000 ₺'ye (1 şarj seti + 3 ek batarya) indirilerek bütçe korunur.
 
 ## 4. Jetson için kesilenler (Pi 5 listesine göre)
 
