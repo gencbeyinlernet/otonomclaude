@@ -69,11 +69,11 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 | 5 | JGB37-520 12 V **1:30 (≈ 333 RPM), enkodersiz** | 6 | 415,75 | 2.494,50 | Araç başı 2 + 2 yedek; aynı gövde, şasiye uyması beklenir (gelince dene) |
 | 6 | Yedek LD-1501MG servo | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
 | 7 | Raspberry Pi Pico (**W olmayan**) | 3 | 1.500,00 | 4.500,00 | Araç başı 1 + 1 yedek; üst sınır |
-| 8 | Çift kanallı DC motor sürücüsü (≥ 5 A sürekli/kanal) | 2 | 4.500,00 | 9.000,00 | İki araç birbirinin yedeği |
-| 9 | Akıllı şarj cihazı + korumalı 3S batarya seti | 2 | 12.000,00 | 24.000,00 | Toplam en az 4 batarya, 2 şarj cihazı |
-| 10 | DC-DC: Pi 5 için 5 V 5 A + servo için ayrı BEC (≥ 3 A) | 2 | 5.500,00 | 11.000,00 | Servo voltajını etiketinden kontrol et |
+| 8 | Cytron MDD10A çift kanallı motor sürücü (veya eşdeğeri: 12 V, kanal başı ≥ 5 A sürekli, 3,3 V lojik uyumlu) | 3 | 4.500,00 | 13.500,00 | Araç başı 1 + 1 yedek; üst sınır |
+| 9 | 3S Li-Po 2200–3000 mAh (XT60, ≥ 25C) + dengeli (balans) Li-Po şarj cihazı | 2 set | 12.000,00 | 24.000,00 | Toplam en az 4 batarya, 2 şarj cihazı |
+| 10 | DC-DC: Pi 5 için 5,1 V 5 A step-down + servo için **6 V** ≥ 5 A UBEC | 2 | 5.500,00 | 11.000,00 | Servo asla doğrudan 3S'e bağlanmaz |
 | 11 | Acil durdurma, sigorta, güvenlik seti | 2 | 3.500,00 | 7.000,00 | Her araçta bağımsız |
-| 12 | Montaj, konnektör, kablo seti | 1 | 7.000,00 | 7.000,00 | İki araca yeter |
+| 12 | Montaj seti: XT60, 14–16 AWG silikon kablo, sigorta yuvası, 3,3→5 V seviye dönüştürücü (servo sinyali), Pico USB kablosu, aralayıcı/vida | 1 | 7.000,00 | 7.000,00 | İki araca yeter |
 | 13 | Başlatma butonu + hazır LED'i (acil durdurmadan ayrı) | 2 | 500,00 | 1.000,00 | Bütçe payı; buton = 50 puan |
 | 14 | Yedek / dar tekerlek + mekanik bağlantı seti | 1 | 4.500,00 | 4.500,00 | Genişlik aşarsa dar teker |
 | 15 | Elektronik laboratuvar güç kaynağı | 1 | 10.000,00 | 10.000,00 | Ortak |
@@ -82,9 +82,9 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 | 18 | 3D yazıcı + filament | 1 | 28.000,00 | 28.000,00 | Kamera direği, gerekirse motor braketi |
 | 19 | Test parkuru, trafik işareti, çizgi seti | 1 | 15.000,00 | 15.000,00 | Ortak |
 | 20 | Kablolu USB gamepad + Li-Po güvenlik çantası | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
-| | **TAHMİNİ GENEL TOPLAM** | | | **208.766,24** | 220.000'e **11.233,76** pay |
+| | **TAHMİNİ GENEL TOPLAM** | | | **213.266,24** | 220.000'e **6.733,76** pay |
 
-- Şasi hariç verilecek yeni sipariş: **172.766,24 ₺**.
+- Şasi hariç verilecek yeni sipariş: **177.266,24 ₺**.
 - Okulda varsa 15–18. satırlar düşülür: **51.000 ₺** tasarruf.
 
 ## 4. Siparişten önce
@@ -96,7 +96,26 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 5. Resmî kanala yazılı sor: "Raspberry Pi'nin dahili Wi-Fi/Bluetooth'u yazılımla tamamen kapatılmışsa uygun mudur?"
 6. **Önce şasi gelsin ve ölçülsün.** Genişlik sorunu varsa tekerlek/braket kalemleri ona göre seçilir.
 
-## 5. Kurulum notları
+## 5. Bağlantı şeması (uyum kontrolü)
+
+```
+3S Li-Po (11,1–12,6 V) ─ XT60 ─ Sigorta ─ Ana anahtar/acil durdurma
+   ├─> Motor sürücü (MDD10A, 5–30 V) ─> 2 × JGB37-520 12 V
+   ├─> 5,1 V 5 A step-down ─> Raspberry Pi 5 (GPIO 5 V)
+   └─> 6 V UBEC ─> LD-1501MG servo (+/−)
+
+Raspberry Pi 5
+   ├─ USB ─> Arducam IMX291 kamera (UVC)
+   ├─ USB ─> Pico (seri haberleşme + Pico'nun beslemesi)
+   └─ GPIO ─> Başlat butonu, hazır LED'i
+
+Pico (3,3 V lojik)
+   ├─ PWM + DIR × 2 ─> MDD10A (3,3 V uyumlu)
+   └─ PWM ─> seviye dönüştürücü ─> servo sinyali
+Tüm GND'ler ortak.
+```
+
+## 6. Kurulum notları
 
 - Pi 5'i 5 V 5 A DC-DC ile besle. GPIO'dan beslenirse `config.txt` içine `usb_max_current_enable=1` ekle.
 - Yarışma imajında `dtoverlay=disable-wifi` ve `dtoverlay=disable-bt`.
