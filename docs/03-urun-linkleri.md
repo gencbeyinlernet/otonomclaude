@@ -102,3 +102,26 @@ _Link yok – zemin, bant, baskı ve kutular yerelden_
 - **SkyRC B6AC V2:** Amazon TR'de stokta yok → SkyRC iMAX B6 V2 + 12 V 5 A adaptör.
 - **XT60 1→3 kablo:** Bulunamadı → araç başına 2 adet 1→2 Y kablo.
 - **Step-up:** Giriş aralığı 9/10–16 V olmalı (3S: 10,5–12,6 V). Sipariş öncesi sayfada kontrol edilmeli.
+
+## Sipariş durumu (10.12.2026)
+
+**Sipariş edildi:** Jetson ×2, Pico ×3, WD SN580 ×2, Arducam ×2, JGB37-520 320 RPM ×6, ProFuse 2200 ×2, XT60 Y ×6, KCD1 ×6, sigorta yuvası ×6, 15 A sigorta ×6, 52'li konnektör seti ×2, 16 AWG kırmızı ×4, DC jak ×4, seviye dönüştürücü ×5, WD16H-P0 ×4, M3 aralayıcı seti, M3 vida seti.
+Ayrıca: MG995 ×4, 107 RPM motor ×4, TB6612FNG ×4.
+
+**Eksik – mutlaka:**
+- SkyRC iMAX B6 V2 şarj cihazı + 12 V 5 A adaptör ×1
+- Hobbywing UBEC 5A V2-Air ×2 (servo 6 V)
+- Micro USB kablo 30 cm ×3 (Pico ↔ Jetson)
+- Dişi-dişi jumper 40'lı ×2
+- 16 AWG siyah silikon kablo ×2 m
+- Erkek pin header 1×40 ×3 (Pico başlıksızsa)
+
+**Eksik – şiddetle önerilen:**
+- Pololu Dual VNH5019 ×2 (TB6612 yerine)
+- ProFuse 2200 mAh 40C ×2 (toplam 4)
+- Arducam B0200 ×1 (yedek)
+- 5 A bıçak sigorta (Jetson hattı)
+
+**Gerek kalmadı:** 19 V step-up (Jetson 3S'ten doğrudan), LA38 acil stop (fazla KCD1 anahtar motor kesme anahtarı olur).
+
+**İptal/iade edilmeli:** MG995 ×4, 12 V 107 RPM motor ×4 (şartnameye göre yedek parça aynı tip olmalı; bu ikisi kullanılmayacak).

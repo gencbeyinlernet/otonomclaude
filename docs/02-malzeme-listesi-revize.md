@@ -21,7 +21,7 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 |---|---|
 | Kutudan çıkanlar | Modül + taşıyıcı kart, soğutucu fan, 19 V adaptör, Wi-Fi/BT kartı |
 | Depolama | Kitte depolama yok → 500 GB NVMe SSD (listede); ilk kurulum için 128 GB microSD |
-| Araçta besleme | 3S → **19 V sabit çıkışlı step-up (≥ 60 W)** → 5,5 × 2,5 mm DC jak (orijinal adaptörle aynı voltaj) |
+| Araçta besleme | 3S → **ayrı sigorta** → 5,5 × 2,5 mm DC jak. Taşıyıcı kartın DC girişi **9–20 V** (NVIDIA forumundaki kart spesifikasyonu alıntıları); 3S (10,5–12,6 V) doğrudan uygun. 19 V step-up yalnızca testte voltaj düşüşünden reset olursa eklenir. |
 | Masada besleme | Kitin kendi 19 V adaptörü (laboratuvar güç kaynağına gerek kalmaz) |
 | Yarışma | Wi-Fi/BT kartı sökülür; program açılışta otomatik başlar (systemd) |
 | Kamera / Pico | Jetson USB portlarına bağlanır |
@@ -82,8 +82,8 @@ Okulda multimetre/havya yoksa: batarya satırı 18.000 ₺'ye (1 şarj seti + 3 
 
 ```
 3S Li-Po (11,1–12,6 V) ─ XT60 ─ Sigorta ─ Ana anahtar/acil durdurma
-   ├─> Motor sürücü (MDD10A, 5–30 V) ─> 2 × JGB37-520 12 V
-   ├─> 19 V step-up ─> Jetson Orin Nano (DC jak 5,5 × 2,5 mm)
+   ├─> Motor sürücü (VNH5019; yoksa motor başına 1 TB6612, kanallar paralel) ─> 2 × JGB37-520 12 V
+   ├─> 5 A sigorta ─> Jetson Orin Nano (DC jak 5,5 × 2,5 mm, giriş 9–20 V)
    └─> 6 V UBEC ─> LD-1501MG servo (+/−)
 
 Jetson Orin Nano
@@ -92,7 +92,7 @@ Jetson Orin Nano
    └─ GPIO (3,3 V) ─> Başlat butonu, hazır LED'i
 
 Pico (3,3 V lojik)
-   ├─ PWM + DIR × 2 ─> MDD10A (3,3 V uyumlu)
+   ├─ PWM + yön pinleri ─> motor sürücü (3,3 V uyumlu)
    └─ PWM ─> seviye dönüştürücü ─> servo sinyali
 Tüm GND'ler ortak.
 ```
@@ -102,7 +102,7 @@ Tüm GND'ler ortak.
 1. Kamera: Samm sayfasında görüş açısı (100°), stok ve fiyatı kontrol et. Mikrofonu kullanma; gerekirse sök.
 2. Motor sürücüsünün akımı, JGB37-520'nin kilitlenme akımından yüksek olmalı.
 3. Şarj setinin içeriğini (batarya adedi, şarj cihazı) yazılı al. Konnektörler XT60 olsun.
-4. 19 V step-up en az 60 W olmalı (Jetson MAXN SUPER modunda ≈ 25 W çeker).
+4. Jetson 3S'ten doğrudan beslenir (DC giriş 9–20 V). Batarya hücre başına 3,5 V'un altına indirilmez.
 5. **Dar tekerleği şasi gelip ölçülmeden alma.**
 
 ## 7. Kurulum notları
