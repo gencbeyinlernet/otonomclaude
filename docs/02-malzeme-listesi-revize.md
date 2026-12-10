@@ -20,7 +20,7 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 | Konu | Uygulama |
 |---|---|
 | Kutudan çıkanlar | Modül + taşıyıcı kart, soğutucu fan, 19 V adaptör, Wi-Fi/BT kartı |
-| Depolama | Kitte depolama yok → 128 GB A2 microSD (NVMe sonradan eklenebilir) |
+| Depolama | Kitte depolama yok → 500 GB NVMe SSD (listede); ilk kurulum için 128 GB microSD |
 | Araçta besleme | 3S → **19 V sabit çıkışlı step-up (≥ 60 W)** → 5,5 × 2,5 mm DC jak (orijinal adaptörle aynı voltaj) |
 | Masada besleme | Kitin kendi 19 V adaptörü (laboratuvar güç kaynağına gerek kalmaz) |
 | Yarışma | Wi-Fi/BT kartı sökülür; program açılışta otomatik başlar (systemd) |
@@ -44,23 +44,23 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 
 ## 3. Son liste (takımın kesinleştirdiği hâl)
 
-| # | Malzeme | Adet | Tutar ₺ | Siparişte yazılacak net özellik |
+| # | Ürün adı / marka / model | Adet | Tutar ₺ | Not |
 |---|---|---|---|---|
-| 1 | Hiwonder Ackermann şasi | 2 | 36.000,00 | **ALINDI** |
-| 2 | Jetson Orin Nano Super 8 GB Developer Kit | 2 | 73.080,00 | Fan ve 19 V adaptör kitte |
-| 3 | NVMe SSD 500/512 GB | 2 | 6.000,00 | M.2 2280, PCIe NVMe (SATA değil) |
-| 4 | Arducam IMX291 USB kamera | 3 | 12.271,74 | B0200, 100°; biri yedek; mikrofon kullanılmayacak |
-| 5 | Enkodersiz motor | 6 | 2.494,50 | **JGB37-520, 12 V, 1:30 (≈ 333 RPM), enkodersiz**, 6 mm D mil |
-| 6 | Yedek servo | 1 | 1.500,00 | **Hiwonder LD-1501MG** (şasidekiyle aynı) |
-| 7 | Raspberry Pi Pico | 3 | 4.500,00 | **W olmayan**; biri yedek |
-| 8 | Çift kanallı motor sürücü | 2 | 9.000,00 | **Cytron MDD10A** veya eşdeğeri: 12 V, kanal başı ≥ 5 A, 3,3 V lojik |
-| 9 | Batarya + balanslı şarj sistemi | 4 batarya + şarj | 24.000,00 | **3S Li-Po 2200–3000 mAh, XT60, ≥ 25C** + balanslı Li-Po şarj cihazı |
-| 10 | Orin güç dönüştürücü + servo BEC + dağıtım | 2 set | 11.000,00 | **19 V ≥ 60 W step-up** (Jetson) + **6 V ≥ 5 A UBEC** (servo) |
-| 11 | Ana şalter, motor acil durdurma, sigorta | 2 set | 7.000,00 | |
-| 12 | Kablo, konnektör, braket, montaj | İki araçlık | 7.000,00 | XT60, 14–16 AWG, 5,5 × 2,5 mm DC fiş, **3,3→5 V seviye dönüştürücü**, USB kablolar |
-| 13 | Başlatma butonu + hazır LED'i | 2 set | 1.000,00 | Acil durdurmadan ayrı |
-| 14 | Yedek tekerlek seti | 1 set | 4.500,00 | **Şasi ölçüldükten sonra al** |
-| 15 | Test pisti, tabelalar, görev objeleri | 1 set | 15.000,00 | |
+| 1 | **Hiwonder Ackermann Steering Chassis** (metal; LD-1501MG servo + JGB37-520 motorlu) | 2 | 36.000,00 | **ALINDI** |
+| 2 | **NVIDIA Jetson Orin Nano Super Developer Kit 8 GB** – parça no **945-13766-0005-000** | 2 | 73.080,00 | Fan + 19 V adaptör kutuda |
+| 3 | **M.2 2280 PCIe NVMe SSD 500 GB** – örn. Samsung 980 (MZ-V8V500BW) / WD Blue SN580 (WDS500G3B0E) | 2 | 6.000,00 | SATA M.2 alınmaz |
+| 4 | **Arducam 1080P Low Light Wide Angle USB Camera** – **B0200**, Sony IMX291, 100°, UVC (Samm MP02535) | 3 | 12.271,74 | Biri yedek; mikrofon kullanılmaz |
+| 5 | **JGB37-520 redüktörlü DC motor, 12 V, 1:30 (≈ 333 RPM), enkodersiz**, 6 mm D mil | 6 | 2.494,50 | 4 + 2 yedek |
+| 6 | **Hiwonder LD-1501MG** dijital servo, 17 kg·cm, metal dişli | 1 | 1.500,00 | Şasidekiyle aynı |
+| 7 | **Raspberry Pi Pico H** (RP2040, pin başlıklı) – ürün kodu **SC0917** | 3 | 4.500,00 | Pico W / WH değil; biri yedek |
+| 8 | **Cytron MDD10A Rev2.0** çift kanallı motor sürücü (5–30 V, 10 A sürekli / 30 A tepe) | 2 | 9.000,00 | 3,3 V lojik uyumlu |
+| 9 | **Gens ace 2200 mAh 11,1 V 25C 3S1P Li-Po (XT60)** ×4 + **SkyRC iMAX B6AC V2** şarj cihazı + XT60 şarj kablosu | 1 set | 24.000,00 | Örnek model; eşdeğeri olabilir |
+| 10 | **12 V→19 V 5 A (95 W) kapalı kutulu step-up** ×2 + **Hobbywing UBEC 5A** ×2 (6,0 V ayarlı) + XT60 1→3 dağıtım ×2 | 2 set | 11.000,00 | Jetson ve servo beslemesi |
+| 11 | **DC 12 V ≥ 20 A ana anahtar** + **22 mm mantar başlı kilitlemeli acil stop (NC)** + **kablolu bıçak sigorta yuvası + 15 A ATO sigorta** | 2 set | 7.000,00 | Her araçta bağımsız |
+| 12 | XT60 erkek-dişi ×10 çift, 16 AWG + 22 AWG silikon kablo, 5,5 × 2,5 mm DC fiş ×2, **BSS138 4 kanal seviye dönüştürücü** ×3, USB-A–micro USB 30 cm ×3, M3 vida/aralayıcı seti, makaron, kablo bağı | İki araçlık | 7.000,00 | |
+| 13 | **16 mm metal anlık (NO) buton** ×2 + **5 mm yeşil LED + 330 Ω** ×2 | 2 set | 1.000,00 | Acil durdurmadan ayrı |
+| 14 | **Hiwonder Ackermann şasiyle aynı teker** (6 mm mil kaplinli) | 1 set | 4.500,00 | **Şasi ölçüldükten sonra al** |
+| 15 | Mat siyah PVC zemin, 5 cm beyaz zemin bandı, tabelalar (13 cm levha + 20 cm direk), LED'li trafik ışığı (Arduino Nano), turuncu/sarı kutu, 1000 × 300 × 10 mm tümsek, kırmızı/mavi/yeşil 400 × 280 mm park alanı | 1 set | 15.000,00 | Test pisti |
 | | **TOPLAM** | | **214.346,24** | 220.000'e **5.653,76** pay |
 
 **Listede olmayan, okulda yoksa gerekenler:** multimetre, havya seti, Li-Po güvenlik çantası, 3D yazıcı erişimi, Jetson ilk kurulumu için 1 adet 64–128 GB microSD.
