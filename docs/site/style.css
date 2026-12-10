@@ -123,3 +123,30 @@ footer{background:var(--navy);color:#9fb0c6;padding:28px max(5vw,16px);font-size
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 6px 20px #0003}
 @media (max-width:900px){.kartlar{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.vid,.cols{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.top .btn{display:none}}
 @media (max-width:600px){.g3,.g4,.files,.gal,.kartlar{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.set .f{grid-template-columns:minmax(0,1fr)}.msg{max-width:100%}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--muted)}.stack td:empty{display:none}.stack td.n{text-align:left}}
+/* Parçalar: tek tek */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.chips a{display:inline-flex;align-items:center;min-height:36px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.chips a:hover{border-color:var(--acc)}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:22px;scroll-margin-top:80px}
+.pd video,.step video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#e9eef3;cursor:pointer;object-fit:cover}
+.pd video{border-radius:14px}
+.pth{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pth a{display:block;text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pth a:hover{border-color:var(--acc)}
+.pth img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.pth span{display:block;padding:4px 10px}
+.pt .num{color:var(--accInk);font-weight:700;font-size:14px}
+.pt h3{margin:2px 0 8px;font-size:24px}
+.pt dl{margin:0}
+.pt dt{font-weight:700;color:var(--navy);margin-top:10px}
+.pt dd{margin:2px 0 0}
+.pt ol{margin:2px 0 0;padding-left:20px}
+.pt .note{margin-top:14px}
+.pf{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0 0;font-size:14px;font-weight:600}
+.pf .tag{margin:0}
+.dl{font-size:14px;font-weight:600}
+#files h3{margin:28px 0 10px}
+#files h3:first-child{margin-top:8px}
+.gal a{display:block;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.gal a span{display:block;padding:6px 2px 0}
+@media (max-width:900px){.pd{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}}

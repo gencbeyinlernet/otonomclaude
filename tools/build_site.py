@@ -61,10 +61,16 @@ def plain(md):
 
 
 def chunks(md, page, doc_title):
-    out = []
-    parts = re.split(r'\n(?=## )', md)
-    for p in parts:
-        head = p.strip().splitlines()[0].lstrip('# ').strip() if p.strip() else ''
+    out, parent = [], ''
+    for p in re.split(r'\n(?=###? )', md):
+        if not p.strip():
+            continue
+        first = p.strip().splitlines()[0]
+        head = first.lstrip('# ').strip()
+        if first.startswith('## '):
+            parent = head
+        elif first.startswith('### ') and parent:
+            head = f'{parent} › {head}'
         body = plain(p)
         if len(body) < 40:
             continue
@@ -91,19 +97,38 @@ def main():
     with open(os.path.join(DOCS, 'site', 'bilgi.js'), 'w', encoding='utf-8') as f:
         f.write('window.BILGI=' + json.dumps(bilgi, ensure_ascii=False).replace('</', '<\\/') + ';\n')
 
+    PARCA = ['Şasi', 'Jetson Orin Nano', 'SSD', 'Kamera', 'Motor', 'Servo', 'Pico', 'VNH5019 motor sürücü', 'Batarya',
+             'UBEC', 'Şalter ve sigorta', 'Başlat butonu ve LED', 'Seviye dönüştürücü', 'Kablolar']
+    ADIM = ['Şasiyi aç, say, ölç', 'Arka motorları değiştir', 'Bataryayı yerleştir', 'Motor sürücüyü bağla',
+            'Güç dağıtımını kur', 'Üst katı kapat', "Jetson'u hazırla", "Jetson'u yerleştir", 'Pico ve seviye dönüştürücü',
+            'Kamera ve QR kod', 'Şalterler, buton, LED', 'Kablolama ve son kontrol']
+    FINAL = [('front', 'Önden'), ('front2', 'Önden 2'), ('rear', 'Arkadan'), ('side', 'Yandan'), ('top', 'Üstten'),
+             ('rule', 'Kural kutusu'), ('summary', 'Özet')]
+    G = 'grup'
     dosyalar = [
-        ('Sunum (PowerPoint)', 'sunum/Otonom_Arac_Montaj_Sunumu.pptx', 'Video 5. slaytta'),
-        ('Sunum (PDF)', 'sunum/Otonom_Arac_Montaj_Sunumu.pdf', '29 sayfa'),
-        ('Alınan ürünlerin son hali (Word)', 'Alinan_Urunler_Son_Hali.docx', '3 sayfa'),
-        ('Malzeme listesi (Word)', 'Otonom_Arac_Malzeme_Listesi.docx', 'İlk plan'),
-        ('Montaj videosu, tam boy (MP4)', 'gorseller/otonom_arac_montaj.mp4', '1080p'),
-        ('Montaj videosu, küçük (MP4)', 'site/montaj_720p.mp4', '720p'),
+        ('Word', 'Alınan ürünlerin son hali', 'Alinan_Urunler_Son_Hali.docx', 'Word · 3 sayfa'),
+        ('Word', 'Malzeme listesi', 'Otonom_Arac_Malzeme_Listesi.docx', 'Word · ilk plan'),
+        ('Video', 'Montaj videosu, tam boy', 'gorseller/otonom_arac_montaj.mp4', 'MP4 · 1080p · 68 sn'),
+        ('Video', 'Montaj videosu, küçük', 'site/montaj_720p.mp4', 'MP4 · 720p'),
+        ('Sunum', 'Sunum (PowerPoint)', 'sunum/Otonom_Arac_Montaj_Sunumu.pptx', 'PPTX · video 5. slaytta'),
+        ('Sunum', 'Sunum (PDF)', 'sunum/Otonom_Arac_Montaj_Sunumu.pdf', 'PDF · 29 sayfa'),
     ]
-    for f in sorted(os.listdir(os.path.join(DOCS, 'gorseller'))):
-        if f.endswith('.png'):
-            ad = f[:-4].replace('parca_', 'Parça kartı ').replace('final_', 'Bitmiş araç: ').replace('_', ' ')
-            dosyalar.append((ad, 'gorseller/' + f, 'PNG'))
-    veri = {'dosyalar': [{'ad': a, 'yol': y, 'not': n, 'boy': size(y)} for a, y, n in dosyalar]}
+    dosyalar += [('Bitmiş araç görselleri', ad, f'gorseller/final_{k}.png', 'PNG') for k, ad in FINAL]
+    dosyalar.append(('Bitmiş araç görselleri', 'Önce / sonra', 'gorseller/once_sonra.png', 'PNG'))
+    kart = sorted(f for f in os.listdir(os.path.join(DOCS, 'gorseller')) if f.startswith('parca_') and f.endswith('.png'))
+    dosyalar += [('Parça kartları', PARCA[int(f[6:8]) - 1], 'gorseller/' + f, 'PNG') for f in kart]
+    klip = sorted(f for f in os.listdir(os.path.join(DOCS, 'site', 'klip')) if f.startswith('parca_') and f.endswith('.mp4'))
+    dosyalar += [('Parça animasyonları', PARCA[int(f[6:8]) - 1], 'site/klip/' + f, 'MP4 · 720p') for f in klip]
+    assert len(klip) == 14, klip
+    dosyalar += [('Adım adım montaj videoları', f'Adım {i + 1}: {ad}', f'site/klip/adim_{i + 1:02d}.mp4', 'MP4 · 720p')
+                 for i, ad in enumerate(ADIM)]
+    dosyalar += [
+        ('Yazılı belgeler', 'Şartname analizi', '01-sartname-analizi-ve-strateji.md', 'Markdown · sayfada oku: belgeler/sartname.html'),
+        ('Yazılı belgeler', 'Malzeme listesi', '02-malzeme-listesi-revize.md', 'Markdown · sayfada oku: belgeler/malzeme.html'),
+        ('Yazılı belgeler', 'Ürün linkleri', '03-urun-linkleri.md', 'Markdown · sayfada oku: belgeler/linkler.html'),
+    ]
+    assert len(kart) == 14, kart
+    veri = {'dosyalar': [{G: g, 'ad': a, 'yol': y, 'not': n, 'boy': size(y)} for g, a, y, n in dosyalar]}
     veri['urunler'] = json.load(open(os.path.join(ROOT, 'tools', 'urunler.json'), encoding='utf-8'))
     with open(os.path.join(DOCS, 'site', 'veri.js'), 'w', encoding='utf-8') as f:
         f.write('window.VERI=' + json.dumps(veri, ensure_ascii=False).replace('</', '<\\/') + ';\n')

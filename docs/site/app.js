@@ -37,30 +37,124 @@ const steps = [
   ['Şalterler, buton, LED', 'adim11.jpg', ['İki şalteri kontrol paneline tak.', 'Başlat butonu: GP16 ↔ GND.', 'LED: GP17 → 330 Ω → LED → GND.'], 'Başlat butonu 50 puan. Kolay ulaşılan yerde olmalı.', 0],
   ['Kablolama ve son kontrol', 'adim12.jpg', ['Kabloları kablo bağıyla topla.', 'Her bağlantıyı tek tek kontrol et.', 'Aracı 20 × 30 × 25 cm kutuya göre ölç.'], 'İkinci aracı aynı adımlarla kur. İki araç birebir aynı olmalı.', 0],
 ];
-$('#steps').innerHTML = steps.map(([t, img, li, note, warn], i) => `<article class="card step"><img src="site/img/${img}" alt="Adım ${i + 1}: ${esc(t)}" loading="lazy"><div class="in"><span class="num">Adım ${i + 1} / 12</span><h3>${esc(t)}</h3><ol>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p class="note${warn ? ' warn' : ''}">${esc(note)}</p></div></article>`).join('');
+$('#steps').innerHTML = steps.map(([t, img, li, note, warn], i) => { const n = String(i + 1).padStart(2, '0'); return `<article class="card step"><video class="auto" muted loop playsinline preload="none" poster="site/klip/adim_${n}.jpg" data-src="site/klip/adim_${n}.mp4" aria-label="Adım ${i + 1}: ${esc(t)} videosu"></video><div class="in"><span class="num">Adım ${i + 1} / 12</span><h3>${esc(t)}</h3><ol>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p class="note${warn ? ' warn' : ''}">${esc(note)}</p><a class="dl" href="site/klip/adim_${n}.mp4" download>Bu adımın videosunu indir</a></div></article>`; }).join('');
 
 // İlk test
 const tests = ['Batarya takılı değilken multimetreyle + ile − arasında kısa devre var mı bak.', 'İki şalter kapalıyken bataryayı tak.', 'Ana şalteri aç. UBEC çıkışı 6,0 V mu ölç.', 'Jetson açılıyor mu? Fan dönüyor mu?', 'Tekerler havadayken motor kesme şalterini aç, motorları dene.', 'Servo orta konumda tekerler düz duruyor mu?', "Buton ve LED'i dene. Batarya 10,5 V'a inince şarja al.", 'Hepsi tamamsa yerel pistte ilk sürüş.'];
 $('#tests').innerHTML = tests.map((t, i) => `<div class="card"><div class="in"><span class="num step" style="font:700 28px 'Space Grotesk';color:${i === 7 ? 'var(--green)' : 'var(--accInk)'}">${i === 7 ? '✓' : i + 1}</span><p>${esc(t)}</p></div></div>`).join('');
 
-// Parçalar
+// Parçalar: tek tek (animasyon + görsel + açıklama)
 const parts = [
-  ['sasi', 'Hiwonder Ackermann şasi', ['Gövde ve ön direksiyon', 'LD-1501MG servo ile gelir', 'Enkoderli motorları sökülecek'], '2 adet · alındı'],
-  ['p_jetson', 'Jetson Orin Nano Super 8 GB', ['Görüntüyü işler, kararı verir', '67 TOPS · 8 GB bellek', 'Güç girişi 9–20 V'], '2 adet'],
-  ['p_ssd', 'WD Blue SN580 500 GB', ['NVMe M.2 2280', "Jetson'un altına takılır", 'Sistem ve modeller burada'], '2 adet'],
-  ['p_kamera', 'Arducam B0200 kamera', ['Aracın tek sensörü', 'Sony IMX291 · 1080p · ≈100°', 'USB · sürücü gerekmez'], '2 adet (+1 yedek önerilir)'],
-  ['p_motor', 'JGB37-520 motor, enkodersiz', ['12 V · ≈320 RPM', 'Arka tekerleri iter', 'Enkoder yok → kurala uygun'], '6 adet · 4 + 2 yedek'],
-  ['p_servo', 'LD-1501MG servo', ['Ön tekerleri çevirir', 'Metal dişli · 6–8,4 V', 'UBEC ile 6,0 V beslenir'], 'Şasi ile gelir'],
-  ['p_vnh5019', 'Pololu Dual VNH5019', ['2 kanal · 12 A sürekli', 'Besleme 5,5–24 V', '3,3 V sinyalle çalışır'], '2 adet'],
-  ['p_pico', 'Raspberry Pi Pico', ['RP2040 · 133 MHz', "USB ile Jetson'a bağlanır", 'Motor ve servoya PWM üretir'], '3 adet · 2 + 1 yedek'],
-  ['p_seviye', 'Seviye dönüştürücü', ['4 kanal · 3,3 V ↔ 5 V', 'Yalnızca gerekirse', 'Pico pinlerini korur'], '5 adet'],
-  ['p_baslat', 'Başlat butonu + LED', ['WD16H-P0 buton', 'Yarışı başlatır: 50 puan', 'Yeşil LED: araç hazır'], '4 buton'],
-  ['p_batarya', '3S LiPo batarya', ['11,1 V · 2200 mAh · 40C', 'XT60 uç', 'Hücre başına 3,5 V altına inme'], '2 adet'],
-  ['p_ubec', 'Hobbywing UBEC 5A', ['Servoyu 6,0 V ile besler', '5 A sürekli akım', '5 / 6 / 7,4 V seçilir'], '2 adet'],
-  ['p_guvenlik', 'Şalter + sigorta', ['KCD1 ana şalter', 'KCD1 motor kesme', '15 A ana + 5 A Jetson sigortası'], 'Araç başına 2 şalter'],
-  ['p_kablolar', 'Kablolar', ['XT60 1→2 Y kablo', '16 AWG kırmızı / siyah', "Bütün GND'ler ortak"], '6 Y kablo'],
+  { id: 'sasi', f: '01_sasi', img: 'sasi', t: 'Hiwonder Ackermann şasi', adim: 'Adım 1 ve 6', adet: '2 adet · alındı',
+    nedir: 'Aracın iskeleti: iki katlı alüminyum gövde, 4 teker ve Ackermann direksiyon. LD-1501MG servo takılı gelir.',
+    isi: 'Bütün parçaları taşır. Ön tekerler servo ile döner (gerçek araba gibi), arka tekerleri iki motor iter.',
+    tak: ['Parçaları kutudan çıkar, listeyle say.', 'Teker dış yüzleri arası genişliği, uzunluğu ve yüksekliği ölç.', 'Üst plakayı ara direklerden sök; alt kat açılır.', 'Vidaları ayrı bir kutuda sakla.'],
+    bag: 'Mekanik parça; elektrik bağlantısı yok.',
+    dikkat: "Genişlik tahminen 24–25 cm. 20 cm'yi aşıyorsa montaja geçmeden çözüm bul." },
+  { id: 'jetson', f: '02_jetson', img: 'p_jetson', t: 'Jetson Orin Nano Super 8 GB', adim: 'Adım 7–8', adet: '2 adet',
+    nedir: 'NVIDIA Jetson Orin Nano Super geliştirme kiti: aracın ana bilgisayarı. 67 TOPS yapay zekâ gücü, 8 GB bellek.',
+    isi: "Kamera görüntüsünden şeridi, tabelayı ve engeli çıkarır. Direksiyon ve hız kararını verir, komutu Pico'ya yollar.",
+    tak: ['Wi-Fi/BT kartını M.2 Key E yuvasından sök (kart modülün altındaysa önce modülü çıkar).', "SSD'yi M.2 Key M (2280) yuvasına tak.", 'Üst kata, ortaya M3 aralayıcılarla vidala; fanın üstü açık kalsın.', 'Jetson kolundaki DC jakı tak.'],
+    bag: 'Güç: 5 A sigorta → DC jak 5,5 × 2,5 (iç uç +) → giriş 9–20 V. Kamera ve Pico USB ile bağlanır.',
+    dikkat: 'DC jakı takmadan önce multimetreyle ölç: iç uç + olmalı. Ekran için DisplayPort kullan (HDMI yok).' },
+  { id: 'ssd', f: '03_ssd', img: 'p_ssd', t: 'WD Blue SN580 500 GB SSD', adim: 'Adım 7', adet: '2 adet',
+    nedir: 'NVMe M.2 2280 hızlı depolama.',
+    isi: "İşletim sistemi (JetPack), yazılım ve yapay zekâ modelleri burada durur. microSD'den çok daha hızlı ve dayanıklı.",
+    tak: ["Jetson'un altındaki M.2 Key M (2280) yuvasını bul.", "SSD'yi açılı tak, düz bastır, vidasını sık.", "JetPack'i SDK Manager ile SSD'ye kur."],
+    bag: "Jetson'un M.2 Key M yuvası. Ayrı kablo yok.",
+    dikkat: 'Wi-Fi kartının yuvasıyla (Key E) karıştırma.' },
+  { id: 'kamera', f: '04_kamera', img: 'p_kamera', t: 'Arducam B0200 kamera', adim: 'Adım 10', adet: '2 adet (+1 yedek önerilir)',
+    nedir: 'Sony IMX291 sensörlü USB kamera: 1080p, ≈100° geniş açı.',
+    isi: 'Aracın tek sensörü. Yolu görür; Jetson şerit, tabela ve engeli bu görüntüden çıkarır.',
+    tak: ['3B baskı kamera direğini üst katın önüne vidala.', 'Kamerayı direğe, öne ve hafif yere bakacak şekilde vidala.', "USB kablosunu Jetson'a tak, kabloyu direğe kablo bağıyla tuttur.", 'QR kodu gövdede görünür yere yapıştır.'],
+    bag: 'USB (UVC) → Jetson. Sürücü gerekmez.',
+    dikkat: 'Kural: kameradan başka sensör yok. Kamera açısını test sırasında ayarla.' },
+  { id: 'motor', f: '05_motor', img: 'p_motor', t: 'JGB37-520 motor, enkodersiz', adim: 'Adım 2', adet: '6 adet · 4 takılı + 2 yedek',
+    nedir: '12 V redüktörlü (dişli kutulu) DC motor: ≈320 RPM, 6 mm D mil, enkodersiz.',
+    isi: 'Arka tekerleri döndürür; aracı ileri ve geri sürer.',
+    tak: ['Arka tekerleri ve enkoderli orijinal motorları sök.', 'Yeni motoru aynı brakete, aynı vidalarla tak.', 'Tekeri D mile oturt, vidasını sık.', 'Kabloları SOL / SAĞ diye etiketle.'],
+    bag: 'Sol motor → VNH5019 M1A / M1B. Sağ motor → M2A / M2B.',
+    dikkat: 'Enkoder de sensördür; kural gereği enkodersiz motor. Motor ters dönerse iki ucunu yer değiştir ya da yazılımda düzelt.' },
+  { id: 'servo', f: '06_servo', img: 'p_servo', t: 'LD-1501MG servo', adim: 'Adım 5 ve 9', adet: "Şasi ile gelir · yedeği Hiwonder'a sorulacak",
+    nedir: 'Metal dişli, yüksek torklu servo (≈17 kg·cm). Şasiyle takılı gelir.',
+    isi: 'Ön tekerleri sağa ve sola çevirir: aracın direksiyonu.',
+    tak: ['Servo şasiyle takılı gelir; yerinden sökme.', "Güç uçlarını (+, −) UBEC'in 6,0 V çıkışına bağla.", "Sinyal ucunu Pico GP15'e bağla.", 'İlk testte servoyu orta konuma al; tekerler düz değilse servo kolunu bir diş kaydır.'],
+    bag: 'Güç: UBEC 6,0 V. Sinyal: Pico GP15 (50 Hz). GND ortak.',
+    dikkat: 'Servo en fazla 8,4 V kaldırır; bataryaya doğrudan bağlama.' },
+  { id: 'pico', f: '07_pico', img: 'p_pico', t: 'Raspberry Pi Pico', adim: 'Adım 9', adet: '3 adet · 2 takılı + 1 yedek',
+    nedir: 'RP2040 mikrodenetleyici kartı: 133 MHz, 3,3 V mantık seviyesi.',
+    isi: "Jetson'dan USB ile komut alır. Motor sürücüye ve servoya PWM sinyali üretir, butonu okur, LED'i yakar.",
+    tak: ['Pin başlıklarını lehimle.', 'Üst kata aralayıcıyla ya da çift taraflı bantla sabitle.', "Micro USB kablosuyla Jetson'a bağla.", 'Sinyal kablolarını pin planına göre tak.'],
+    bag: 'GP2 · GP3 · GP4 → sol motor; GP6 · GP7 · GP8 → sağ motor; GP15 → servo; GP16 → buton; GP17 → LED; 3V3(OUT) → VNH5019 VDD; GND ortak.',
+    dikkat: "Jetson'dan 200 ms komut gelmezse Pico motorları durdurmalı (yazılımda)." },
+  { id: 'vnh', f: '08_vnh5019', img: 'p_vnh5019', t: 'Pololu Dual VNH5019', adim: 'Adım 4', adet: '2 adet',
+    nedir: 'Çift kanallı motor sürücü: kanal başına 12 A sürekli, besleme 5,5–24 V.',
+    isi: "Pico'nun zayıf sinyalini motorların çektiği yüksek akıma çevirir. Hızı ve yönü ayarlar.",
+    tak: ['Alt kata, motorlara yakın sabitle.', "Sol motoru M1A / M1B'ye, sağ motoru M2A / M2B'ye bağla.", "VIN / GND'yi motor kesme şalterinden gelen kola bağla.", "Sinyal pinlerini Pico'ya pin planına göre bağla."],
+    bag: 'Güç: motor kesme şalteri → VIN / GND. Sinyal: Pico (INA, INB, PWM). VDD ← Pico 3V3.',
+    dikkat: 'Motor kesme şalteri yalnızca motorları durdurur; Jetson açık kalır.' },
+  { id: 'batarya', f: '09_batarya', img: 'p_batarya', t: 'ProFuse 3S Li-Po batarya', adim: 'Adım 3', adet: '2 adet (2 daha önerilir)',
+    nedir: '3 hücreli Li-Po: 11,1 V (dolu 12,6 V), 2200 mAh, 40C, XT60 fiş.',
+    isi: 'Aracın bütün enerjisi: motorlar, Jetson ve servo (UBEC üzerinden).',
+    tak: ['Alt kata, ortaya koy.', 'Cırt cırt bantla sabitle.', 'XT60 ucu kolay sökülecek yöne baksın.', 'Montaj bitene kadar fişi takma.'],
+    bag: 'XT60 → 15 A sigorta → ana şalter → XT60 Y.',
+    dikkat: "Hücre başına 3,5 V'a (toplam 10,5 V) inince şarja al. Balanslı şarj cihazıyla, güvenlik çantasında şarj et." },
+  { id: 'ubec', f: '10_ubec', img: 'p_ubec', t: 'Hobbywing UBEC 5A', adim: 'Adım 5', adet: '2 adet',
+    nedir: 'Voltaj düşürücü: çıkış 5,0 / 6,0 / 7,4 V seçilir, 5 A sürekli akım.',
+    isi: "Batarya 12,6 V'a çıkar, servo en fazla 8,4 V kaldırır. UBEC servoya 6,0 V verir.",
+    tak: ['Alt kata, servoya yakın sabitle.', "Çıkışı kılavuzdaki jumper ayarıyla 6,0 V'a ayarla.", "Girişini XT60 Y'nin servo koluna bağla.", 'Çıkışını servoya bağla.'],
+    bag: 'Giriş: XT60 Y servo kolu. Çıkış: servo + ve −.',
+    dikkat: 'Servoyu takmadan önce çıkışı multimetreyle ölç: 6,0 V olmalı.' },
+  { id: 'guvenlik', f: '11_guvenlik', img: 'p_guvenlik', t: 'Şalter ve sigorta', adim: 'Adım 5 ve 11', adet: 'Araç başına 2 şalter + sigortalar',
+    nedir: 'İki KCD1 şalter ve bıçak sigorta yuvası: 15 A ana sigorta, 5 A Jetson sigortası.',
+    isi: 'Sigorta kısa devrede hattı keser, yangını önler. Ana şalter aracı açıp kapatır; motor kesme şalteri yalnızca motorları durdurur.',
+    tak: ['15 A sigortayı bataryadan hemen sonra ana hatta bağla.', 'Ana şalteri sigortadan sonra bağla.', "Motor kesme şalterini motor kolunda, VNH5019'dan önce bağla.", 'Jetson koluna 5 A sigorta koy.', 'İki şalteri kolay ulaşılan kontrol paneline tak.'],
+    bag: 'Batarya → 15 A sigorta → ana şalter → XT60 Y → motor kesme → VNH5019; ayrıca 5 A sigorta → Jetson.',
+    dikkat: '5 A sigorta ×4 henüz alınmadı (tek eksik).' },
+  { id: 'baslat', f: '12_baslat', img: 'p_baslat', t: 'Başlat butonu ve LED', adim: 'Adım 11', adet: '4 buton',
+    nedir: 'WD16H-P0 16 mm metal anlık buton, yeşil LED ve 330 Ω direnç.',
+    isi: 'Butona basınca araç yarışa başlar (şartnamede 50 puan). Yeşil LED "yazılım hazır" demektir.',
+    tak: ["Butonu ve LED'i kontrol paneline tak.", 'Buton: GP16 ↔ GND (Pico iç pull-up açık).', 'LED: GP17 → 330 Ω → LED uzun bacak (+); kısa bacak → GND.'],
+    bag: "Buton GP16'ya, LED GP17'ye. İkisi de Pico'ya bağlanır.",
+    dikkat: 'Buton kolay ulaşılan yerde olmalı.' },
+  { id: 'seviye', f: '13_seviye', img: 'p_seviye', t: 'Seviye dönüştürücü', adim: 'Adım 9', adet: '5 adet · 2 takılı + 3 yedek',
+    nedir: '4 kanallı, çift yönlü dönüştürücü: 3,3 V ↔ 5 V.',
+    isi: 'Pico 3,3 V ile çalışır. 5 V isteyen bir sinyal olursa güvenle çevirir, Pico pinlerini korur.',
+    tak: ['Pin başlıklarını lehimle.', 'LV → 3,3 V, HV → 5 V, GND → ortak GND.', 'Pico pinini LV tarafına, 5 V cihazı HV tarafına bağla.'],
+    bag: 'Yalnızca 5 V sinyal isteyen bir cihaz varsa, Pico ile o cihaz arasına.',
+    dikkat: 'VNH5019 3,3 V sinyalle doğrudan çalışır; dönüştürücü yalnızca gerekirse.' },
+  { id: 'kablolar', f: '14_kablolar', img: 'p_kablolar', t: 'Kablolar', adim: 'Adım 5 ve 12', adet: '6 Y kablo · 16 AWG kırmızı ×4, siyah ×2',
+    nedir: 'XT60 1→2 Y kablolar, 16 AWG silikon kablo (kırmızı / siyah), XT60 konnektörler, 5,5 × 2,5 mm DC jak.',
+    isi: 'Bataryanın gücünü motor, Jetson ve servo kollarına dağıtır.',
+    tak: ['Ana hattı kur: batarya → sigorta → ana şalter.', 'XT60 Y kablolarla üç kola ayır: motor, Jetson, servo.', 'Lehimleri makaronla yalıt.', 'Kabloları kablo bağıyla topla.'],
+    bag: "Kırmızı = +, siyah = −. Bütün GND'ler ortak.",
+    dikkat: 'Kablolar tekere ve servo koluna değmemeli.' },
 ];
-$('#parts').innerHTML = parts.map(([img, t, li, q]) => `<article class="card part"><img src="site/img/${img}.jpg" alt="${esc(t)} 3B çizimi" loading="lazy"><div class="in"><h3>${esc(t)}</h3><ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><span class="tag">${esc(q)}</span></div></article>`).join('');
+$('#pchips').innerHTML = parts.map((p, i) => `<a href="#p-${p.id}">${i + 1}. ${esc(p.t)}</a>`).join('');
+$('#parts').innerHTML = parts.map((p, i) => {
+  const k = `parca_${p.f}`;
+  return `<article class="pd" id="p-${p.id}">
+  <div class="pm">
+    <video class="auto" muted loop playsinline preload="none" poster="site/klip/${k}.jpg" data-src="site/klip/${k}.mp4" aria-label="${esc(p.t)}: animasyonlu montaj"></video>
+    <div class="pth">
+      <a href="site/img/${p.img}.jpg" target="_blank" rel="noopener"><img src="site/img/${p.img}.jpg" alt="${esc(p.t)} görseli" loading="lazy"><span>Görsel</span></a>
+      <a href="gorseller/${k}.png" target="_blank" rel="noopener"><img src="site/img/k_${k}.jpg" alt="${esc(p.t)} parça kartı" loading="lazy"><span>Parça kartı</span></a>
+    </div>
+  </div>
+  <div class="pt">
+    <span class="num">Parça ${i + 1} / ${parts.length} · ${esc(p.adim)}</span>
+    <h3>${esc(p.t)}</h3>
+    <dl>
+      <dt>Nedir?</dt><dd>${esc(p.nedir)}</dd>
+      <dt>Ne işe yarar?</dt><dd>${esc(p.isi)}</dd>
+      <dt>Nasıl takılır?</dt><dd><ol>${p.tak.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></dd>
+      <dt>Bağlantı</dt><dd>${esc(p.bag)}</dd>
+    </dl>
+    <p class="note warn">${esc(p.dikkat)}</p>
+    <p class="pf"><span class="tag">${esc(p.adet)}</span><a href="site/klip/${k}.mp4" download>Animasyonu indir (MP4)</a></p>
+  </div>
+</article>`;
+}).join('');
 
 // Güç hattı
 const B = (t, s, c = '') => `<span class="box ${c}">${esc(t)}<small>${esc(s)}</small></span>`, A = '<span class="arr">→</span>';
@@ -86,7 +180,20 @@ $('#tutar').innerHTML = (V.urunler.tutar || []).map(([k, v]) => `<tr><td>${esc(k
 $('#istege').innerHTML = (V.urunler.istege || []).map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('');
 const kartlar = ['01_sasi Şasi', '02_jetson Jetson Orin Nano', '03_ssd SSD', '04_kamera Kamera', '05_motor Motor', '06_servo Servo', '07_pico Pico', '08_vnh5019 VNH5019', '09_batarya Batarya', '10_ubec UBEC', '11_guvenlik Şalter ve sigorta', '12_baslat Başlat butonu', '13_seviye Seviye dönüştürücü', '14_kablolar Kablolar'];
 $('#kartlar').innerHTML = kartlar.map((k) => { const i = k.indexOf(' '), f = 'parca_' + k.slice(0, i); return `<a href="gorseller/${f}.png" target="_blank" rel="noopener"><img src="site/img/k_${f}.jpg" alt="${esc(k.slice(i + 1))} parça kartı" loading="lazy"><span>${esc(k.slice(i + 1))}</span></a>`; }).join('');
-$('#files').innerHTML = V.dosyalar.map((f) => `<li><a href="${esc(f.yol)}" download><span>${esc(f.ad)}<br><small>${esc(f.not)}</small></span><small>${esc(f.boy)}</small></a></li>`).join('');
+const gruplar = [...new Set(V.dosyalar.map((f) => f.grup))];
+$('#files').innerHTML = gruplar.map((g) => `<h3>${esc(g)}</h3><ul class="files">${V.dosyalar.filter((f) => f.grup === g).map((f) => `<li><a href="${esc(f.yol)}" download><span>${esc(f.ad)}<br><small>${esc(f.not)}</small></span><small>${esc(f.boy)}</small></a></li>`).join('')}</ul>`).join('');
+
+// Videolar: ekrana gelince sessiz ve döngüde oynar (GIF gibi), çıkınca durur; dokununca durur / oynar.
+const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const oynat = (v) => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); };
+const izle = 'IntersectionObserver' in window && !azHareket ? new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target; if (e.isIntersecting) { if (!v.dataset.dur) oynat(v); } else v.pause();
+}), { threshold: 0.5 }) : null;
+for (const v of document.querySelectorAll('video.auto')) {
+  if (!izle) { v.src = v.dataset.src; v.controls = true; continue; }
+  izle.observe(v);
+  v.addEventListener('click', () => { if (v.paused) { delete v.dataset.dur; oynat(v); } else { v.pause(); v.dataset.dur = '1'; } });
+}
 
 // Tablolarda telefon etiketleri
 for (const t of document.querySelectorAll('table.stack')) {

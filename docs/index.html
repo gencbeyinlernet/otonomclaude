@@ -13,7 +13,7 @@
 <header class="top">
   <b>Otonom Araç</b>
   <nav class="nav" aria-label="Bölümler">
-    <a href="#video">Video</a><a href="#sunum">Sunum</a><a href="#montaj">Montaj</a><a href="#test">İlk test</a><a href="#parcalar">Parçalar</a><a href="#guc">Güç hattı</a><a href="#pin">Pin planı</a><a href="#kurallar">Kurallar</a><a href="#urunler">Alınanlar</a><a href="#galeri">Bitmiş araç</a><a href="#indir">İndir</a>
+    <a href="#parcalar">Parçalar</a><a href="#video">Video</a><a href="#montaj">Montaj</a><a href="#test">İlk test</a><a href="#sunum">Sunum</a><a href="#guc">Güç hattı</a><a href="#pin">Pin planı</a><a href="#kurallar">Kurallar</a><a href="#urunler">Alınanlar</a><a href="#galeri">Bitmiş araç</a><a href="#indir">İndir</a>
   </nav>
   <a class="btn" href="#asistan">Asistana sor</a>
 </header>
@@ -23,9 +23,10 @@
     <div>
       <p class="eyebrow">MEB Robot Yarışması · Otonom Araç</p>
       <h1>Otonom Araç Montaj Rehberi</h1>
-      <p class="lead">Hiwonder Ackermann şasi ve Jetson Orin Nano ile kurulan, sadece kamerayla süren iki aynı aracın montajı: video, sunum, adım adım montaj, güç hattı ve bütün dosyalar.</p>
+      <p class="lead">Hiwonder Ackermann şasi ve Jetson Orin Nano ile kurulan, sadece kamerayla süren iki aynı aracın montajı: her parçanın animasyonlu anlatımı, montaj videoları, sunum, güç hattı ve bütün dosyalar.</p>
       <div class="cta">
-        <a class="btn" href="#video">Videoyu izle</a>
+        <a class="btn" href="#parcalar">Parçaları gör</a>
+        <a class="btn ghost" href="#video">Videoyu izle</a>
         <a class="btn ghost" href="#asistan">Soru sor</a>
         <a class="btn ghost" href="https://github.com/gencbeyinlernet/otonomclaude/archive/refs/heads/claude/quirky-keller-atwspp.zip">Hepsini indir (ZIP)</a>
       </div>
@@ -40,7 +41,19 @@
   </div>
 </section>
 
-<section class="band" id="video">
+<section class="band" id="parcalar">
+  <div class="wrap">
+    <h2>Parçalar: tek tek</h2>
+    <p class="sub">Her parça için animasyon, görsel, ne olduğu, ne işe yaradığı ve nasıl takıldığı. Animasyon ekrana gelince kendiliğinden oynar; dokununca durur.</p>
+    <nav class="chips" id="pchips" aria-label="Parçalar"></nav>
+    <div id="parts"></div>
+    <h3 style="margin:48px 0 6px">Parça tanıtım kartları</h3>
+    <p class="sub">14 parçanın kartı. Büyük halini açmak için resme bas.</p>
+    <div class="kartlar" id="kartlar"></div>
+  </div>
+</section>
+
+<section class="band alt" id="video">
   <div class="wrap">
     <h2>Montaj videosu</h2>
     <p class="sub">68 saniyede bütün montaj. Bölüm adına basınca video oraya atlar.</p>
@@ -53,7 +66,23 @@
   </div>
 </section>
 
-<section class="band alt" id="sunum">
+<section class="band" id="montaj">
+  <div class="wrap">
+    <h2>Adım adım montaj videoları</h2>
+    <p class="sub">Önce ölç, sonra kur. Lehim ve montaj boyunca batarya takılı olmasın. İkinci araç aynı adımlarla kurulur. Her adımın videosu ekrana gelince oynar.</p>
+    <div class="grid g3" id="steps"></div>
+  </div>
+</section>
+
+<section class="band alt" id="test">
+  <div class="wrap">
+    <h2>İlk test: sırayla, acele etmeden</h2>
+    <p class="sub">Tekerler havadayken başla. Bir adım tutmazsa durdur, sebebini bul.</p>
+    <div class="grid g4" id="tests"></div>
+  </div>
+</section>
+
+<section class="band" id="sunum">
   <div class="wrap">
     <h2>Sunum</h2>
     <p class="sub">29 slayt. Kaydır ya da oklarla geç. İndirmek için PowerPoint veya PDF'e bas.</p>
@@ -68,33 +97,6 @@
         <a class="btn ghost" href="sunum/Otonom_Arac_Montaj_Sunumu.pdf" download>PDF indir</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band" id="montaj">
-  <div class="wrap">
-    <h2>Montaj: 12 adım</h2>
-    <p class="sub">Önce ölç, sonra kur. Lehim ve montaj boyunca batarya takılı olmasın. İkinci araç aynı adımlarla kurulur.</p>
-    <div class="grid g3" id="steps"></div>
-  </div>
-</section>
-
-<section class="band alt" id="test">
-  <div class="wrap">
-    <h2>İlk test: sırayla, acele etmeden</h2>
-    <p class="sub">Tekerler havadayken başla. Bir adım tutmazsa durdur, sebebini bul.</p>
-    <div class="grid g4" id="tests"></div>
-  </div>
-</section>
-
-<section class="band" id="parcalar">
-  <div class="wrap">
-    <h2>Parçalar</h2>
-    <p class="sub">Bir araçta ne var, ne işe yarar, iki araç için kaç adet.</p>
-    <div class="grid g4" id="parts"></div>
-    <h3 style="margin:40px 0 6px">Ayrıntılı parça kartları</h3>
-    <p class="sub">Her parçanın özellikleri ve araçtaki yeri. Büyük halini açmak için resme bas.</p>
-    <div class="kartlar" id="kartlar"></div>
   </div>
 </section>
 
@@ -175,14 +177,17 @@
 
 <section class="band alt" id="galeri">
   <div class="wrap">
-    <h2>Bitmiş araç</h2>
+    <h2>Bitmiş araç görselleri</h2>
+    <p class="sub">8 görsel. Büyük (PNG) halini açmak için resme bas.</p>
     <div class="gal">
-      <img src="site/img/f_front.jpg" alt="Bitmiş araç önden" loading="lazy">
-      <img src="site/img/f_rear.jpg" alt="Bitmiş araç arkadan" loading="lazy">
-      <img src="site/img/f_side.jpg" alt="Bitmiş araç yandan" loading="lazy">
-      <img src="site/img/f_top.jpg" alt="Bitmiş araç üstten, parçalar etiketli" loading="lazy">
-      <a href="gorseller/once_sonra.png" target="_blank" rel="noopener"><img src="site/img/k_once_sonra.jpg" alt="Önce ve sonra: boş şasi ve parçalar takılmış araç" loading="lazy"></a>
-      <a href="gorseller/final_summary.png" target="_blank" rel="noopener"><img src="site/img/k_final_summary.jpg" alt="Bitmiş aracın özet kartı" loading="lazy"></a>
+      <a href="gorseller/final_front.png" target="_blank" rel="noopener"><img src="site/img/f_front.jpg" alt="Bitmiş araç: Önden" loading="lazy"><span>Önden</span></a>
+      <a href="gorseller/final_front2.png" target="_blank" rel="noopener"><img src="site/img/f_front2.jpg" alt="Bitmiş araç: Önden 2" loading="lazy"><span>Önden 2</span></a>
+      <a href="gorseller/final_rear.png" target="_blank" rel="noopener"><img src="site/img/f_rear.jpg" alt="Bitmiş araç: Arkadan" loading="lazy"><span>Arkadan</span></a>
+      <a href="gorseller/final_side.png" target="_blank" rel="noopener"><img src="site/img/f_side.jpg" alt="Bitmiş araç: Yandan" loading="lazy"><span>Yandan</span></a>
+      <a href="gorseller/final_top.png" target="_blank" rel="noopener"><img src="site/img/f_top.jpg" alt="Bitmiş araç: Üstten, parçalar etiketli" loading="lazy"><span>Üstten, parçalar etiketli</span></a>
+      <a href="gorseller/final_rule.png" target="_blank" rel="noopener"><img src="site/img/f_rule.jpg" alt="Bitmiş araç: Kural kutusu: 20 × 30 × 25 cm" loading="lazy"><span>Kural kutusu: 20 × 30 × 25 cm</span></a>
+      <a href="gorseller/final_summary.png" target="_blank" rel="noopener"><img src="site/img/k_final_summary.jpg" alt="Bitmiş araç: Özet kartı" loading="lazy"><span>Özet kartı</span></a>
+      <a href="gorseller/once_sonra.png" target="_blank" rel="noopener"><img src="site/img/k_once_sonra.jpg" alt="Bitmiş araç: Önce / sonra" loading="lazy"><span>Önce / sonra</span></a>
     </div>
   </div>
 </section>
@@ -191,7 +196,7 @@
   <div class="wrap">
     <h2>İndir</h2>
     <p class="sub">Hepsi tek dosyada: <a href="https://github.com/gencbeyinlernet/otonomclaude/archive/refs/heads/claude/quirky-keller-atwspp.zip">ZIP indir</a>. Belgeler: <a href="belgeler/son-durum.html">Son durum</a> · <a href="belgeler/sartname.html">Şartname analizi</a> · <a href="belgeler/linkler.html">Ürün linkleri</a> · <a href="belgeler/malzeme.html">Malzeme listesi</a></p>
-    <ul class="files" id="files"></ul>
+    <div id="files"></div>
   </div>
 </section>
 

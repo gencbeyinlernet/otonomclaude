@@ -142,3 +142,119 @@ Kural: araç 20 × 30 cm kutuya rahatça sığmalı, yükseklik ≤ 25 cm, teker
 - İlk kurulum için 128 GB microSD var. Sistemi SSD'ye kurmak için NVIDIA SDK Manager (Ubuntu yüklü bir bilgisayar) kullanılır. "Super" performans modu için JetPack 6.2 veya daha yenisi gerekir.
 - Yarışmada program açılışta otomatik başlamalı (systemd servisi); butona basınca araç hazır olur, LED yanar.
 - Wi-Fi/BT kartı sökülü olmalı; hakeme gösterilebilmeli.
+
+## 10. Parça parça: nedir, ne işe yarar, nasıl takılır
+
+Sitede her parçanın animasyonu ve görseli var (Parçalar bölümü).
+
+### 1. Hiwonder Ackermann şasi (Adım 1 ve 6, 2 adet · alındı)
+
+- Nedir: Aracın iskeleti: iki katlı alüminyum gövde, 4 teker ve Ackermann direksiyon. LD-1501MG servo takılı gelir.
+- Ne işe yarar: Bütün parçaları taşır. Ön tekerler servo ile döner (gerçek araba gibi), arka tekerleri iki motor iter.
+- Nasıl takılır: 1) Parçaları kutudan çıkar, listeyle say. 2) Teker dış yüzleri arası genişliği, uzunluğu ve yüksekliği ölç. 3) Üst plakayı ara direklerden sök; alt kat açılır. 4) Vidaları ayrı bir kutuda sakla.
+- Bağlantı: Mekanik parça; elektrik bağlantısı yok.
+- Dikkat: Genişlik tahminen 24–25 cm. 20 cm'yi aşıyorsa montaja geçmeden çözüm bul.
+
+### 2. Jetson Orin Nano Super 8 GB (Adım 7–8, 2 adet)
+
+- Nedir: NVIDIA Jetson Orin Nano Super geliştirme kiti: aracın ana bilgisayarı. 67 TOPS yapay zekâ gücü, 8 GB bellek.
+- Ne işe yarar: Kamera görüntüsünden şeridi, tabelayı ve engeli çıkarır. Direksiyon ve hız kararını verir, komutu Pico'ya yollar.
+- Nasıl takılır: 1) Wi-Fi/BT kartını M.2 Key E yuvasından sök (kart modülün altındaysa önce modülü çıkar). 2) SSD'yi M.2 Key M (2280) yuvasına tak. 3) Üst kata, ortaya M3 aralayıcılarla vidala; fanın üstü açık kalsın. 4) Jetson kolundaki DC jakı tak.
+- Bağlantı: Güç: 5 A sigorta → DC jak 5,5 × 2,5 (iç uç +) → giriş 9–20 V. Kamera ve Pico USB ile bağlanır.
+- Dikkat: DC jakı takmadan önce multimetreyle ölç: iç uç + olmalı. Ekran için DisplayPort kullan (HDMI yok).
+
+### 3. WD Blue SN580 500 GB SSD (Adım 7, 2 adet)
+
+- Nedir: NVMe M.2 2280 hızlı depolama.
+- Ne işe yarar: İşletim sistemi (JetPack), yazılım ve yapay zekâ modelleri burada durur. microSD'den çok daha hızlı ve dayanıklı.
+- Nasıl takılır: 1) Jetson'un altındaki M.2 Key M (2280) yuvasını bul. 2) SSD'yi açılı tak, düz bastır, vidasını sık. 3) JetPack'i SDK Manager ile SSD'ye kur.
+- Bağlantı: Jetson'un M.2 Key M yuvası. Ayrı kablo yok.
+- Dikkat: Wi-Fi kartının yuvasıyla (Key E) karıştırma.
+
+### 4. Arducam B0200 kamera (Adım 10, 2 adet (+1 yedek önerilir))
+
+- Nedir: Sony IMX291 sensörlü USB kamera: 1080p, ≈100° geniş açı.
+- Ne işe yarar: Aracın tek sensörü. Yolu görür; Jetson şerit, tabela ve engeli bu görüntüden çıkarır.
+- Nasıl takılır: 1) 3B baskı kamera direğini üst katın önüne vidala. 2) Kamerayı direğe, öne ve hafif yere bakacak şekilde vidala. 3) USB kablosunu Jetson'a tak, kabloyu direğe kablo bağıyla tuttur. 4) QR kodu gövdede görünür yere yapıştır.
+- Bağlantı: USB (UVC) → Jetson. Sürücü gerekmez.
+- Dikkat: Kural: kameradan başka sensör yok. Kamera açısını test sırasında ayarla.
+
+### 5. JGB37-520 motor, enkodersiz (Adım 2, 6 adet · 4 takılı + 2 yedek)
+
+- Nedir: 12 V redüktörlü (dişli kutulu) DC motor: ≈320 RPM, 6 mm D mil, enkodersiz.
+- Ne işe yarar: Arka tekerleri döndürür; aracı ileri ve geri sürer.
+- Nasıl takılır: 1) Arka tekerleri ve enkoderli orijinal motorları sök. 2) Yeni motoru aynı brakete, aynı vidalarla tak. 3) Tekeri D mile oturt, vidasını sık. 4) Kabloları SOL / SAĞ diye etiketle.
+- Bağlantı: Sol motor → VNH5019 M1A / M1B. Sağ motor → M2A / M2B.
+- Dikkat: Enkoder de sensördür; kural gereği enkodersiz motor. Motor ters dönerse iki ucunu yer değiştir ya da yazılımda düzelt.
+
+### 6. LD-1501MG servo (Adım 5 ve 9, Şasi ile gelir · yedeği Hiwonder'a sorulacak)
+
+- Nedir: Metal dişli, yüksek torklu servo (≈17 kg·cm). Şasiyle takılı gelir.
+- Ne işe yarar: Ön tekerleri sağa ve sola çevirir: aracın direksiyonu.
+- Nasıl takılır: 1) Servo şasiyle takılı gelir; yerinden sökme. 2) Güç uçlarını (+, −) UBEC'in 6,0 V çıkışına bağla. 3) Sinyal ucunu Pico GP15'e bağla. 4) İlk testte servoyu orta konuma al; tekerler düz değilse servo kolunu bir diş kaydır.
+- Bağlantı: Güç: UBEC 6,0 V. Sinyal: Pico GP15 (50 Hz). GND ortak.
+- Dikkat: Servo en fazla 8,4 V kaldırır; bataryaya doğrudan bağlama.
+
+### 7. Raspberry Pi Pico (Adım 9, 3 adet · 2 takılı + 1 yedek)
+
+- Nedir: RP2040 mikrodenetleyici kartı: 133 MHz, 3,3 V mantık seviyesi.
+- Ne işe yarar: Jetson'dan USB ile komut alır. Motor sürücüye ve servoya PWM sinyali üretir, butonu okur, LED'i yakar.
+- Nasıl takılır: 1) Pin başlıklarını lehimle. 2) Üst kata aralayıcıyla ya da çift taraflı bantla sabitle. 3) Micro USB kablosuyla Jetson'a bağla. 4) Sinyal kablolarını pin planına göre tak.
+- Bağlantı: GP2 · GP3 · GP4 → sol motor; GP6 · GP7 · GP8 → sağ motor; GP15 → servo; GP16 → buton; GP17 → LED; 3V3(OUT) → VNH5019 VDD; GND ortak.
+- Dikkat: Jetson'dan 200 ms komut gelmezse Pico motorları durdurmalı (yazılımda).
+
+### 8. Pololu Dual VNH5019 (Adım 4, 2 adet)
+
+- Nedir: Çift kanallı motor sürücü: kanal başına 12 A sürekli, besleme 5,5–24 V.
+- Ne işe yarar: Pico'nun zayıf sinyalini motorların çektiği yüksek akıma çevirir. Hızı ve yönü ayarlar.
+- Nasıl takılır: 1) Alt kata, motorlara yakın sabitle. 2) Sol motoru M1A / M1B'ye, sağ motoru M2A / M2B'ye bağla. 3) VIN / GND'yi motor kesme şalterinden gelen kola bağla. 4) Sinyal pinlerini Pico'ya pin planına göre bağla.
+- Bağlantı: Güç: motor kesme şalteri → VIN / GND. Sinyal: Pico (INA, INB, PWM). VDD ← Pico 3V3.
+- Dikkat: Motor kesme şalteri yalnızca motorları durdurur; Jetson açık kalır.
+
+### 9. ProFuse 3S Li-Po batarya (Adım 3, 2 adet (2 daha önerilir))
+
+- Nedir: 3 hücreli Li-Po: 11,1 V (dolu 12,6 V), 2200 mAh, 40C, XT60 fiş.
+- Ne işe yarar: Aracın bütün enerjisi: motorlar, Jetson ve servo (UBEC üzerinden).
+- Nasıl takılır: 1) Alt kata, ortaya koy. 2) Cırt cırt bantla sabitle. 3) XT60 ucu kolay sökülecek yöne baksın. 4) Montaj bitene kadar fişi takma.
+- Bağlantı: XT60 → 15 A sigorta → ana şalter → XT60 Y.
+- Dikkat: Hücre başına 3,5 V'a (toplam 10,5 V) inince şarja al. Balanslı şarj cihazıyla, güvenlik çantasında şarj et.
+
+### 10. Hobbywing UBEC 5A (Adım 5, 2 adet)
+
+- Nedir: Voltaj düşürücü: çıkış 5,0 / 6,0 / 7,4 V seçilir, 5 A sürekli akım.
+- Ne işe yarar: Batarya 12,6 V'a çıkar, servo en fazla 8,4 V kaldırır. UBEC servoya 6,0 V verir.
+- Nasıl takılır: 1) Alt kata, servoya yakın sabitle. 2) Çıkışı kılavuzdaki jumper ayarıyla 6,0 V'a ayarla. 3) Girişini XT60 Y'nin servo koluna bağla. 4) Çıkışını servoya bağla.
+- Bağlantı: Giriş: XT60 Y servo kolu. Çıkış: servo + ve −.
+- Dikkat: Servoyu takmadan önce çıkışı multimetreyle ölç: 6,0 V olmalı.
+
+### 11. Şalter ve sigorta (Adım 5 ve 11, Araç başına 2 şalter + sigortalar)
+
+- Nedir: İki KCD1 şalter ve bıçak sigorta yuvası: 15 A ana sigorta, 5 A Jetson sigortası.
+- Ne işe yarar: Sigorta kısa devrede hattı keser, yangını önler. Ana şalter aracı açıp kapatır; motor kesme şalteri yalnızca motorları durdurur.
+- Nasıl takılır: 1) 15 A sigortayı bataryadan hemen sonra ana hatta bağla. 2) Ana şalteri sigortadan sonra bağla. 3) Motor kesme şalterini motor kolunda, VNH5019'dan önce bağla. 4) Jetson koluna 5 A sigorta koy. 5) İki şalteri kolay ulaşılan kontrol paneline tak.
+- Bağlantı: Batarya → 15 A sigorta → ana şalter → XT60 Y → motor kesme → VNH5019; ayrıca 5 A sigorta → Jetson.
+- Dikkat: 5 A sigorta ×4 henüz alınmadı (tek eksik).
+
+### 12. Başlat butonu ve LED (Adım 11, 4 buton)
+
+- Nedir: WD16H-P0 16 mm metal anlık buton, yeşil LED ve 330 Ω direnç.
+- Ne işe yarar: Butona basınca araç yarışa başlar (şartnamede 50 puan). Yeşil LED "yazılım hazır" demektir.
+- Nasıl takılır: 1) Butonu ve LED'i kontrol paneline tak. 2) Buton: GP16 ↔ GND (Pico iç pull-up açık). 3) LED: GP17 → 330 Ω → LED uzun bacak (+); kısa bacak → GND.
+- Bağlantı: Buton GP16'ya, LED GP17'ye. İkisi de Pico'ya bağlanır.
+- Dikkat: Buton kolay ulaşılan yerde olmalı.
+
+### 13. Seviye dönüştürücü (Adım 9, 5 adet · 2 takılı + 3 yedek)
+
+- Nedir: 4 kanallı, çift yönlü dönüştürücü: 3,3 V ↔ 5 V.
+- Ne işe yarar: Pico 3,3 V ile çalışır. 5 V isteyen bir sinyal olursa güvenle çevirir, Pico pinlerini korur.
+- Nasıl takılır: 1) Pin başlıklarını lehimle. 2) LV → 3,3 V, HV → 5 V, GND → ortak GND. 3) Pico pinini LV tarafına, 5 V cihazı HV tarafına bağla.
+- Bağlantı: Yalnızca 5 V sinyal isteyen bir cihaz varsa, Pico ile o cihaz arasına.
+- Dikkat: VNH5019 3,3 V sinyalle doğrudan çalışır; dönüştürücü yalnızca gerekirse.
+
+### 14. Kablolar (Adım 5 ve 12, 6 Y kablo · 16 AWG kırmızı ×4, siyah ×2)
+
+- Nedir: XT60 1→2 Y kablolar, 16 AWG silikon kablo (kırmızı / siyah), XT60 konnektörler, 5,5 × 2,5 mm DC jak.
+- Ne işe yarar: Bataryanın gücünü motor, Jetson ve servo kollarına dağıtır.
+- Nasıl takılır: 1) Ana hattı kur: batarya → sigorta → ana şalter. 2) XT60 Y kablolarla üç kola ayır: motor, Jetson, servo. 3) Lehimleri makaronla yalıt. 4) Kabloları kablo bağıyla topla.
+- Bağlantı: Kırmızı = +, siyah = −. Bütün GND'ler ortak.
+- Dikkat: Kablolar tekere ve servo koluna değmemeli.
