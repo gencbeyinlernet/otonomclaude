@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şartname analizi ve strateji · Otonom Araç</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="../site/belge.css">
+</head><body>
+<header><a href="../index.html">← Otonom Araç sitesi</a><a href="../index.html#asistan">Asistana sor</a></header>
+<main>
+<h1 id="otonom-araç--şartname-analizi-ve-kazanma-stratejisi">Otonom Araç
+– Şartname Analizi ve Kazanma Stratejisi</h1>
+<p>Kaynak: <em>18. Uluslararası MEB Robot Yarışması – Otonom Araç
+Kategori Kılavuzu (2026)</em>. Kılavuzdaki müsabaka kartında tarih
+<strong>05/2026</strong>. Yeni sezon kılavuzu çıkınca bu belgeyi
+farklara göre güncelleyin.</p>
+<hr />
+<h2 id="1-özet-nasıl-birinci-olunur">1. Özet: Nasıl birinci olunur?</h2>
+<ul>
+<li><strong>Puan = görev puanları (en fazla 600) + bitirme süresi
+katsayısı (240 − süre sn).</strong></li>
+<li>1 saniye = 1 puan. 1 görev = 50–100 puan. → <strong>Önce %100 görev,
+sonra hız.</strong></li>
+<li>Süre puanı <strong>sadece parkuru bitirene</strong> verilir. Takılıp
+kalmak = süre puanının tamamını kaybetmek.</li>
+<li>Gerçekçi birincilik hedefi: tüm görevler + 60–75 sn'de bitiş ≈
+<strong>765–780 puan</strong>.</li>
+<li>Yaya geçidi, hemzemin geçit, tümsek yeri/sırası, sollanacak aracın
+yeri ve park renk sırası <strong>her yarışmacı için
+değişebilir</strong>. → Hiçbir şeyi koordinata göre kodlamayın; her şeyi
+kamerayla algılayın.</li>
+<li>Işık, ekran, flaş gibi çevresel nedenlerle <strong>itiraz kabul
+edilmez</strong>. → Görüntü işleme ışığa dayanıklı olmalı.</li>
+</ul>
+<h2 id="2-puan-tablosu-müsabaka-kartı">2. Puan tablosu (Müsabaka
+Kartı)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Görev</th>
+<th>Puan</th>
+<th>Şart</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buton ile başlatma</td>
+<td>50</td>
+<td>Bilgisayar bağlamadan, butonla hazır hâle gelmeli</td>
+</tr>
+<tr class="even">
+<td>Trafik ışığı başlangıcı</td>
+<td>50 (2. deneme 25)</td>
+<td>Yeşilden sonra <strong>≤ 3 sn</strong> içinde hareket. 2. denemede
+15 sn'de kalkmazsa o tur diskalifiye</td>
+</tr>
+<tr class="odd">
+<td>Yaya geçidi</td>
+<td>50</td>
+<td>Geçide <strong>≤ 30 cm</strong> kala dur, <strong>≥ 5 sn</strong>
+bekle</td>
+</tr>
+<tr class="even">
+<td>Hemzemin geçit</td>
+<td>50</td>
+<td>Aynı: ≤ 30 cm, ≥ 5 sn</td>
+</tr>
+<tr class="odd">
+<td>Hız tümseği</td>
+<td>50</td>
+<td>Şeritten/parkurdan çıkmadan geç. Elle yardım = 0 puan</td>
+</tr>
+<tr class="even">
+<td>Araç sollama</td>
+<td>100</td>
+<td>Sadece "sollama serbest" bölgesinde sollamalı</td>
+</tr>
+<tr class="odd">
+<td>Çıkmaz yol</td>
+<td>100</td>
+<td>Çıkmaz yola girmeden <strong>sağa</strong> dönmeli</td>
+</tr>
+<tr class="even">
+<td>Kırmızı alana park</td>
+<td>100</td>
+<td>Aracın tamamı kırmızı alanın içinde durmalı</td>
+</tr>
+<tr class="odd">
+<td>Bölge tamamlama</td>
+<td>50</td>
+<td>Parkurdan çıkmadan; sollama yasağı bölgelerinde şerit ihlali
+yapmadan</td>
+</tr>
+<tr class="even">
+<td>Bitirme süresi katsayısı</td>
+<td>240 − süre</td>
+<td>Sadece parkuru tamamlayana</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Azami tur süresi: <strong>4 dk (240 sn)</strong>. Süre araç
+<strong>hareket ettiği an</strong> başlar; ışıkta beklemek süreye
+sayılmaz.</li>
+<li>Eşitlikte kısa süre kazanır.</li>
+<li>Şerit ihlali: aracın <strong>herhangi bir parçasının</strong> orta
+beyaz çizgiyi geçip karşı şeridin siyah zeminine taşması.</li>
+</ul>
+<h2 id="3-diskalifiye-ve-teknik-kontrol-riskleri">3. Diskalifiye ve
+teknik kontrol riskleri</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Kural</th>
+<th>Ne yapmalı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20 × 30 cm kutuya <strong>rahatça</strong> sığmalı, yükseklik ≤ 25
+cm, tekerlek çapı ≤ 10 cm</td>
+<td>Kamera direği, kablo, buton dahil ölçün. Hedef ≤ 18 × 28 × 23
+cm</td>
+</tr>
+<tr class="even">
+<td><strong>Sadece kamera.</strong> Mesafe, IR, ultrasonik, Lidar ve
+"her türlü elektronik veya mekanik sensör" yasak</td>
+<td><strong>Enkoder, IMU, derinlik kamerası, GPS kullanmayın.</strong>
+Kontrolde "kamera dışında sensör içermiyor mu" bakılıyor; bağlı olmasa
+da kartta durması risk</td>
+</tr>
+<tr class="odd">
+<td>Wi-Fi, Bluetooth, IR, RF modülleri yarışmada <strong>kapalı</strong>
+olmalı</td>
+<td>Raspberry Pi 5: <code>config.txt</code> ile
+<code>dtoverlay=disable-wifi</code>, <code>dtoverlay=disable-bt</code>.
+Jetson: M.2 Wi-Fi kartını sökün. ESP32 yerine kablosuz modülü olmayan
+MCU (Pico/Arduino Nano). RC alıcısı olmasın</td>
+</tr>
+<tr class="even">
+<td>Yazılım tamamen takıma ait</td>
+<td>Blok tabanlı/hazır kontrol yazılımı yasak. Donkeycar, openpilot gibi
+hazır otonom sürüş projeleri kullanmayın. OpenCV gibi kütüphaneler
+kullanılabilir; karar ve kontrol kodu sizin olmalı</td>
+</tr>
+<tr class="odd">
+<td>Yarışma günü sadece tekerlek ve pil değişir</td>
+<td>Gövde değişirse diskalifiye. Tasarımı kayıt fotoğrafından önce
+dondurun</td>
+</tr>
+<tr class="even">
+<td>Kare kod sabit gövdede olmalı</td>
+<td>Sökülebilir parçaya yapıştırmayın</td>
+</tr>
+<tr class="odd">
+<td>Hakem izni olmadan araca dokunmak</td>
+<td>O tur diskalifiye</td>
+</tr>
+<tr class="even">
+<td>Şarj için ek süre yok</td>
+<td>Dolu yedek bataryalarla gelin</td>
+</tr>
+<tr class="odd">
+<td>Piste iz/zarar, kesici parça, sıvı/yanıcı enerji yasak</td>
+<td>Kauçuk teker, yuvarlatılmış kenar, Li-Po/Li-ion pil</td>
+</tr>
+</tbody>
+</table>
+<p>Gri alanları (ör. pil voltajı ölçümü) resmî kanaldan
+<strong>yazılı</strong> sorun.</p>
+<h2 id="4-parkur-analizi-şekil-1">4. Parkur analizi (Şekil 1)</h2>
+<ul>
+<li>Alan <strong>10 m × 6 m</strong>, siyah zemin, beyaz şerit
+çizgileri.</li>
+<li>İki şeritli yol genişliği ≈ <strong>100 cm</strong> (yaya geçidi
+1000 mm; park alanı 3 × 280 + 4 × 40 = 1000 mm). Şerit ≈ 50 cm.</li>
+<li>Kesik orta çizgi aralığı 200 mm (Şekil 2). Bu bilinen aralık,
+kamerayla mesafe/hız ölçmek için kullanılabilir.</li>
+</ul>
+<p><strong>Rota (Şekil 1'den yorum):</strong></p>
+<ol type="1">
+<li>Başlangıç sol üstte, doğuya doğru. Trafik ışığı başlangıçtan
+<strong>1 m</strong> ileride (±%10), aracın sağında.</li>
+<li>Üst düzlük: sollama yasağı (karşı şeritte sarı araç), geçit.</li>
+<li>Sağ üst viraj (sarı araç) → sağ dikey kol: hız tümseği.</li>
+<li>Alt düzlük batıya: geçit, sarı araç, sonra sollama serbest
+bölge.</li>
+<li>Sol altta T-kavşak: düz devam <strong>çıkmaz yol</strong>. Doğrusu
+<strong>sağa dönüp</strong> S kısmına girmek.</li>
+<li>S kısmı: 3. sıra doğuya → sağda U dönüşü → 2. sıra batıya.</li>
+<li><ol start="2" type="1">
+<li>sıranın sonunda kırmızı/mavi/yeşil park alanları.</li>
+</ol></li>
+</ol>
+<ul>
+<li>Rota uzunluğu (ölçekten kaba tahmin): <strong>35–40 m</strong>.</li>
+<li>Gönderilen renkli S pist görseli 2026 Şekil 1'den farklı (çıkmaz yol
+yok). Esas alınacak olan güncel kılavuzdaki şekil.</li>
+</ul>
+<p><strong>Nesneler:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Nesne</th>
+<th>Ölçü</th>
+<th>Algılama ipucu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Yaya geçidi</td>
+<td>1000 × 400 mm; 50 mm çubuk, 50 mm ara, 200 mm boy</td>
+<td>Paralel kısa beyaz çubuklar</td>
+</tr>
+<tr class="even">
+<td>Hemzemin geçit</td>
+<td>1000 × 400 mm; ray + travers deseni</td>
+<td>Izgara deseni</td>
+</tr>
+<tr class="odd">
+<td>Hız tümseği</td>
+<td>1000 × 300 mm, <strong>10 mm</strong> yükseklik, sarı-siyah</td>
+<td>Yerde sarı-siyah şeritler</td>
+</tr>
+<tr class="even">
+<td>Park alanları</td>
+<td>Her biri <strong>400 × 280 mm</strong>, 40 mm beyaz ayraç; şerit
+sonundan 300 mm sonra</td>
+<td>Büyük renkli dikdörtgenler</td>
+</tr>
+<tr class="odd">
+<td>Trafik ışığı</td>
+<td>30–35 cm yükseklik</td>
+<td>3 lamba; konum + renk</td>
+</tr>
+<tr class="even">
+<td>Tabelalar</td>
+<td>13 cm levha + 20 cm direk; nesnenin <strong>başlangıcına
+hizalı</strong>, yol kenarında</td>
+<td>Yaya, hemzemin, tümsek, sollama serbest, çıkmaz yol, park</td>
+</tr>
+<tr class="odd">
+<td>Sollanacak araç</td>
+<td><strong>Turuncu</strong>, 20 × 30 × 25 cm, 1 adet</td>
+<td>Kendi şeridinde turuncu blok</td>
+</tr>
+<tr class="even">
+<td>Yasak bölge araçları</td>
+<td><strong>Sarı</strong>, 20 × 45 × 25 cm</td>
+<td>Karşı şeritte sarı blok</td>
+</tr>
+<tr class="odd">
+<td>Bölge sınırları</td>
+<td>Yol kenarında <strong>mavi</strong> işaretler</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-süre-bütçesi">5. Süre bütçesi</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Kalem</th>
+<th>0,7 m/s</th>
+<th>1,0 m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sürüş (~38 m)</td>
+<td>~54 sn</td>
+<td>~38 sn</td>
+</tr>
+<tr class="even">
+<td>2 × durma (5,5 sn) + yavaşlama</td>
+<td>~13 sn</td>
+<td>~13 sn</td>
+</tr>
+<tr class="odd">
+<td>Sollama, park, viraj yavaşlaması</td>
+<td>~6 sn</td>
+<td>~6 sn</td>
+</tr>
+<tr class="even">
+<td><strong>Toplam / süre puanı</strong></td>
+<td><strong>~73 sn → +167</strong></td>
+<td><strong>~57 sn → +183</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Sonuç: Düzlüklerde ≥ 1 m/s yapabilen araç gerekir. <strong>107 RPM
+motor bunun için yavaş</strong> (bkz. malzeme listesi).</p>
+<h2 id="6-görev-bazlı-strateji">6. Görev bazlı strateji</h2>
+<p><strong>Buton + trafik ışığı (100):</strong></p>
+<ul>
+<li>Program açılışta otomatik başlasın (systemd servisi). Butona basınca
+"hazır" LED'i yansın.</li>
+<li>Işık kutusunu bul; 3 lambadan hangisinin yandığını <strong>konum +
+renk</strong> ile belirle.</li>
+<li>Yeşili 3 ardışık karede görünce kalk. Önce kırmızı/sarı görülmüş
+olmalı (erken kalkış koruması). Hedef tepki &lt; 0,5 sn.</li>
+</ul>
+<p><strong>Yaya geçidi / hemzemin (100):</strong></p>
+<ul>
+<li>Kuşbakışı (IPM) görüntüde mesafeyi cm olarak ölç. Geçide 10–20 cm
+kala dur.</li>
+<li><strong>5,5–6 sn</strong> bekle (5,0 sn risklidir).</li>
+<li>Yaya = paralel çubuk; hemzemin = ızgara. Tabela erken uyarı olarak
+kullanılır.</li>
+<li>Kameranın kör bölgesi durma mesafesinden kısa olmalı. Değilse geçidi
+uzaktan ölç, kalan mesafeyi görsel odometriyle say.</li>
+</ul>
+<p><strong>Hız tümseği (50):</strong></p>
+<ul>
+<li>Taban yüksekliği ≥ 2 cm. Tümseğe yavaş gir.</li>
+<li>Tümsek üstünde direksiyonu son değerde tut (kamera açısı değişir,
+şerit hesabı bozulur).</li>
+<li>Sarı-siyah tümseği sarı araçla karıştırma: tümsek yerde düz, araç
+yüksek blok.</li>
+</ul>
+<p><strong>Sollama (100):</strong></p>
+<ul>
+<li>"Sollama serbest" tabelasını görünce izin bayrağını aç.</li>
+<li>Kendi şeridinde turuncu blok + izin + karşı şerit boş → sol şeride
+geç, geç, sağa dön.</li>
+<li>Kamera sadece önü görür: turuncu blok görüntüden çıktıktan sonra ~75
+cm daha ilerle (mesafeyi kesik çizgi sayarak ölç). İstersen yan kamera
+ile doğrula.</li>
+<li>Yasak bölgede <strong>asla</strong> şerit değiştirme.</li>
+</ul>
+<p><strong>Çıkmaz yol (100):</strong></p>
+<ul>
+<li>Çıkmaz yol tabelası (mavi kare, beyaz T) + düz yolun bittiğini
+algıla.</li>
+<li>Kavşakta "sağ kenar çizgisini takip et" moduna geç → araç doğal
+olarak sağa döner.</li>
+</ul>
+<p><strong>Park (100):</strong></p>
+<ul>
+<li>Kırmızıyı uzaktan bul. Renk sırası her yarışmada değişir.</li>
+<li>Şerit çizgileri bitmeden yanal kaymaya başla; 280 mm genişliğin
+ortasına hizalan.</li>
+<li>20 × 30 araçla pay sadece <strong>±4 cm yan, ±5 cm boy</strong>. →
+Aracı küçük tutun.</li>
+<li>HSV'de kırmızı (0–10 ve 170–180) ile turuncuyu (≈10–25) ayırın;
+şekil/konumla doğrulayın.</li>
+</ul>
+<p><strong>Bölge tamamlama (50):</strong></p>
+<ul>
+<li>Virajda iç şeride kesme yapma; şerit merkezini takip et.</li>
+</ul>
+<p><strong>Elle yerleştirme sonrası:</strong></p>
+<ul>
+<li>Araç pistten çıkarsa yarışmacı onu çıktığı yere koyar. Araç
+kaldırılınca durmalı, yere konunca şeridi bulup
+<strong>kendiliğinden</strong> devam etmeli.</li>
+</ul>
+<h2 id="7-yazılım-mimarisi">7. Yazılım mimarisi</h2>
+<pre><code>Kamera (sabit pozlama) → distorsiyon düzeltme + kuşbakışı (IPM)
+  → Şerit algılama (beyaz eşik, sağ kenar + orta çizgi)
+  → Nesne dedektörleri (ışık, geçitler, tümsek, turuncu/sarı araç, park renkleri, tabelalar)
+  → Görev durum makinesi (FSM)
+  → Kontrol: Pure Pursuit direksiyon + hız profili
+  → MCU (PWM, 200 ms komut gelmezse dur)
+  → Kayıt: her turun görüntü + kararları diske</code></pre>
+<ul>
+<li>Durumlar: BEKLE_BUTON → BEKLE_YEŞİL → ŞERİT_TAKİP ↔︎ {DUR_GEÇİT,
+TÜMSEK, SOLLAMA, KAVŞAK_SAĞ, PARK} → BİTTİ; ayrıca KAYIP (şerit yok →
+dur, ara).</li>
+<li>Enkoder yasak → hız/mesafe kamerayla: kesik çizgi sayımı veya
+kuşbakışı görüntüde faz korelasyonu
+(<code>cv2.phaseCorrelate</code>).</li>
+<li>Pozlama, beyaz dengesi ve odak <strong>kilitli</strong> olmalı. Kısa
+pozlama (≤ 4 ms) hareket bulanıklığını önler.</li>
+<li>Renk eşikleri tek bir ayar dosyasında olmalı; deneme turunda salon
+ışığına göre güncellenir.</li>
+<li>Tabelalar için klasik yöntem (renk + şekil + şablon) veya kendi
+topladığınız veriyle eğittiğiniz küçük bir model.</li>
+</ul>
+<h2 id="8-geliştirme-planı">8. Geliştirme planı</h2>
+<ol type="1">
+<li>Donanım, güç, kamera montajı; kablolu gamepad ile elle sürüş.</li>
+<li>Tüm nesnelerin farklı ışıkta video kaydı (veri seti).</li>
+<li>Kamera kalibrasyonu (satranç tahtası) + kuşbakışı dönüşüm.</li>
+<li>Şerit takibi: önce yavaş, sonra hızlı.</li>
+<li>Buton + trafik ışığı (LED'li ışık simülatörüyle test).</li>
+<li>Geçitlerde durma, tümsek.</li>
+<li>Sollama, çıkmaz yol, park.</li>
+<li>Tam tur + hız profili optimizasyonu.</li>
+<li>Dayanıklılık: nesne yerlerini ve park renklerini rastgele değiştirip
+50+ tam tur. Başarı oranını tabloya yazın.</li>
+</ol>
+<p><strong>Test pisti:</strong> mat siyah zemin (parlak zemin yansıma
+yapar), beyaz bant, gerçek ölçüde tabelalar, turuncu 20 × 30 × 25 kutu,
+sarı 20 × 45 × 25 kutu, 10 mm tümsek, 3 renk park alanı. Yer yoksa en
+az: başlangıç + geçitli düzlük + U dönüşü + T-kavşak/çıkmaz yol +
+park.</p>
+<h2 id="9-yarışma-günü-kontrol-listesi">9. Yarışma günü kontrol
+listesi</h2>
+<ul>
+<li>Deneme turunda pozlama/beyaz dengesi/renk eşiklerini salona göre
+ayarla.</li>
+<li>Wi-Fi/BT kapalı (kart sökülü) imajla gel; hakeme gösterebil.</li>
+<li>Dolu yedek bataryalar; aynı tip yedek elektronik.</li>
+<li>Kare kod sağlam, araç kayıt fotoğrafıyla aynı.</li>
+<li>Bekleme süreleri 5,5–6 sn; geçitte durma mesafesi 10–20 cm.</li>
+</ul>
+</main>
+</body></html>

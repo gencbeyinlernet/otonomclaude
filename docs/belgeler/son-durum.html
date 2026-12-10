@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Son durum: alınanlar, kablolama, montaj · Otonom Araç</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="../site/belge.css">
+</head><body>
+<header><a href="../index.html">← Otonom Araç sitesi</a><a href="../index.html#asistan">Asistana sor</a></header>
+<main>
+<h1 id="son-durum-alınanlar-kablolama-montaj-10122026">Son Durum:
+Alınanlar, Kablolama, Montaj (10.12.2026)</h1>
+<p>Takım: Rize Borsa İstanbul MTAL, Bilişim Teknolojileri. Hedef: MEB
+Robot Yarışması Otonom Araç kategorisinde birincilik, birebir aynı 2
+araç, toplam bütçe 220.000 TL.</p>
+<h2 id="1-bir-araçta-neler-var">1. Bir araçta neler var</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Parça</th>
+<th>Görev</th>
+<th>2 araç için adet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hiwonder Ackermann şasi</td>
+<td>Gövde ve direksiyon; LD-1501MG servo ile gelir</td>
+<td>2 (alındı)</td>
+</tr>
+<tr class="even">
+<td>NVIDIA Jetson Orin Nano Super Developer Kit 8 GB</td>
+<td>Kamera görüntüsünü işler, karar verir (67 TOPS)</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>WD Blue SN580 500 GB NVMe (M.2 2280)</td>
+<td>İşletim sistemi ve modeller; Jetson'un altına takılır</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Arducam B0200 (Sony IMX291, 1080p, ≈100°, USB UVC)</td>
+<td>Aracın tek sensörü</td>
+<td>2 (+1 yedek önerilir)</td>
+</tr>
+<tr class="odd">
+<td>JGB37-520 12 V ≈320 RPM enkodersiz motor (6 mm D mil)</td>
+<td>Arka tekerler</td>
+<td>6 (4 takılı + 2 yedek)</td>
+</tr>
+<tr class="even">
+<td>LD-1501MG servo (17 kg·cm, metal dişli, 6–8,4 V)</td>
+<td>Ön tekerleri çevirir</td>
+<td>şasiyle gelir</td>
+</tr>
+<tr class="odd">
+<td>Pololu Dual VNH5019 (5,5–24 V, kanal başına 12 A sürekli, 3,3 V
+sinyal uyumlu)</td>
+<td>İki arka motoru sürer</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Raspberry Pi Pico (pin başlıksız, kablosuz modül yok)</td>
+<td>Motor ve servo PWM sinyali, buton, LED</td>
+<td>3 (2 + 1 yedek); pin header lehimlenecek</td>
+</tr>
+<tr class="odd">
+<td>ProFuse 11,1 V 3S 2200 mAh 40C Li-Po, XT60</td>
+<td>Aracın tüm enerjisi</td>
+<td>2 (2 tane daha önerilir)</td>
+</tr>
+<tr class="even">
+<td>Hobbywing UBEC 5A V2-Air (5,0 / 6,0 / 7,4 V seçilir)</td>
+<td>Servoyu 6,0 V ile besler</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>KCD1 şalter</td>
+<td>Ana şalter + motor kesme şalteri</td>
+<td>6 (araç başına 2 + 2 yedek)</td>
+</tr>
+<tr class="even">
+<td>Bıçak sigorta yuvası, 15 A sigorta</td>
+<td>Ana hat koruması</td>
+<td>6 + 6</td>
+</tr>
+<tr class="odd">
+<td>5 A bıçak sigorta</td>
+<td>Jetson hattı koruması</td>
+<td><strong>4 adet alınacak (tek eksik)</strong></td>
+</tr>
+<tr class="even">
+<td>XT60 1→2 Y kablo</td>
+<td>Gücü motor, Jetson ve servo kollarına böler</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>16 AWG silikon kablo (kırmızı ×4, siyah ×2), 52'li XT60 konnektör
+seti ×2</td>
+<td>Güç kabloları</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>5,5 × 2,5 mm DC jak</td>
+<td>Jetson güç girişi</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>4 kanal seviye dönüştürücü (3,3 ↔︎ 5 V)</td>
+<td>Gerekirse sinyal için</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>WD16H-P0 16 mm anlık buton + yeşil LED + 330 Ω</td>
+<td>Başlat butonu (50 puan) ve "hazır" ışığı</td>
+<td>4 buton</td>
+</tr>
+<tr class="odd">
+<td>M3 aralayıcı seti, M3 vida seti</td>
+<td>Montaj</td>
+<td>1 + 1</td>
+</tr>
+</tbody>
+</table>
+<p>Takımda zaten var: Li-Po balanslı şarj cihazı, 128 GB microSD,
+DisplayPort kablosu/adaptör (Jetson'da HDMI yok, DisplayPort var), micro
+USB kablo ×3, 1×40 pin header ×3, jumper kablolar, LED'ler.</p>
+<p>İade edilecekler: MG995 servo ×4 (şasinin LD-1501MG servosu
+kullanılacak), 12 V 107 RPM motor ×4 (yavaş), TB6612FNG ×4 (akımı
+yetersiz, VNH5019 alındı).</p>
+<p>Maliyet: siparişler ≈106.400 TL, iadeler düşülünce ≈102.500 TL, şasi
+dahil ≈138.500 TL. Bütçe 220.000 TL.</p>
+<p>Önerilen ek alımlar: 5 A bıçak sigorta ×4 (zorunlu), ProFuse 2200 ×2,
+Arducam ×1 yedek. Şasi gelip ölçülünce aynı tip yedek teker. Hiwonder'a
+LD-1501MG yedeği sorulacak.</p>
+<h2 id="2-jetsonun-gücü">2. Jetson'un gücü</h2>
+<p>Jetson için ayrı güç kaynağı gerekmez. Bataryadan doğrudan
+beslenir:</p>
+<p>batarya → 15 A sigorta → ana şalter (KCD1) → XT60 Y → <strong>5 A
+sigorta</strong> → 5,5 × 2,5 mm DC jak (iç uç +) → Jetson</p>
+<ul>
+<li>Jetson taşıyıcı kartının DC girişi 9–20 V kabul eder (en fazla 4,2
+A). 3S batarya 10,5–12,6 V verir; doğrudan uygundur.</li>
+<li>Kutudan çıkan 19 V adaptör masa başında kullanılır.</li>
+<li>Testte voltaj düşüşünden Jetson kendi kendine yeniden başlarsa 12 V
+→ 19 V step-up eklenir. Şimdiden alınmaz.</li>
+<li>DC jakı takmadan önce multimetreyle kutup ölçülür: iç uç +.</li>
+</ul>
+<h2 id="3-güç-hattı-tüm-kollar">3. Güç hattı (tüm kollar)</h2>
+<ul>
+<li>Ana hat: batarya (3S, 11,1 V) → 15 A sigorta → ana şalter KCD1 →
+XT60 Y (3 kola ayrılır).</li>
+<li>Motor kolu: motor kesme şalteri KCD1 → VNH5019 VIN/GND → sol motor
+M1A/M1B, sağ motor M2A/M2B.</li>
+<li>Jetson kolu: 5 A sigorta → DC jak (5,5 × 2,5, iç uç +) → Jetson
+(9–20 V).</li>
+<li>Servo kolu: UBEC (6,0 V) → LD-1501MG servo.</li>
+<li>Bütün GND'ler ortak. Motor kesme şalteri yalnızca motorları
+durdurur, Jetson açık kalır.</li>
+<li>Kırmızı kablo = +, siyah kablo = −.</li>
+</ul>
+<h2 id="4-sinyal-yolu-ve-pico-pin-planı-öneri">4. Sinyal yolu ve Pico
+pin planı (öneri)</h2>
+<p>Kamera →USB→ Jetson →USB→ Pico →PWM→ VNH5019 + servo</p>
+<table>
+<thead>
+<tr class="header">
+<th>Pico pini</th>
+<th>Bağlantı</th>
+<th>Görev</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GP2, GP3</td>
+<td>VNH5019 M1INA, M1INB</td>
+<td>Sol motor yönü</td>
+</tr>
+<tr class="even">
+<td>GP4</td>
+<td>M1PWM</td>
+<td>Sol motor hızı</td>
+</tr>
+<tr class="odd">
+<td>GP6, GP7</td>
+<td>M2INA, M2INB</td>
+<td>Sağ motor yönü</td>
+</tr>
+<tr class="even">
+<td>GP8</td>
+<td>M2PWM</td>
+<td>Sağ motor hızı</td>
+</tr>
+<tr class="odd">
+<td>GP15</td>
+<td>Servo sinyal</td>
+<td>Direksiyon, 50 Hz</td>
+</tr>
+<tr class="even">
+<td>GP16</td>
+<td>Başlat butonu → GND</td>
+<td>İç pull-up açık</td>
+</tr>
+<tr class="odd">
+<td>GP17</td>
+<td>330 Ω → LED → GND</td>
+<td>Hazır ışığı</td>
+</tr>
+<tr class="even">
+<td>3V3(OUT)</td>
+<td>VNH5019 VDD</td>
+<td>Mantık beslemesi</td>
+</tr>
+<tr class="odd">
+<td>GND</td>
+<td>Ortak GND</td>
+<td>Bütün toprak hatları</td>
+</tr>
+</tbody>
+</table>
+<p>Bu bir öneridir; kod yazılırken pin numaraları buna göre ayarlanır.
+Pico'ya pin başlıkları lehimlenir. Pico, Jetson'dan USB ile komut alır
+ve PWM'e çevirir. Jetson'dan 200 ms komut gelmezse Pico motorları
+durdurmalı.</p>
+<h2 id="5-montaj-adımları-12-adım">5. Montaj adımları (12 adım)</h2>
+<ol type="1">
+<li>Şasiyi aç, say, ölç: parçaları listeyle karşılaştır; teker dış
+yüzleri arası genişliği ölç; uzunluk ve yüksekliği not al. Genişlik 20
+cm'yi aşıyorsa montaja geçmeden çözüm bul.</li>
+<li>Arka motorları değiştir: enkoderli orijinal motorları sök, JGB37-520
+enkodersiz motorları aynı yuvaya tak, tekerleri D mile oturt, kabloları
+SOL/SAĞ diye etiketle. Kural: kameradan başka sensör yok.</li>
+<li>Bataryayı yerleştir: alt kata, ortaya; cırt cırt bantla; XT60 ucu
+kolay sökülecek yöne. Montaj boyunca batarya takılı olmasın.</li>
+<li>Motor sürücüyü bağla: VNH5019'u motorlara yakın sabitle; sol motor
+M1A/M1B, sağ motor M2A/M2B; VIN/GND motor kesme şalterinden. Motor ters
+dönerse iki ucunu değiştir ya da yazılımda düzelt.</li>
+<li>Güç dağıtımını kur: batarya → 15 A sigorta → ana şalter; XT60 Y ile
+üç kola ayır; Jetson koluna 5 A sigorta; UBEC'i 6,0 V'a ayarla. GND'ler
+ortak.</li>
+<li>Üst katı kapat: kabloları deliklerden geçir, üst plakayı ara
+direklere vidala, kabloları topla. Kablolar tekere ve servo koluna
+değmemeli.</li>
+<li>Jetson'u hazırla: Wi-Fi/BT kartını M.2 Key E yuvasından sök; SSD'yi
+M.2 Key M (2280) yuvasına tak; JetPack'i SSD'ye kur.</li>
+<li>Jetson'u yerleştir: üst kata, ortaya; fanın üstü açık; Jetson
+kolundaki DC jakı tak; masa başında 19 V adaptör. Takmadan önce DC jakın
+iç ucunun + olduğunu ölç.</li>
+<li>Pico ve seviye dönüştürücü: pin başlıklarını lehimle; Pico'yu USB
+ile Jetson'a bağla; sinyal kablolarını pin planına göre tak; seviye
+dönüştürücü yalnızca gerekirse.</li>
+<li>Kamera ve QR kod: kamerayı 3B baskı direğe öne bakacak şekilde tak;
+USB ile Jetson'a bağla; QR kodu sabit gövdede görünür yere
+yapıştır.</li>
+<li>Şalterler, buton, LED: iki şalteri kontrol paneline tak; başlat
+butonu GP16 ↔︎ GND; LED GP17 → 330 Ω → LED → GND. Buton kolay ulaşılır
+yerde olmalı.</li>
+<li>Kablolama ve son kontrol: kabloları topla, her bağlantıyı tek tek
+kontrol et, aracı 20 × 30 × 25 cm kutuya göre ölç. İkinci aracı aynı
+adımlarla kur.</li>
+</ol>
+<h2 id="6-i̇lk-test-sırası">6. İlk test sırası</h2>
+<ol type="1">
+<li>Batarya takılı değilken multimetreyle + ile − arasında kısa devre
+var mı bak.</li>
+<li>İki şalter kapalıyken bataryayı tak.</li>
+<li>Ana şalteri aç; UBEC çıkışı 6,0 V mu ölç.</li>
+<li>Jetson açılıyor mu, fan dönüyor mu bak.</li>
+<li>Tekerler havadayken motor kesme şalterini aç, motorları dene.</li>
+<li>Servo orta konumda tekerler düz duruyor mu bak.</li>
+<li>Buton ve LED'i dene. Batarya 10,5 V'a (hücre başına 3,5 V) inince
+şarja al. Hepsi tamamsa yerel pistte ilk sürüş.</li>
+</ol>
+<h2 id="7-ölçü-durumu-şasi-fotoğrafından-tahmin">7. Ölçü durumu (şasi
+fotoğrafından tahmin)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Ölçü</th>
+<th>Araç (tahmini)</th>
+<th>Sınır</th>
+<th>Durum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Genişlik</td>
+<td>≈24–25 cm</td>
+<td>20 cm</td>
+<td>Aşıyor olabilir, ölçülmeli</td>
+</tr>
+<tr class="even">
+<td>Uzunluk</td>
+<td>≈30 cm</td>
+<td>30 cm</td>
+<td>Sınırda</td>
+</tr>
+<tr class="odd">
+<td>Yükseklik</td>
+<td>≈23 cm</td>
+<td>25 cm</td>
+<td>Uygun</td>
+</tr>
+<tr class="even">
+<td>Teker çapı</td>
+<td>≈9,6 cm</td>
+<td>10 cm</td>
+<td>Uygun</td>
+</tr>
+</tbody>
+</table>
+<p>Kural: araç 20 × 30 cm kutuya rahatça sığmalı, yükseklik ≤ 25 cm,
+teker çapı ≤ 10 cm. Genişlik aşarsa: 1) enkodersiz kısa motor, 2) dar
+teker veya kısa kaplin, 3) 3B baskı yeni motor braketi.</p>
+<h2 id="8-sıradaki-işler">8. Sıradaki işler</h2>
+<ol type="1">
+<li>Şasi gelince genişliği ölç.</li>
+<li>5 A bıçak sigorta ×4 al.</li>
+<li>Kamera direği ve kontrol panelini 3B yazıcıda bas.</li>
+<li>MG995, 107 RPM motor ve TB6612'yi iade et.</li>
+<li>Hiwonder'a LD-1501MG yedeğini sor; ölçünce yedek teker al.</li>
+<li>JetPack'i kur, kamerayı test et.</li>
+<li>Yerel test pisti kur, sürüş denemesi yap.</li>
+</ol>
+<h2 id="9-yazılım-kurulum-notları">9. Yazılım kurulum notları</h2>
+<ul>
+<li>Jetson Orin Nano geliştirme kitinde HDMI yok; ekran için DisplayPort
+kullanılır.</li>
+<li>İlk kurulum için 128 GB microSD var. Sistemi SSD'ye kurmak için
+NVIDIA SDK Manager (Ubuntu yüklü bir bilgisayar) kullanılır. "Super"
+performans modu için JetPack 6.2 veya daha yenisi gerekir.</li>
+<li>Yarışmada program açılışta otomatik başlamalı (systemd servisi);
+butona basınca araç hazır olur, LED yanar.</li>
+<li>Wi-Fi/BT kartı sökülü olmalı; hakeme gösterilebilmeli.</li>
+</ul>
+</main>
+</body></html>

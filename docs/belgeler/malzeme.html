@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malzeme listesi (ilk plan) · Otonom Araç</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="../site/belge.css">
+</head><body>
+<header><a href="../index.html">← Otonom Araç sitesi</a><a href="../index.html#asistan">Asistana sor</a></header>
+<main>
+<h1
+id="malzeme-listesi--son-hâl-jetson-orin-nano-2-araç--220000-">Malzeme
+Listesi – Son Hâl: Jetson Orin Nano (2 Araç, ≤ 220.000 ₺)</h1>
+<p>Kaynaklar: <em>Otonom Araç Bütçe ve Proforma Taslağı</em>, takım
+arkadaşının değerlendirmesi, 2026 Otonom Araç Kategori Kılavuzu,
+satıcı/üretici sayfaları (arama sonuçları).</p>
+<ul>
+<li>Taslakta olan ürünlerde taslaktaki birim fiyat kullanıldı.</li>
+<li><strong>"Bütçe payı"</strong> yazan satırlar yeni ürünlerdir. Fiyat
+tahminidir, satıcıdan teyit edilecek.</li>
+<li>İki araç aynı donanımla kurulur; birbirinin yedek parçası olur.</li>
+<li>Yedek parçalar kullanılan parçayla <strong>aynı model</strong>
+olmalı (Kılavuz 5.1).</li>
+</ul>
+<hr />
+<h2 id="1-ana-kart-kararı-jetson-orin-nano-super">1. Ana kart kararı:
+Jetson Orin Nano Super</h2>
+<ul>
+<li>Takım kararı: Jetson Orin Nano Super 8 GB (2 adet).</li>
+<li>Avantajları: GPU ile derin öğrenme (YOLO vb.) hızlı çalışır;
+Wi-Fi/BT kartı (M.2 Key E) <strong>sökülebilir</strong> → kablosuz
+kuralı fiziksel olarak sağlanır.</li>
+<li>Bedeli: Pi 5'e göre ≈ 53.000 ₺ fazla. Bütçeye sığması için Bölüm
+4'teki kalemler kesildi.</li>
+</ul>
+<p><strong>Jetson'a özel notlar:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Konu</th>
+<th>Uygulama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kutudan çıkanlar</td>
+<td>Modül + taşıyıcı kart, soğutucu fan, 19 V adaptör, Wi-Fi/BT
+kartı</td>
+</tr>
+<tr class="even">
+<td>Depolama</td>
+<td>Kitte depolama yok → 500 GB NVMe SSD (listede); ilk kurulum için 128
+GB microSD</td>
+</tr>
+<tr class="odd">
+<td>Araçta besleme</td>
+<td>3S → <strong>ayrı sigorta</strong> → 5,5 × 2,5 mm DC jak. Taşıyıcı
+kartın DC girişi <strong>9–20 V</strong> (NVIDIA forumundaki kart
+spesifikasyonu alıntıları); 3S (10,5–12,6 V) doğrudan uygun. 19 V
+step-up yalnızca testte voltaj düşüşünden reset olursa eklenir.</td>
+</tr>
+<tr class="even">
+<td>Masada besleme</td>
+<td>Kitin kendi 19 V adaptörü (laboratuvar güç kaynağına gerek
+kalmaz)</td>
+</tr>
+<tr class="odd">
+<td>Yarışma</td>
+<td>Wi-Fi/BT kartı sökülür; program açılışta otomatik başlar
+(systemd)</td>
+</tr>
+<tr class="even">
+<td>Kamera / Pico</td>
+<td>Jetson USB portlarına bağlanır</td>
+</tr>
+<tr class="odd">
+<td>Buton / LED</td>
+<td>Jetson 40 pin GPIO (3,3 V)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-şasi-hiwonder-ackermann-steering-chassis--2-alindi">2. Şasi:
+Hiwonder Ackermann Steering Chassis × 2 (ALINDI)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Özellik</th>
+<th>Değer</th>
+<th>Durum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Taban plakası</td>
+<td>270 × 120,5 mm, alüminyum</td>
+<td>Tekerlekli dış ölçü değil</td>
+</tr>
+<tr class="even">
+<td>Tekerlekli dış ölçü</td>
+<td>Bir satıcı 320 × 250 × 130 mm diyor</td>
+<td><strong>Teyitsiz – gelince ölçülecek</strong></td>
+</tr>
+<tr class="odd">
+<td>Arka motorlar</td>
+<td>2 × 12 V JGB37-520, <strong>enkoderli</strong>, 1:90 (≈ 107
+RPM)</td>
+<td>Yarış aracında kullanılmayacak</td>
+</tr>
+<tr class="even">
+<td>Direksiyon servosu</td>
+<td>LD-1501MG dijital, 17 kg·cm</td>
+<td>Kullanılacak ✅</td>
+</tr>
+<tr class="odd">
+<td>En küçük dönüş yarıçapı</td>
+<td>0,173 m</td>
+<td>Parkura yeter ✅</td>
+</tr>
+<tr class="even">
+<td>Pakette</td>
+<td>4 kanallı <strong>enkoder</strong> motor sürücü kartı</td>
+<td>Yarış aracında kullanılmayacak</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Geldiğinde ilk iş:</strong> İç ölçüsü 200 × 300 mm karton
+kutu testi; teker çapı ≤ 100 mm; kamera direği dahil yükseklik ≤ 230
+mm.</p>
+<p><strong>Genişlik 20 cm'yi aşarsa:</strong> 1) enkodersiz motor, 2)
+dar teker/kısa kaplin, 3) 3B baskı yeni arka motor braketi.</p>
+<h2 id="3-son-liste-takımın-kesinleştirdiği-hâl">3. Son liste (takımın
+kesinleştirdiği hâl)</h2>
+<p>Ürün linkleri: <a
+href="linkler.html">03-urun-linkleri.md</a></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Ürün adı / marka / model</th>
+<th>Adet</th>
+<th>Tutar ₺</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Hiwonder Ackermann Steering Chassis</strong> (metal;
+LD-1501MG servo + JGB37-520 motorlu)</td>
+<td>2</td>
+<td>36.000,00</td>
+<td><strong>ALINDI</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>NVIDIA Jetson Orin Nano Super Developer Kit 8 GB</strong> –
+parça no <strong>945-13766-0005-000</strong></td>
+<td>2</td>
+<td>73.080,00</td>
+<td>Fan + 19 V adaptör kutuda</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>WD Blue SN580 500 GB M.2 2280 NVMe (WDS500G3B0E)</strong> –
+yedek: Samsung 980 500 GB (MZ-V8V500BW)</td>
+<td>2</td>
+<td>6.000,00</td>
+<td>SATA M.2 alınmaz</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Arducam 1080P Low Light Wide Angle USB Camera</strong> –
+<strong>B0200</strong>, Sony IMX291, 100°, UVC (Samm MP02535)</td>
+<td>3</td>
+<td>12.271,74</td>
+<td>Biri yedek; mikrofon kullanılmaz</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>JGB37-520 redüktörlü DC motor, 12 V, 1:30 (≈ 320 RPM),
+enkodersiz</strong>, 6 mm D mil</td>
+<td>6</td>
+<td>2.494,50</td>
+<td>4 + 2 yedek</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Hiwonder LD-1501MG</strong> dijital servo, 17 kg·cm, metal
+dişli</td>
+<td>1</td>
+<td>1.500,00</td>
+<td>Tek satışı bulunamadı → Hiwonder'a sor; yoksa iptal</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Raspberry Pi Pico H</strong> (RP2040, pin başlıklı) – ürün
+kodu <strong>SC0917</strong></td>
+<td>3</td>
+<td>4.500,00</td>
+<td>Pico W / WH değil; biri yedek</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><strong>Pololu Dual VNH5019 (2507)</strong> çift kanallı motor
+sürücü (5,5–24 V, 12 A sürekli / 30 A tepe) – Türkiye'de yoksa Cytron
+MDD10A Rev2.0</td>
+<td>2</td>
+<td>9.000,00</td>
+<td>3,3 V lojik uyumlu; iki araçta aynı model</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><strong>ProFuse 11,1 V 3S 2200 mAh 40C Li-Po (XT60)</strong> ×4 +
+<strong>SkyRC iMAX B6 V2</strong> şarj cihazı + 12 V 5 A adaptör + XT60
+şarj kablosu</td>
+<td>1 set</td>
+<td>24.000,00</td>
+<td>Türkiye'de stoklu modeller</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><strong>12 V→19 V 5 A (95 W) kapalı kutulu step-up</strong> ×2 +
+<strong>Hobbywing UBEC 5A V2-Air (HW30607000)</strong> ×2 (6,0 V ayarlı)
++ <strong>XT60 1→2 Y kablo</strong> ×4</td>
+<td>2 set</td>
+<td>11.000,00</td>
+<td>Jetson ve servo beslemesi</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><strong>KCD1 12 V 20 A anahtar</strong> + <strong>LA38 metal acil
+stop, bas-çevir (NC)</strong> + <strong>kablolu bıçak sigorta yuvası +
+15 A sigorta</strong></td>
+<td>2 set</td>
+<td>7.000,00</td>
+<td>Her araçta bağımsız</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>XT60 erkek-dişi ×10 çift, 16 AWG + 22 AWG silikon kablo, 5,5 × 2,5
+mm DC fiş ×2, <strong>BSS138 4 kanal seviye dönüştürücü</strong> ×3,
+USB-A–micro USB 30 cm ×3, M3 vida/aralayıcı seti, makaron, kablo
+bağı</td>
+<td>İki araçlık</td>
+<td>7.000,00</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><strong>WD16H-P0 16 mm metal anlık (1NO) buton</strong> ×2 +
+<strong>5 mm yeşil LED + 330 Ω</strong> ×2</td>
+<td>2 set</td>
+<td>1.000,00</td>
+<td>Acil durdurmadan ayrı</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><strong>Hiwonder Ackermann şasiyle aynı teker</strong> (6 mm mil
+kaplinli)</td>
+<td>1 set</td>
+<td>4.500,00</td>
+<td><strong>Şasi ölçüldükten sonra al</strong></td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Mat siyah PVC zemin, 5 cm beyaz zemin bandı, tabelalar (13 cm levha
++ 20 cm direk), LED'li trafik ışığı (Arduino Nano), turuncu/sarı kutu,
+1000 × 300 × 10 mm tümsek, kırmızı/mavi/yeşil 400 × 280 mm park
+alanı</td>
+<td>1 set</td>
+<td>15.000,00</td>
+<td>Test pisti</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>TOPLAM</strong></td>
+<td></td>
+<td><strong>214.346,24</strong></td>
+<td>220.000'e <strong>5.653,76</strong> pay</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Listede olmayan, okulda yoksa gerekenler:</strong>
+multimetre, havya seti, Li-Po güvenlik çantası, 3D yazıcı erişimi,
+Jetson ilk kurulumu için 1 adet 64–128 GB microSD. Okulda
+multimetre/havya yoksa: batarya satırı 18.000 ₺'ye (1 şarj seti + 3 ek
+batarya) indirilerek bütçe korunur.</p>
+<h2 id="4-jetson-için-kesilenler-pi-5-listesine-göre">4. Jetson için
+kesilenler (Pi 5 listesine göre)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Kalem</th>
+<th>Fark ₺</th>
+<th>Neden kabul edilebilir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>3D yazıcı</strong></td>
+<td>−28.000</td>
+<td>Okul / Deneyap / baskı servisi kullanılır. <strong>Okulda yoksa
+söyleyin</strong> (kamera bağlantısı ve gerekirse motor braketi
+basılacak)</td>
+</tr>
+<tr class="even">
+<td>Laboratuvar güç kaynağı</td>
+<td>−10.000</td>
+<td>Jetson masada kendi 19 V adaptörüyle çalışır</td>
+</tr>
+<tr class="odd">
+<td>Lehim istasyonu → ayarlı havya seti</td>
+<td>−6.500</td>
+<td>Kablo lehimi için yeterli</td>
+</tr>
+<tr class="even">
+<td>Yedek motor sürücü</td>
+<td>−4.500</td>
+<td>İki araç birbirinin yedeği</td>
+</tr>
+<tr class="odd">
+<td>2. şarj seti → 3 ek batarya</td>
+<td>−6.000</td>
+<td>Tek şarj cihazıyla bataryalar yarıştan önceki gün doldurulur</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-bağlantı-şeması">5. Bağlantı şeması</h2>
+<pre><code>3S Li-Po (11,1–12,6 V) ─ XT60 ─ Sigorta ─ Ana anahtar/acil durdurma
+   ├─&gt; Motor sürücü (VNH5019; yoksa motor başına 1 TB6612, kanallar paralel) ─&gt; 2 × JGB37-520 12 V
+   ├─&gt; 5 A sigorta ─&gt; Jetson Orin Nano (DC jak 5,5 × 2,5 mm, giriş 9–20 V)
+   └─&gt; 6 V UBEC ─&gt; LD-1501MG servo (+/−)
+
+Jetson Orin Nano
+   ├─ USB ─&gt; Arducam IMX291 kamera (UVC)
+   ├─ USB ─&gt; Pico (seri haberleşme + Pico&#39;nun beslemesi)
+   └─ GPIO (3,3 V) ─&gt; Başlat butonu, hazır LED&#39;i
+
+Pico (3,3 V lojik)
+   ├─ PWM + yön pinleri ─&gt; motor sürücü (3,3 V uyumlu)
+   └─ PWM ─&gt; seviye dönüştürücü ─&gt; servo sinyali
+Tüm GND&#39;ler ortak.</code></pre>
+<h2 id="6-siparişten-önce">6. Siparişten önce</h2>
+<ol type="1">
+<li>Kamera: Samm sayfasında görüş açısı (100°), stok ve fiyatı kontrol
+et. Mikrofonu kullanma; gerekirse sök.</li>
+<li>Motor sürücüsünün akımı, JGB37-520'nin kilitlenme akımından yüksek
+olmalı.</li>
+<li>Şarj setinin içeriğini (batarya adedi, şarj cihazı) yazılı al.
+Konnektörler XT60 olsun.</li>
+<li>Jetson 3S'ten doğrudan beslenir (DC giriş 9–20 V). Batarya hücre
+başına 3,5 V'un altına indirilmez.</li>
+<li><strong>Dar tekerleği şasi gelip ölçülmeden alma.</strong></li>
+</ol>
+<h2 id="7-kurulum-notları">7. Kurulum notları</h2>
+<ul>
+<li>Yarışmada Jetson'un M.2 Key E Wi-Fi/BT kartını sök.</li>
+<li>Motor, servo, Jetson ve Pico beslemeleri ayrı regülatörden; GND
+ortak.</li>
+<li>Program açılışta otomatik başlasın; butona basınca hazır olsun.</li>
+</ul>
+</main>
+</body></html>
