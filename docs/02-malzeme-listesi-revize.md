@@ -4,81 +4,97 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 
 - Taslakta olan ürünlerde taslaktaki birim fiyat kullanıldı.
 - **"Bütçe payı"** yazan satırlar yeni ürünlerdir. Fiyat tahminidir, satıcıdan teyit edilecek.
-- İki araç aynı donanımla kurulur. Böylece birbirinin yedek parçası olur (kılavuz: aynı tip parça aynı konumda değiştirilebilir).
+- İki araç aynı donanımla kurulur; birbirinin yedek parçası olur.
 
 ---
 
-## 1. Önemli düzeltme: Hiwonder Ackermann şasi ALINMAYACAK
+## 1. Şasi: Hiwonder Ackermann Steering Chassis × 2 (ALINDI)
 
-| Bulgu | Kaynak |
-|---|---|
-| Bir satıcı ölçüyü **320 × 250 × 130 mm** veriyor → 20 × 30 cm'ye sığmaz | Alibaba ürün sayfası |
-| Taban plakası 270 × 120,5 mm; arka 2 motor sırt sırta → kaba hesapla genişlik ≈ 21–24 cm | Hiwonder / ThinkRobotics + hesap |
-| Motorlar **enkoderli**, redüksiyon **1:90** (≈ 107 RPM) → hem yasak riski hem yavaş | Hiwonder ürün sayfası |
-| En küçük dönüş yarıçapı 0,173 m (iyi, ama ölçü sorunu çözmüyor) | Hiwonder SSS |
+Ürün: https://www.hiwonder.com/products/ackermann-steering-chassis (variant 40410112000087)
 
-Sonuç: Satıcı tekerlekler dahil dış ölçünün **≤ 19 × 29 cm** olduğunu yazılı vermeden bu şasi alınmaz. Ölçü aşımı = yarışmaya kabul edilmeme.
+**Bilinenler (arama sonuçları):**
 
-## 2. Yerine: kendi şasimiz (diferansiyel sürüş, 18 × 26 cm hedef)
+| Özellik | Değer | Durum |
+|---|---|---|
+| Taban plakası | 270 × 120,5 mm, alüminyum | Tekerlekli dış ölçü değil |
+| Tekerlekli dış ölçü | Bir satıcı 320 × 250 × 130 mm diyor | **Teyitsiz – gelince ölçülecek** |
+| Arka motorlar | 2 × 12 V JGB37-520, **enkoderli**, 1:90 (≈ 107 RPM) | Yarış aracında kullanılmayacak |
+| Direksiyon servosu | LD-1501MG dijital, 17 kg·cm | Kullanılacak ✅ |
+| En küçük dönüş yarıçapı | 0,173 m (40° direksiyon) | Parkura yeter ✅ |
+| Pakette | 4 kanallı **enkoder** motor sürücü kartı | Yarış aracında kullanılmayacak |
 
-- 2 adet 25 mm redüktörlü motor (JGA25-370, enkodersiz) + 2 adet 65 mm teker + 1 sarhoş teker.
-- Gövde: 3B baskı / alüminyum veya pleksi plaka. Kaba hesap genişlik ≈ 18 cm.
-- Neden:
-  - 20 × 30 cm'ye **kesin** sığar; ölçüyü biz belirleriz.
-  - Park payı ±4 cm. Yerinde dönerek hizalanmak bunu kolaylaştırır.
-  - Çıkmaz yolda sağa dönüş ve sollamada şerit değişimi kolay.
-  - Servo yok → daha az parça, daha az arıza.
-  - Kural değişirse gövde yeniden basılır.
-- Dezavantaj: Enkoder olmadığı için düz giderken hafif kayma olur. Kamera ile şerit takibi bunu zaten düzeltir.
-- Taban yüksekliği ≥ 15 mm; sarhoş teker 10 mm tümseği aşabilmeli (mutlaka test).
+**Riskler ve çözümler:**
 
-## 3. Siparişten çıkarılanlar
+| Risk | Sonuç | Çözüm |
+|---|---|---|
+| Genişlik > 20 cm | Yarışmaya alınmaz | Aşağıdaki ölçüm + daraltma planı |
+| Enkoderli motor | Teknik kontrolde sensör sayılır | Enkodersiz 1:30 motorla değiştir |
+| 107 RPM | 0,36–0,56 m/s, ≈ 50 puan süre kaybı | 1:30 (≈ 333 RPM) → 1,1–1,5 m/s (teker çapına göre) |
+| Paketteki kontrol kartları | Enkoder arayüzü / olası IMU | Araca takma; kendi Pico + sürücümüz |
+
+**Geldiğinde ilk iş – ölçüm (karar noktası):**
+
+1. Şasiyi kur, tekerlekler düz.
+2. İç ölçüsü tam **200 × 300 mm** bir karton kutu yap. Araç zorlanmadan girmeli.
+3. Ölç: en geniş nokta (ön ve arka tekerlek dış yüzleri), toplam uzunluk, teker çapı (≤ 100 mm).
+4. Kamera direği dahil yükseklik hedefi ≤ 230 mm (sınır 250 mm).
+
+**Genişlik 20 cm'yi aşarsa (sırayla dene):**
+
+1. Enkoderli motorları **enkodersiz** JGB37-520 ile değiştir (enkoder kapağı olmayan motor daha kısa → aks daralır). Bu zaten planda.
+2. Daha dar teker veya daha kısa göbek/kaplin kullan.
+3. Son çare: 3B baskı yeni arka motor braketi (motorları ön-arka kaydırarak yan yana değil, iç içe yerleştirme).
+4. Ön aks genişliğini de kontrol et; direksiyon kolları dahil.
+
+## 2. Siparişten çıkarılanlar
 
 | Ürün | Neden |
 |---|---|
 | 2D LiDAR × 2, RTK GNSS, RealSense D435i, enkoder seti, IMU, ultrasonik × 4, kablosuz kumanda | Şartname: kamera dışı sensör ve uzaktan kontrol yasak (129.856,24 ₺) |
 | Jetson Orin Nano × 2 | 220.000 ₺ bütçeye sığmıyor; Pi 5 yeterli |
-| Hiwonder Ackermann şasi | Ölçü aşımı riski (Bölüm 1) |
-| JGB37-520 motor, MG995/yedek servo | Yeni şasiye uymuyor / gerek yok |
+| 107 RPM motor, MG995 servo | Yavaş / şasinin kendi servosu var |
 | ESP32 | Dahili Wi-Fi/BT; yerine kablosuz modülü olmayan Pico |
-| TB6612FNG, 1 TB NVMe | Görev tekrarı / gerek yok |
+| TB6612FNG, 1 TB NVMe | Yetersiz akım / gereksiz |
 
-## 4. Son sipariş listesi
+## 3. Son liste
 
 | # | Malzeme | Adet | Birim ₺ | Tutar ₺ | Not |
 |---|---|---|---|---|---|
-| 1 | Raspberry Pi 5 8 GB + Active Cooler + 128 GB microSD | 2 | 10.000,00 | 20.000,00 | Bütçe payı |
-| 2 | Yedek microSD (yarış imajının kopyası) | 2 | 500,00 | 1.000,00 | Bütçe payı |
-| 3 | ELP IMX291 USB kamera, lens ~100–120° (balık gözü değil) | 3 | 6.000,00 | 18.000,00 | Araç başı 1 + 1 yedek |
-| 4 | Şase parçaları: plaka, motor braketi, 65 mm teker × 2, sarhoş teker, vida/aralayıcı | 2 | 5.000,00 | 10.000,00 | Bütçe payı |
-| 5 | JGA25-370 12 V redüktörlü motor, **enkodersiz**, ~300–400 RPM | 6 | 500,00 | 3.000,00 | Araç başı 2 + 2 yedek; bütçe payı |
-| 6 | Raspberry Pi Pico (**W olmayan**) | 3 | 1.500,00 | 4.500,00 | Araç başı 1 + 1 yedek; üst sınır |
-| 7 | Çift kanallı DC motor sürücüsü (≥ 3 A sürekli/kanal) | 3 | 4.500,00 | 13.500,00 | Araç başı 1 + 1 yedek; üst sınır |
-| 8 | Akıllı şarj cihazı + korumalı 3S batarya seti | 2 | 12.000,00 | 24.000,00 | Toplam en az 4 batarya, 2 şarj cihazı |
-| 9 | DC-DC regülatör (Pi 5 için 5 V 5 A) + güç dağıtım | 2 | 5.500,00 | 11.000,00 | |
-| 10 | Acil durdurma, sigorta, güvenlik seti | 2 | 3.500,00 | 7.000,00 | Her araçta bağımsız |
-| 11 | Montaj, konnektör, kablo seti | 2 | 7.000,00 | 14.000,00 | Yedek kamera kablosu dahil |
-| 12 | Başlatma butonu + hazır LED'i (acil durdurmadan ayrı) | 2 | 500,00 | 1.000,00 | Bütçe payı; buton = 50 puan |
-| 13 | Yedek tekerlek + mekanik bağlantı seti | 1 | 4.500,00 | 4.500,00 | Ortak |
-| 14 | Elektronik laboratuvar güç kaynağı | 1 | 10.000,00 | 10.000,00 | Ortak |
-| 15 | Dijital multimetre | 1 | 4.000,00 | 4.000,00 | Ortak |
-| 16 | Lehim istasyonu + ekipman | 1 | 9.000,00 | 9.000,00 | Ortak |
-| 17 | 3D yazıcı + filament | 1 | 28.000,00 | 28.000,00 | Ortak; **şase için kritik** |
-| 18 | Test parkuru, trafik işareti, çizgi seti | 1 | 20.000,00 | 20.000,00 | Ortak; gerçek ölçüye yakın |
-| 19 | Kablolu USB gamepad + Li-Po güvenlik çantası | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
-| | **TAHMİNİ GENEL TOPLAM** | | | **204.000,00** | 220.000'e **16.000** pay (fiyat farkları için) |
+| 1 | Hiwonder Ackermann şasi | 2 | 18.000,00 | 36.000,00 | **ALINDI** (taslak fiyatı) |
+| 2 | Raspberry Pi 5 8 GB + Active Cooler + 128 GB microSD | 2 | 10.000,00 | 20.000,00 | Bütçe payı |
+| 3 | Yedek microSD (yarış imajının kopyası) | 2 | 500,00 | 1.000,00 | Bütçe payı |
+| 4 | ELP IMX291 USB kamera, lens ~100–120° (balık gözü değil) | 3 | 6.000,00 | 18.000,00 | Araç başı 1 + 1 yedek |
+| 5 | JGB37-520 12 V **1:30 (≈ 333 RPM), enkodersiz** | 6 | 415,75 | 2.494,50 | Araç başı 2 + 2 yedek; şasinin motor yuvasına uyar |
+| 6 | Yedek LD-1501MG servo | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
+| 7 | Raspberry Pi Pico (**W olmayan**) | 3 | 1.500,00 | 4.500,00 | Araç başı 1 + 1 yedek; üst sınır |
+| 8 | Çift kanallı DC motor sürücüsü (≥ 5 A sürekli/kanal) | 2 | 4.500,00 | 9.000,00 | İki araç birbirinin yedeği |
+| 9 | Akıllı şarj cihazı + korumalı 3S batarya seti | 2 | 12.000,00 | 24.000,00 | Toplam en az 4 batarya, 2 şarj cihazı |
+| 10 | DC-DC: Pi 5 için 5 V 5 A + servo için ayrı BEC (≥ 3 A) | 2 | 5.500,00 | 11.000,00 | Servo voltajını etiketinden kontrol et |
+| 11 | Acil durdurma, sigorta, güvenlik seti | 2 | 3.500,00 | 7.000,00 | Her araçta bağımsız |
+| 12 | Montaj, konnektör, kablo seti | 1 | 7.000,00 | 7.000,00 | İki araca yeter |
+| 13 | Başlatma butonu + hazır LED'i (acil durdurmadan ayrı) | 2 | 500,00 | 1.000,00 | Bütçe payı; buton = 50 puan |
+| 14 | Yedek / dar tekerlek + mekanik bağlantı seti | 1 | 4.500,00 | 4.500,00 | Genişlik aşarsa dar teker |
+| 15 | Elektronik laboratuvar güç kaynağı | 1 | 10.000,00 | 10.000,00 | Ortak |
+| 16 | Dijital multimetre | 1 | 4.000,00 | 4.000,00 | Ortak |
+| 17 | Lehim istasyonu + ekipman | 1 | 9.000,00 | 9.000,00 | Ortak |
+| 18 | 3D yazıcı + filament | 1 | 28.000,00 | 28.000,00 | Kamera direği, gerekirse motor braketi |
+| 19 | Test parkuru, trafik işareti, çizgi seti | 1 | 15.000,00 | 15.000,00 | Ortak |
+| 20 | Kablolu USB gamepad + Li-Po güvenlik çantası | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
+| | **TAHMİNİ GENEL TOPLAM** | | | **214.494,50** | 220.000'e **5.505,50** pay |
 
-- Okulda varsa 14–17. satırlar düşülür: **51.000 ₺** daha tasarruf.
+- Şasi hariç verilecek yeni sipariş: **178.494,50 ₺**.
+- Okulda varsa 15–18. satırlar düşülür: **51.000 ₺** tasarruf.
 
-## 5. Siparişten önce
+## 4. Siparişten önce
 
-1. Kameranın **lens açısını** ve yakın netlemesini satıcıya sorun.
-2. Motorun RPM, tork ve kilitlenme akımını alın; sürücü akımı bundan yüksek olmalı.
-3. Batarya setindeki batarya ve şarj cihazı adetlerini yazılı alın.
-4. Resmî kanaldan sorun: "Raspberry Pi'nin dahili Wi-Fi/Bluetooth'u yazılımla tamamen kapatılmışsa uygun mudur?" (Kural "kapalı olmalıdır" diyor; yazılı teyit en güvenlisi.)
+1. Kameranın **lens açısını** ve yakın netlemesini satıcıya sor.
+2. Motor sürücüsünün akımı, JGB37-520'nin kilitlenme akımından yüksek olmalı.
+3. Batarya setindeki batarya ve şarj cihazı adetlerini yazılı al.
+4. Resmî kanala yazılı sor: "Raspberry Pi'nin dahili Wi-Fi/Bluetooth'u yazılımla tamamen kapatılmışsa uygun mudur?"
+5. **Önce şasi gelsin ve ölçülsün.** Genişlik sorunu varsa tekerlek/braket kalemleri ona göre seçilir.
 
-## 6. Kurulum notları
+## 5. Kurulum notları
 
-- Pi 5'i 5 V 5 A DC-DC ile besleyin. GPIO'dan beslenirse `config.txt` içine `usb_max_current_enable=1` ekleyin.
+- Pi 5'i 5 V 5 A DC-DC ile besle. GPIO'dan beslenirse `config.txt` içine `usb_max_current_enable=1` ekle.
 - Yarışma imajında `dtoverlay=disable-wifi` ve `dtoverlay=disable-bt`.
-- Motor, Pi ve Pico beslemeleri ayrı regülatörden; toprak (GND) ortak.
+- Motor, servo, Pi ve Pico beslemeleri ayrı regülatörden; toprak (GND) ortak.
