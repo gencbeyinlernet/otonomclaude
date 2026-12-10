@@ -108,7 +108,9 @@ _Link yok – zemin, bant, baskı ve kutular yerelden_
 **Sipariş edildi:** Jetson ×2, Pico ×3, WD SN580 ×2, Arducam ×2, JGB37-520 320 RPM ×6, **Pololu Dual VNH5019 ×2**, ProFuse 2200 ×2, XT60 Y ×6, KCD1 ×6, sigorta yuvası ×6, 15 A sigorta ×6, 52'li konnektör seti ×2, 16 AWG kırmızı ×4, DC jak ×4, seviye dönüştürücü ×5, WD16H-P0 ×4, M3 aralayıcı seti, M3 vida seti. Takımda var: şarj cihazı, jumper kablo, LED.
 Tahmini tutar ≈ 105.000 TL (kargo hariç; Jetson 31.137,60 TL/adet OpenZeka, VNH5019 ≈ 6.628 TL/adet, ProFuse ≈ 2.448 TL/adet).
 
-**Eksik – mutlaka:** Hobbywing UBEC 5A ×2 · micro USB kablo ×3 · 16 AWG siyah kablo ×2 m · 1×40 erkek pin header ×3 (Pico başlıksızsa) · Jetson kurulumu için microSD 64 GB+ ve DisplayPort kablosu/DP→HDMI adaptör (okulda yoksa).
+**Sonradan sipariş edildi:** Hobbywing UBEC 5A ×2, 16 AWG siyah kablo ×2. **Takımda var:** microSD 128 GB, DP kablosu/adaptör, micro USB kablo ×3, pin header ×3.
+
+**Zorunlu eksik kalmadı.**
 
 **Önerilen:** ProFuse 2200 ×2 (toplam 4) · Arducam ×1 yedek · 5 A bıçak sigorta ×2.
 
