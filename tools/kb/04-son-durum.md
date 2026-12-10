@@ -32,7 +32,24 @@ Takımda zaten var: Li-Po balanslı şarj cihazı, 128 GB microSD, DisplayPort k
 
 Maliyet: siparişler ≈106.400 TL, iadeler düşülünce ≈102.500 TL, şasi dahil ≈138.500 TL. Bütçe 220.000 TL.
 
-Önerilen ek alımlar: 5 A bıçak sigorta ×4 (zorunlu), ProFuse 2200 ×2, Arducam ×1 yedek. Şasi gelip ölçülünce aynı tip yedek teker. Hiwonder'a LD-1501MG yedeği sorulacak.
+Tahmini tutar dökümü (Jetson ve batarya fiyatları satıcı sayfalarından, diğerleri tahmini ±%10, kargo hariç):
+
+| Kalem | TL |
+|---|---|
+| Jetson Orin Nano Super ×2 (31.137,60 TL/adet) | 62.275 |
+| Pololu Dual VNH5019 ×2 (≈6.628 TL/adet) | ≈13.256 |
+| Arducam ×2 | ≈8.180 |
+| WD SN580 SSD ×2 | ≈5.000 |
+| ProFuse batarya ×2 (2.448 TL/adet) | 4.896 |
+| JGB37-520 motor ×6 | ≈2.495 |
+| Pico ×3 ve küçük parçalar (kablo, konnektör, şalter, sigorta, vida) | ≈4.750 |
+| Hobbywing UBEC ×2 | ≈1.600 |
+| İade edilecekler (MG995, 107 RPM motor, TB6612) | ≈3.950 |
+| Siparişlerin toplamı | ≈106.400 |
+| İadeler düşülünce | ≈102.500 |
+| Şasi (36.000 TL) dahil genel toplam | ≈138.500 |
+
+Zorunlu eksik: 5 A bıçak sigorta ×4. Önerilen (isteğe bağlı): ProFuse 2200 mAh ×2 (toplam 4 olur), Arducam ×1 yedek, Li-Po güvenlik (şarj) çantası, şasi ölçülünce aynı tip yedek teker seti, LD-1501MG yedek servo (Hiwonder'a sorulacak). Okulda kontrol edilecek: havya + lehim, multimetre, 330 Ω direnç, cırt cırt bant, kablo bağı, 3B yazıcı.
 
 ## 2. Jetson'un gücü
 

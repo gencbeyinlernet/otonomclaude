@@ -228,5 +228,83 @@
    "link": "https://www.robotistan.com/tb6612fng-step-motor-surucu-dc-motor-sucuru",
    "not": "Akımı yetersiz (1 A); VNH5019 alındı."
   }
+ ],
+ "istege": [
+  [
+   "ProFuse 2200 mAh batarya ×2",
+   "Toplam 4 olur; biri şarjdayken test sürer."
+  ],
+  [
+   "Arducam ×1 yedek",
+   "Kamera arızalanırsa araç tamamen durur."
+  ],
+  [
+   "Li-Po güvenlik (şarj) çantası",
+   "Şarj sırasında yangına karşı."
+  ],
+  [
+   "Yedek teker seti",
+   "Şasi ölçüldükten sonra, aynı tip."
+  ],
+  [
+   "LD-1501MG yedek servo",
+   "Hiwonder'a sorulacak."
+  ],
+  [
+   "Okulda kontrol et",
+   "Havya + lehim, multimetre, 330 Ω direnç, cırt cırt bant, kablo bağı, 3B yazıcı (kamera direği ve kontrol paneli)."
+  ]
+ ],
+ "tutar": [
+  [
+   "Jetson Orin Nano Super ×2 (31.137,60 TL/adet)",
+   "62.275"
+  ],
+  [
+   "Pololu Dual VNH5019 ×2 (≈6.628 TL/adet)",
+   "≈13.256"
+  ],
+  [
+   "Arducam ×2",
+   "≈8.180"
+  ],
+  [
+   "WD SN580 SSD ×2",
+   "≈5.000"
+  ],
+  [
+   "ProFuse batarya ×2 (2.448 TL/adet)",
+   "4.896"
+  ],
+  [
+   "JGB37-520 motor ×6",
+   "≈2.495"
+  ],
+  [
+   "Pico ×3 ve küçük parçalar (kablo, konnektör, şalter, sigorta, vida…)",
+   "≈4.750"
+  ],
+  [
+   "Hobbywing UBEC ×2",
+   "≈1.600"
+  ],
+  [
+   "İade edilecekler (MG995, 107 RPM motor, TB6612)",
+   "≈3.950"
+  ]
+ ],
+ "toplam": [
+  [
+   "Siparişlerin toplamı",
+   "≈106.400"
+  ],
+  [
+   "İadeler düşülünce",
+   "≈102.500"
+  ],
+  [
+   "Şasi (36.000 TL) dahil genel toplam",
+   "≈138.500"
+  ]
  ]
 }

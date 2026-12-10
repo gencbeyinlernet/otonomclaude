@@ -45,6 +45,7 @@ $('#tests').innerHTML = tests.map((t, i) => `<div class="card"><div class="in"><
 
 // Parçalar
 const parts = [
+  ['sasi', 'Hiwonder Ackermann şasi', ['Gövde ve ön direksiyon', 'LD-1501MG servo ile gelir', 'Enkoderli motorları sökülecek'], '2 adet · alındı'],
   ['p_jetson', 'Jetson Orin Nano Super 8 GB', ['Görüntüyü işler, kararı verir', '67 TOPS · 8 GB bellek', 'Güç girişi 9–20 V'], '2 adet'],
   ['p_ssd', 'WD Blue SN580 500 GB', ['NVMe M.2 2280', "Jetson'un altına takılır", 'Sistem ve modeller burada'], '2 adet'],
   ['p_kamera', 'Arducam B0200 kamera', ['Aracın tek sensörü', 'Sony IMX291 · 1080p · ≈100°', 'USB · sürücü gerekmez'], '2 adet (+1 yedek önerilir)'],
@@ -81,6 +82,10 @@ const sat = (p) => (safeUrl(p.link) ? `<a href="${esc(p.link)}" target="_blank" 
 $('#prod').innerHTML = V.urunler.alinan.map((p) => `<tr><td><b>${esc(p.ad)}</b>${p.detay ? `<br><span class="small">${esc(p.detay)}</span>` : ''}</td><td class="n">${esc(p.adet)}</td><td>${sat(p)}</td><td>${esc(p.gorev)}</td></tr>`).join('');
 $('#own').innerHTML = V.urunler.takimda.map((p) => `<tr><td>${esc(p.ad)}</td><td class="n">${esc(p.adet)}</td><td>${esc(p.not)}</td></tr>`).join('');
 $('#ret').innerHTML = V.urunler.iade.map((p) => `<tr><td>${esc(p.ad)}<br><span class="small">${sat(p)}</span></td><td class="n">${esc(p.adet)}</td><td>${esc(p.not)}</td></tr>`).join('');
+$('#tutar').innerHTML = (V.urunler.tutar || []).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${esc(v)}</td></tr>`).join('') + (V.urunler.toplam || []).map(([k, v]) => `<tr class="sum"><td>${esc(k)}</td><td class="n">${esc(v)}</td></tr>`).join('');
+$('#istege').innerHTML = (V.urunler.istege || []).map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('');
+const kartlar = ['01_sasi Şasi', '02_jetson Jetson Orin Nano', '03_ssd SSD', '04_kamera Kamera', '05_motor Motor', '06_servo Servo', '07_pico Pico', '08_vnh5019 VNH5019', '09_batarya Batarya', '10_ubec UBEC', '11_guvenlik Şalter ve sigorta', '12_baslat Başlat butonu', '13_seviye Seviye dönüştürücü', '14_kablolar Kablolar'];
+$('#kartlar').innerHTML = kartlar.map((k) => { const i = k.indexOf(' '), f = 'parca_' + k.slice(0, i); return `<a href="gorseller/${f}.png" target="_blank" rel="noopener"><img src="site/img/k_${f}.jpg" alt="${esc(k.slice(i + 1))} parça kartı" loading="lazy"><span>${esc(k.slice(i + 1))}</span></a>`; }).join('');
 $('#files').innerHTML = V.dosyalar.map((f) => `<li><a href="${esc(f.yol)}" download><span>${esc(f.ad)}<br><small>${esc(f.not)}</small></span><small>${esc(f.boy)}</small></a></li>`).join('');
 
 // Tablolarda telefon etiketleri
