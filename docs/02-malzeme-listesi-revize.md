@@ -44,21 +44,23 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 
 ## 3. Son liste (takımın kesinleştirdiği hâl)
 
+Ürün linkleri: [03-urun-linkleri.md](03-urun-linkleri.md)
+
 | # | Ürün adı / marka / model | Adet | Tutar ₺ | Not |
 |---|---|---|---|---|
 | 1 | **Hiwonder Ackermann Steering Chassis** (metal; LD-1501MG servo + JGB37-520 motorlu) | 2 | 36.000,00 | **ALINDI** |
 | 2 | **NVIDIA Jetson Orin Nano Super Developer Kit 8 GB** – parça no **945-13766-0005-000** | 2 | 73.080,00 | Fan + 19 V adaptör kutuda |
-| 3 | **M.2 2280 PCIe NVMe SSD 500 GB** – örn. Samsung 980 (MZ-V8V500BW) / WD Blue SN580 (WDS500G3B0E) | 2 | 6.000,00 | SATA M.2 alınmaz |
+| 3 | **WD Blue SN580 500 GB M.2 2280 NVMe (WDS500G3B0E)** – yedek: Samsung 980 500 GB (MZ-V8V500BW) | 2 | 6.000,00 | SATA M.2 alınmaz |
 | 4 | **Arducam 1080P Low Light Wide Angle USB Camera** – **B0200**, Sony IMX291, 100°, UVC (Samm MP02535) | 3 | 12.271,74 | Biri yedek; mikrofon kullanılmaz |
-| 5 | **JGB37-520 redüktörlü DC motor, 12 V, 1:30 (≈ 333 RPM), enkodersiz**, 6 mm D mil | 6 | 2.494,50 | 4 + 2 yedek |
-| 6 | **Hiwonder LD-1501MG** dijital servo, 17 kg·cm, metal dişli | 1 | 1.500,00 | Şasidekiyle aynı |
+| 5 | **JGB37-520 redüktörlü DC motor, 12 V, 1:30 (≈ 320 RPM), enkodersiz**, 6 mm D mil | 6 | 2.494,50 | 4 + 2 yedek |
+| 6 | **Hiwonder LD-1501MG** dijital servo, 17 kg·cm, metal dişli | 1 | 1.500,00 | Tek satışı bulunamadı → Hiwonder'a sor; yoksa iptal |
 | 7 | **Raspberry Pi Pico H** (RP2040, pin başlıklı) – ürün kodu **SC0917** | 3 | 4.500,00 | Pico W / WH değil; biri yedek |
-| 8 | **Cytron MDD10A Rev2.0** çift kanallı motor sürücü (5–30 V, 10 A sürekli / 30 A tepe) | 2 | 9.000,00 | 3,3 V lojik uyumlu |
-| 9 | **Gens ace 2200 mAh 11,1 V 25C 3S1P Li-Po (XT60)** ×4 + **SkyRC iMAX B6AC V2** şarj cihazı + XT60 şarj kablosu | 1 set | 24.000,00 | Örnek model; eşdeğeri olabilir |
-| 10 | **12 V→19 V 5 A (95 W) kapalı kutulu step-up** ×2 + **Hobbywing UBEC 5A** ×2 (6,0 V ayarlı) + XT60 1→3 dağıtım ×2 | 2 set | 11.000,00 | Jetson ve servo beslemesi |
-| 11 | **DC 12 V ≥ 20 A ana anahtar** + **22 mm mantar başlı kilitlemeli acil stop (NC)** + **kablolu bıçak sigorta yuvası + 15 A ATO sigorta** | 2 set | 7.000,00 | Her araçta bağımsız |
+| 8 | **Pololu Dual VNH5019 (2507)** çift kanallı motor sürücü (5,5–24 V, 12 A sürekli / 30 A tepe) – Türkiye'de yoksa Cytron MDD10A Rev2.0 | 2 | 9.000,00 | 3,3 V lojik uyumlu; iki araçta aynı model |
+| 9 | **ProFuse 11,1 V 3S 2200 mAh 40C Li-Po (XT60)** ×4 + **SkyRC iMAX B6 V2** şarj cihazı + 12 V 5 A adaptör + XT60 şarj kablosu | 1 set | 24.000,00 | Türkiye'de stoklu modeller |
+| 10 | **12 V→19 V 5 A (95 W) kapalı kutulu step-up** ×2 + **Hobbywing UBEC 5A V2-Air (HW30607000)** ×2 (6,0 V ayarlı) + **XT60 1→2 Y kablo** ×4 | 2 set | 11.000,00 | Jetson ve servo beslemesi |
+| 11 | **KCD1 12 V 20 A anahtar** + **LA38 metal acil stop, bas-çevir (NC)** + **kablolu bıçak sigorta yuvası + 15 A sigorta** | 2 set | 7.000,00 | Her araçta bağımsız |
 | 12 | XT60 erkek-dişi ×10 çift, 16 AWG + 22 AWG silikon kablo, 5,5 × 2,5 mm DC fiş ×2, **BSS138 4 kanal seviye dönüştürücü** ×3, USB-A–micro USB 30 cm ×3, M3 vida/aralayıcı seti, makaron, kablo bağı | İki araçlık | 7.000,00 | |
-| 13 | **16 mm metal anlık (NO) buton** ×2 + **5 mm yeşil LED + 330 Ω** ×2 | 2 set | 1.000,00 | Acil durdurmadan ayrı |
+| 13 | **WD16H-P0 16 mm metal anlık (1NO) buton** ×2 + **5 mm yeşil LED + 330 Ω** ×2 | 2 set | 1.000,00 | Acil durdurmadan ayrı |
 | 14 | **Hiwonder Ackermann şasiyle aynı teker** (6 mm mil kaplinli) | 1 set | 4.500,00 | **Şasi ölçüldükten sonra al** |
 | 15 | Mat siyah PVC zemin, 5 cm beyaz zemin bandı, tabelalar (13 cm levha + 20 cm direk), LED'li trafik ışığı (Arduino Nano), turuncu/sarı kutu, 1000 × 300 × 10 mm tümsek, kırmızı/mavi/yeşil 400 × 280 mm park alanı | 1 set | 15.000,00 | Test pisti |
 | | **TOPLAM** | | **214.346,24** | 220.000'e **5.653,76** pay |
