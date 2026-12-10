@@ -39,7 +39,7 @@ Kılavuzdaki müsabaka kartında tarih **05/2026**. Yeni sezon kılavuzu çıkı
 |---|---|
 | 20 × 30 cm kutuya **rahatça** sığmalı, yükseklik ≤ 25 cm, tekerlek çapı ≤ 10 cm | Kamera direği, kablo, buton dahil ölçün. Hedef ≤ 18 × 28 × 23 cm |
 | **Sadece kamera.** Mesafe, IR, ultrasonik, Lidar ve "her türlü elektronik veya mekanik sensör" yasak | **Enkoder, IMU, derinlik kamerası, GPS kullanmayın.** Kontrolde "kamera dışında sensör içermiyor mu" bakılıyor; bağlı olmasa da kartta durması risk |
-| Wi-Fi, Bluetooth, IR, RF modülleri yarışmada **kapalı** olmalı | Jetson'un M.2 Wi-Fi kartını yarışmada sökün. ESP32 yerine kablosuzsuz MCU (Pico/Arduino Nano). RC alıcısı olmasın |
+| Wi-Fi, Bluetooth, IR, RF modülleri yarışmada **kapalı** olmalı | Raspberry Pi 5: `config.txt` ile `dtoverlay=disable-wifi`, `dtoverlay=disable-bt`. Jetson: M.2 Wi-Fi kartını sökün. ESP32 yerine kablosuz modülü olmayan MCU (Pico/Arduino Nano). RC alıcısı olmasın |
 | Yazılım tamamen takıma ait | Blok tabanlı/hazır kontrol yazılımı yasak. Donkeycar, openpilot gibi hazır otonom sürüş projeleri kullanmayın. OpenCV gibi kütüphaneler kullanılabilir; karar ve kontrol kodu sizin olmalı |
 | Yarışma günü sadece tekerlek ve pil değişir | Gövde değişirse diskalifiye. Tasarımı kayıt fotoğrafından önce dondurun |
 | Kare kod sabit gövdede olmalı | Sökülebilir parçaya yapıştırmayın |
