@@ -52,9 +52,11 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 |---|---|
 | 2D LiDAR × 2, RTK GNSS, RealSense D435i, enkoder seti, IMU, ultrasonik × 4, kablosuz kumanda | Şartname: kamera dışı sensör ve uzaktan kontrol yasak (129.856,24 ₺) |
 | Jetson Orin Nano × 2 | 220.000 ₺ bütçeye sığmıyor; Pi 5 yeterli |
-| 107 RPM motor, MG995 servo | Yavaş / şasinin kendi servosu var |
 | ESP32 | Dahili Wi-Fi/BT; yerine kablosuz modülü olmayan Pico |
-| TB6612FNG, 1 TB NVMe | Yetersiz akım / gereksiz |
+| TB6612FNG | 1,2 A sürekli / 3,2 A tepe akım; JGB37 motor kalkışta ve tümsekte daha fazla çeker → ısıl korumaya girip yarışta motoru durdurabilir |
+| MG995 servo | Analog, titrek; şasinin LD-1501MG servosu daha iyi. Kural 5.1: arızada **aynı tip** parça takılır → yedek de LD-1501MG olmalı |
+| 12 V 37 mm 107 RPM motor (Robotistan) | Şasideki motorla aynı hız (0,36–0,56 m/s); ≈ 1 m/s gerekiyor |
+| 1 TB NVMe | Gereksiz |
 
 ## 3. Son liste
 
@@ -63,8 +65,8 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 | 1 | Hiwonder Ackermann şasi | 2 | 18.000,00 | 36.000,00 | **ALINDI** (taslak fiyatı) |
 | 2 | Raspberry Pi 5 8 GB + Active Cooler + 128 GB microSD | 2 | 10.000,00 | 20.000,00 | Bütçe payı |
 | 3 | Yedek microSD (yarış imajının kopyası) | 2 | 500,00 | 1.000,00 | Bütçe payı |
-| 4 | ELP IMX291 USB kamera, lens ~100–120° (balık gözü değil) | 3 | 6.000,00 | 18.000,00 | Araç başı 1 + 1 yedek |
-| 5 | JGB37-520 12 V **1:30 (≈ 333 RPM), enkodersiz** | 6 | 415,75 | 2.494,50 | Araç başı 2 + 2 yedek; şasinin motor yuvasına uyar |
+| 4 | Arducam 1080P düşük ışık geniş açı USB kamera (B0200, IMX291, 100°) – Samm | 3 | 4.090,58 | 12.271,74 | Araç başı 1 + 1 yedek; mikrofonu kullanılmayacak (gerekirse sökülür) |
+| 5 | JGB37-520 12 V **1:30 (≈ 333 RPM), enkodersiz** | 6 | 415,75 | 2.494,50 | Araç başı 2 + 2 yedek; aynı gövde, şasiye uyması beklenir (gelince dene) |
 | 6 | Yedek LD-1501MG servo | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
 | 7 | Raspberry Pi Pico (**W olmayan**) | 3 | 1.500,00 | 4.500,00 | Araç başı 1 + 1 yedek; üst sınır |
 | 8 | Çift kanallı DC motor sürücüsü (≥ 5 A sürekli/kanal) | 2 | 4.500,00 | 9.000,00 | İki araç birbirinin yedeği |
@@ -80,18 +82,19 @@ Kaynaklar: *Otonom Araç Bütçe ve Proforma Taslağı*, takım arkadaşının d
 | 18 | 3D yazıcı + filament | 1 | 28.000,00 | 28.000,00 | Kamera direği, gerekirse motor braketi |
 | 19 | Test parkuru, trafik işareti, çizgi seti | 1 | 15.000,00 | 15.000,00 | Ortak |
 | 20 | Kablolu USB gamepad + Li-Po güvenlik çantası | 1 | 1.500,00 | 1.500,00 | Bütçe payı |
-| | **TAHMİNİ GENEL TOPLAM** | | | **214.494,50** | 220.000'e **5.505,50** pay |
+| | **TAHMİNİ GENEL TOPLAM** | | | **208.766,24** | 220.000'e **11.233,76** pay |
 
-- Şasi hariç verilecek yeni sipariş: **178.494,50 ₺**.
+- Şasi hariç verilecek yeni sipariş: **172.766,24 ₺**.
 - Okulda varsa 15–18. satırlar düşülür: **51.000 ₺** tasarruf.
 
 ## 4. Siparişten önce
 
-1. Kameranın **lens açısını** ve yakın netlemesini satıcıya sor.
-2. Motor sürücüsünün akımı, JGB37-520'nin kilitlenme akımından yüksek olmalı.
-3. Batarya setindeki batarya ve şarj cihazı adetlerini yazılı al.
-4. Resmî kanala yazılı sor: "Raspberry Pi'nin dahili Wi-Fi/Bluetooth'u yazılımla tamamen kapatılmışsa uygun mudur?"
-5. **Önce şasi gelsin ve ölçülsün.** Genişlik sorunu varsa tekerlek/braket kalemleri ona göre seçilir.
+1. Kamera: Samm sayfasında **görüş açısı (100°)**, stok durumu ve fiyatı kontrol et. Mikrofon da teknik olarak bir sensör; kullanma, hakem sorarsa sökülebilir olsun.
+2. Yedekler kullanılan parçayla **aynı model** olmalı (Kılavuz 5.1).
+3. Motor sürücüsünün akımı, JGB37-520'nin kilitlenme akımından yüksek olmalı.
+4. Batarya setindeki batarya ve şarj cihazı adetlerini yazılı al.
+5. Resmî kanala yazılı sor: "Raspberry Pi'nin dahili Wi-Fi/Bluetooth'u yazılımla tamamen kapatılmışsa uygun mudur?"
+6. **Önce şasi gelsin ve ölçülsün.** Genişlik sorunu varsa tekerlek/braket kalemleri ona göre seçilir.
 
 ## 5. Kurulum notları
 
