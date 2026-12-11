@@ -26,8 +26,8 @@ e = html.escape
 REPO = "https://github.com/gencbeyinlernet/otonomclaude"
 DAL = "claude/quirky-keller-atwspp"
 
-NAV = [("parcalar.html", "Parçalar"), ("montaj.html", "Montaj"), ("baglanti.html", "Kablolama"),
-       ("yazilim.html", "Yazılım kurulumu"), ("kod.html", "Kodlar"), ("gorevler.html", "Görevler"),
+NAV = [("urunler.html", "Malzeme"), ("parcalar.html", "Parçalar"), ("montaj.html", "Montaj"), ("baglanti.html", "Kablolama"),
+       ("yazilim.html", "Kurulum"), ("kod.html", "Kodlar"), ("gorevler.html", "Görevler"),
        ("simulasyon.html", "Simülasyon"), ("sunum.html", "Sunum"), ("gorseller.html", "Resimler"),
        ("videolar.html", "Videolar"), ("indir.html", "İndir"), ("asistan.html", "Asistan")]
 
@@ -66,8 +66,8 @@ def sayfa(yol, baslik, aciklama, govde, aktif=None, betik=""):
 {betik}
 </body></html>
 """.format(t=e(baslik + (" · Otonom Araç" if yol != "index.html" else "")), d=e(aciklama), R=R, nav=nav, govde=govde,
-           alt1="".join('<a href="%s%s">%s</a>' % (R, h, e(t)) for h, t in NAV[:7]),
-           alt2="".join('<a href="%s%s">%s</a>' % (R, h, e(t)) for h, t in NAV[7:]), repo=REPO, fab=fab, betik=betik)
+           alt1="".join('<a href="%s%s">%s</a>' % (R, h, e(t)) for h, t in NAV[:8]),
+           alt2="".join('<a href="%s%s">%s</a>' % (R, h, e(t)) for h, t in NAV[8:]), repo=REPO, fab=fab, betik=betik)
     del alt
     hedef = os.path.join(DOCS, yol)
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
@@ -133,8 +133,10 @@ def ana_sayfa():
         ("gorseller.html", '<img src="site/img/f_side.jpg" alt="" loading="eager">', "Resimler", "Bitmiş araç, parça kartları", False, "#3b82f6"),
         ("sunum.html", '<img src="site/slayt/01.jpg" alt="" loading="eager">', "Sunum", "29 slayt · PowerPoint · PDF", False, "#a855f7"),
         ("montaj.html", '<img src="site/anim/adim_05.webp" alt="" loading="eager">', "Montaj", "12 adım, hareketli anlatım", False, "#ff7a1a"),
+        ("urunler.html", '<img src="site/img/p_jetson.jpg" alt="" loading="eager">', "Malzeme listesi", "Parçalar, adetler, fiyatlar", False, "#14b8a6"),
+        ("yazilim.html", '<img src="site/img/kod.jpg" alt="" loading="eager">', "Yazılım kurulumu", "Adım adım arabayı hazırla", False, "#38bdf8"),
         ("simulasyon.html", '<img src="site/img/sim.jpg" alt="" loading="eager">', "Simülasyon", "Araba pistte tur atıyor", False, "#22c55e"),
-        ("kod.html", '<img src="site/img/kod.jpg" alt="" loading="eager">', "Kodlar", "Bütün görevlerin programı", False, "#eab308"),
+        ("kod.html", '<img src="site/img/sim2.jpg" alt="" loading="eager">', "Kodlar", "Bütün görevlerin programı", False, "#eab308"),
     ]
     hep = "".join('<a class="tile" href="%s" style="--c:%s">%s%s<span class="lbl"><b>%s</b><span>%s</span></span></a>'
                   % (h, c, m, '<span class="play" aria-hidden="true">▶</span>' if oyna else "", e(t), e(a)) for h, m, t, a, oyna, c in kutu)
@@ -151,7 +153,7 @@ def ana_sayfa():
 </div></section>
 
 <section class="band white"><div class="wrap">
- <div class="sec-head"><span class="eyebrow">Ne görmek istersin?</span><h2>Videolar, resimler, sunum, montaj: hepsi ayrı yerde</h2></div>
+ <div class="sec-head"><span class="eyebrow">Ne görmek istersin?</span><h2>Videolar, resimler, sunum, montaj, malzeme, kod: hepsi ayrı yerde</h2></div>
  <div class="tiles">{hep}</div>
 </div></section>
 
@@ -560,8 +562,29 @@ def urunler():
     tu = "".join("<tr><td>%s</td><td class='n'>%s</td></tr>" % (e(k), e(v)) for k, v in U.get("tutar", [])) + \
         "".join("<tr class='sum'><td>%s</td><td class='n'>%s</td></tr>" % (e(k), e(v)) for k, v in U.get("toplam", []))
     ist = "".join("<tr><td><b>%s</b></td><td>%s</td></tr>" % (e(k), e(v)) for k, v in U.get("istege", []))
-    govde = hero("Alınan ürünler", "<b>Tek eksik: 5 A bıçak sigorta ×4.</b> Siparişler ≈106.400 TL, iadeler düşülünce ≈102.500 TL, şasi dahil ≈138.500 TL.", "Ürünler")
+    kodmap = {
+        "sasi": ("Yazılım yok (mekanik)", "ayarlar.py: AKS_MESAFESI_CM, MAKS_DIREKSIYON_DERECE (şasiyi ölçüp yaz)"),
+        "jetson": ("JetPack 6.2 (Ubuntu), Python 3, OpenCV", "kod/jetson/ klasörünün tamamı: ana.py, gorev.py, serit.py, nesneler.py, tabela.py"),
+        "ssd": ("JetPack 6.2 bu diske kurulur (SDK Manager)", "—"),
+        "kamera": ("Sürücü gerekmez (USB/UVC), v4l-utils", "kamera.py, kusbakisi.py, kalibrasyon.py, renk_ayar.py"),
+        "motor": ("—", "pico/main.py: motor(), sur(); ters dönerse SOL_MOTOR_TERS / SAG_MOTOR_TERS"),
+        "servo": ("—", "pico/main.py: servo_us(); ortası SERVO_ORTA_US"),
+        "pico": ("MicroPython (.uf2), Thonny", "pico/main.py (Pico'ya main.py adıyla kaydedilir)"),
+        "vnh": ("—", "pico/main.py: GP2–GP8 pinleri, 20 kHz PWM"),
+        "batarya": ("—", "—"),
+        "ubec": ("—", "—"),
+        "guvenlik": ("—", "pico/main.py: 200 ms komut gelmezse motorları durdurur"),
+        "baslat": ("—", "pico/main.py: buton GP16, LED GP17 · gorev.py: BEKLE_BUTON"),
+        "seviye": ("—", "—"),
+        "kablolar": ("—", "Pin planı: Kablolama sayfası"),
+    }
+    pt = "".join("<tr><td><a href='parca/%s.html' style='display:flex;gap:10px;align-items:center;font-weight:700'><img src='site/img/%s.jpg' alt='' loading='lazy' style='width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none'>%s</a></td><td>%s</td><td>%s</td><td>%s</td><td><code>%s</code></td></tr>" % (
+        p["id"], p["img"], e(p["t"]), e(p["adet"]), e(p["adim"]), e(kodmap.get(p["id"], ("—", "—"))[0]), e(kodmap.get(p["id"], ("—", "—"))[1])) for p in PARCA)
+    govde = hero("Malzeme listesi", "Aracın 14 parçası, her parçada hangi yazılım ve kod çalışıyor, alınan ürünler ve fiyatlar. <b>Tek eksik: 5 A bıçak sigorta ×4.</b> Siparişler ≈106.400 TL, iadeler düşülünce ≈102.500 TL, şasi dahil ≈138.500 TL.", "Malzeme")
     govde += """<section class="band"><div class="wrap">
+<h2>Parçalar, montaj adımı ve kodu</h2><p class="lead">Parça adına basınca nasıl takıldığını görürsün.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Parça</th><th>Adet</th><th>Montaj</th><th>Yazılım</th><th>Kod</th></tr></thead><tbody>{pt}</tbody></table></div>
+<h2 style="margin-top:44px">Alınan ürünler</h2>
 <div class="scroll"><table class="tbl"><thead><tr><th>Ürün</th><th>Adet</th><th>Satıcı</th><th>Ne işe yarar</th></tr></thead><tbody>{al}</tbody></table></div>
 <div class="grid g2" style="margin-top:28px">
 <div><h3>Takımda olanlar</h3><table class="tbl"><thead><tr><th>Ürün</th><th>Adet</th><th>Not</th></tr></thead><tbody>{tk}</tbody></table></div>
@@ -571,8 +594,9 @@ def urunler():
 <p class="small" style="margin-top:8px">Jetson ve batarya fiyatları satıcı sayfalarından; diğerleri tahmini (±%10). Kargo hariç.</p></div>
 <div><h3>İsteğe bağlı</h3><table class="tbl"><tbody>{ist}</tbody></table></div></div>
 <p style="margin-top:20px"><a href="belgeler/linkler.html">Ürün linkleri ve sipariş durumu →</a></p>
-</div></section>""".format(al=al, tk=tk, ia=ia, tu=tu, ist=ist)
-    sayfa("urunler.html", "Alınan ürünler", "Otonom araç için alınan ürünler, adetler, satıcılar ve tutar.", govde, "urunler.html")
+<div class="btns"><a class="btn btn-acc" href="Otonom_Arac_Malzeme_Listesi.docx" download>Malzeme listesi (Word)</a><a class="btn" href="Alinan_Urunler_Son_Hali.docx" download>Alınan ürünler (Word)</a><a class="btn" href="belgeler/malzeme.html">Malzeme listesi (sayfa)</a></div>
+</div></section>""".format(pt=pt, al=al, tk=tk, ia=ia, tu=tu, ist=ist)
+    sayfa("urunler.html", "Malzeme listesi", "Otonom araç için alınan ürünler, adetler, satıcılar ve tutar.", govde, "urunler.html")
 
 
 def indir(kod_boy):
