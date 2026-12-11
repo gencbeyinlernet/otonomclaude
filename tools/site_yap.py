@@ -28,7 +28,7 @@ DAL = "claude/quirky-keller-atwspp"
 
 NAV = [("parcalar.html", "Parçalar"), ("montaj.html", "Montaj"), ("baglanti.html", "Kablolama"),
        ("yazilim.html", "Yazılım kurulumu"), ("kod.html", "Kodlar"), ("gorevler.html", "Görevler"),
-       ("simulasyon.html", "Simülasyon"), ("sunum.html", "Sunum"), ("gorseller.html", "Görseller"),
+       ("simulasyon.html", "Simülasyon"), ("sunum.html", "Sunum"), ("gorseller.html", "Resimler"),
        ("videolar.html", "Videolar"), ("indir.html", "İndir"), ("asistan.html", "Asistan")]
 
 PARCA = D["parts"]
@@ -128,16 +128,16 @@ def ana_sayfa():
         '<a class="card" href="%s"><span class="num">%d</span>%s<div class="in"><h3>%s</h3><p>%s</p><span class="more">Aç →</span></div></a>'
         % (h, i + 1, m, e(t), e(a)) for i, (t, a, h, m) in enumerate(yol))
     bolum = "".join('<li><button data-t="%d"><time>%d:%02d</time>%s</button></li>' % (s, s // 60, s % 60, e(n)) for s, n in D["chapters"])
-    hepsi = [
-        ("sunum.html", "f_front.jpg", "Sunum", "29 slaytın hepsi resim olarak; PowerPoint ve PDF indir."),
-        ("gorseller.html", "k_final_summary.jpg", "Görseller", "Bitmiş araç, kural kutusu, 14 parça kartı, montaj resimleri."),
-        ("videolar.html", "poster.jpg", "Videolar", "Montaj videosu, 12 adım videosu, 14 parça animasyonu."),
-        ("urunler.html", "p_jetson.jpg", "Alınan ürünler", "Ne alındı, kaç tane, nereden, ne işe yarar."),
-        ("indir.html", "f_top.jpg", "İndir", "Word, PowerPoint, PDF, video ve kodlar: tek tıkla indir."),
-        ("asistan.html", "f_side.jpg", "Asistan", "Takıldığın yeri yaz, cevap versin."),
+    kutu = [
+        ("videolar.html", '<img src="site/img/poster.jpg" alt="" loading="eager">', "Videolar", "Montaj videosu, 12 adım, 14 parça", True, "#ef4444"),
+        ("gorseller.html", '<img src="site/img/f_side.jpg" alt="" loading="eager">', "Resimler", "Bitmiş araç, parça kartları", False, "#3b82f6"),
+        ("sunum.html", '<img src="site/slayt/01.jpg" alt="" loading="eager">', "Sunum", "29 slayt · PowerPoint · PDF", False, "#a855f7"),
+        ("montaj.html", '<img src="site/anim/adim_05.webp" alt="" loading="eager">', "Montaj", "12 adım, hareketli anlatım", False, "#ff7a1a"),
+        ("simulasyon.html", '<img src="site/img/sim.jpg" alt="" loading="eager">', "Simülasyon", "Araba pistte tur atıyor", False, "#22c55e"),
+        ("kod.html", '<img src="site/img/kod.jpg" alt="" loading="eager">', "Kodlar", "Bütün görevlerin programı", False, "#eab308"),
     ]
-    hep = "".join('<a class="card" href="%s"><img class="media" src="site/img/%s" alt="" loading="lazy"><div class="in"><h3>%s</h3><p>%s</p></div></a>'
-                  % (h, i, e(t), e(a)) for h, i, t, a in hepsi)
+    hep = "".join('<a class="tile" href="%s" style="--c:%s">%s%s<span class="lbl"><b>%s</b><span>%s</span></span></a>'
+                  % (h, c, m, '<span class="play" aria-hidden="true">▶</span>' if oyna else "", e(t), e(a)) for h, m, t, a, oyna, c in kutu)
     govde = """
 <section class="hero"><div class="wrap">
  <div>
@@ -148,6 +148,11 @@ def ana_sayfa():
   <div class="stats"><div class="stat"><b>600</b><span>görev puanı</span></div><div class="stat"><b>240 sn</b><span>süre sınırı</span></div><div class="stat"><b>14</b><span>parça</span></div><div class="stat"><b>12</b><span>montaj adımı</span></div></div>
  </div>
  <img class="hero-img" src="site/img/f_front.jpg" alt="Bitmiş otonom araç, önden 3B çizim" width="960" height="540">
+</div></section>
+
+<section class="band white"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Ne görmek istersin?</span><h2>Videolar, resimler, sunum, montaj: hepsi ayrı yerde</h2></div>
+ <div class="tiles">{hep}</div>
 </div></section>
 
 <section class="band"><div class="wrap road">
@@ -171,10 +176,6 @@ def ana_sayfa():
  </div>
 </div></section>
 
-<section class="band"><div class="wrap">
- <div class="sec-head"><span class="eyebrow">Her şey burada</span><h2>Sunum, resimler, videolar, dosyalar</h2></div>
- <div class="grid g3">{hep}</div>
-</div></section>
 """.format(kart=kart, bolum=bolum, hep=hep)
     betik = """<script>
 document.getElementById('chap').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var v=document.getElementById('vid');v.currentTime=+b.dataset.t;v.play();});
@@ -520,14 +521,14 @@ def gorseller():
     kartlar = [("gorseller/parca_%s.png" % p["f"], "k_parca_%s.jpg" % p["f"], p["t"]) for p in PARCA]
     foto = [("parca/%s.html" % p["id"], p["img"] + ".jpg", p["t"]) for p in PARCA]
     adimlar = [("adim/%02d.html" % (i + 1), s[1], "Adım %d: %s" % (i + 1, s[0])) for i, s in enumerate(ADIM)]
-    govde = hero("Görseller", "Bütün resimler burada. Büyük halini açmak için resme bas.", "Görseller")
+    govde = hero("Resimler", "Bütün resimler burada. Büyük halini açmak için resme bas.", "Resimler")
     govde += """<section class="band"><div class="wrap">
 <h2>Bitmiş araç</h2>{a}
 <h2 style="margin-top:44px">Parça kartları</h2>{b}
 <h2 style="margin-top:44px">Parça fotoğrafları</h2>{c}
 <h2 style="margin-top:44px">Montaj adımları</h2>{d}
 </div></section>""".format(a=g(bitmis, "wide"), b=g(kartlar, "tall"), c=g(foto), d=g(adimlar, "wide"))
-    sayfa("gorseller.html", "Görseller", "Bitmiş araç görselleri, parça kartları ve montaj resimleri.", govde, "gorseller.html")
+    sayfa("gorseller.html", "Resimler", "Bitmiş araç görselleri, parça kartları ve montaj resimleri.", govde, "gorseller.html")
 
 
 def videolar():

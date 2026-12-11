@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otonom Araç</title>
+<script>
+(function () {
+  var b = '/otonomclaude/', p = location.pathname;
+  if (p.indexOf(b) === 0 && p.indexOf(b + 'docs/') !== 0) {
+    location.replace(b + 'docs/' + p.slice(b.length) + location.search + location.hash);
+  }
+})();
+</script>
+</head><body style="font-family:system-ui,sans-serif;background:#0c1a33;color:#fff;display:grid;place-items:center;min-height:90vh">
+<p>Sayfa bulunamadı. <a style="color:#ff7a1a" href="/otonomclaude/docs/">Ana sayfaya git</a>.</p>
+</body></html>
