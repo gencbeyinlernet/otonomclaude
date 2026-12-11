@@ -32,6 +32,11 @@ git clone https://github.com/gencbeyinlernet/otonomclaude.git
 2. micropython.org'dan **Raspberry Pi Pico** için `.uf2` dosyasını indir ve diske sürükle.
 3. **Thonny**'yi aç → sağ altta "MicroPython (Raspberry Pi Pico)" seç.
 4. `pico/main.py` dosyasını aç → *Farklı kaydet* → *Raspberry Pi Pico* → adı `main.py` olsun.
+5. Kaydetmeden önce dosyanın başındaki `SURUCU` satırını araçtaki karta göre ayarla:
+   - Pololu Dual VNH5019 takılıysa: `SURUCU = "VNH5019"`
+   - İki BTS7960 kartı takılıysa: `SURUCU = "BTS7960"`
+
+   BTS7960 bağlantısı (her motora bir kart; sinyaller seviye dönüştürücüden 5 V'a çıkar): GP2 → sol kart RPWM, GP3 → sol kart LPWM, GP4 → sol kart R_EN ve L_EN (birleştir); GP6, GP7, GP8 → sağ kart için aynısı. Kartların VCC'si Pico'nun VBUS (5 V) pinine, GND'si Pico GND'ye. R_IS ve L_IS boş kalır. Motor gücü kartın B+ / B− vidalı girişine, motor uçları M+ / M− çıkışına bağlanır.
 5. Pico'yu Jetson'a USB ile bağla. `ls /dev/ttyACM*` komutu `/dev/ttyACM0` göstermeli.
 
 ## 3. Donanım testi (tekerler havada!)
