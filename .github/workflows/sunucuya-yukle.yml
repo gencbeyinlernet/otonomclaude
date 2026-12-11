@@ -1,0 +1,48 @@
+# docs/ klasorundeki siteyi gencbeyinler.net/otonom adresine FTP ile yukler.
+# Gerekli GitHub secret'lari (Settings > Secrets and variables > Actions):
+#   FTP_KULLANICI  -> DirectAdmin kullanici adi
+#   FTP_SIFRE      -> DirectAdmin sifresi
+# Secret'lar yoksa is atlanir, hata vermez.
+name: Sunucuya yukle (gencbeyinler.net/otonom)
+
+on:
+  push:
+    branches: [claude/quirky-keller-atwspp]
+    paths: ["docs/**", ".github/workflows/sunucuya-yukle.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: sunucuya-yukle
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    env:
+      FTP_KULLANICI: ${{ secrets.FTP_KULLANICI }}
+      FTP_SIFRE: ${{ secrets.FTP_SIFRE }}
+    steps:
+      - name: Secret kontrolu
+        id: kontrol
+        run: |
+          if [ -n "$FTP_KULLANICI" ] && [ -n "$FTP_SIFRE" ]; then
+            echo "var=evet" >> "$GITHUB_OUTPUT"
+          else
+            echo "FTP_KULLANICI / FTP_SIFRE secret'lari eklenmemis; yukleme atlandi."
+            echo "var=hayir" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.kontrol.outputs.var == 'evet'
+
+      - name: FTP ile yukle
+        if: steps.kontrol.outputs.var == 'evet'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: gencbeyinler.net
+          username: ${{ secrets.FTP_KULLANICI }}
+          password: ${{ secrets.FTP_SIFRE }}
+          protocol: ftps
+          security: loose
+          local-dir: ./docs/
+          server-dir: domains/gencbeyinler.net/public_html/otonom/
