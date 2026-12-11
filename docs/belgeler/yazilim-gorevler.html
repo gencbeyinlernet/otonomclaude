@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazılım, kodlar ve görevler · Otonom Araç</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="../site/belge.css">
+</head><body>
+<header><a href="../index.html">← Otonom Araç sitesi</a><a href="../asistan.html">Asistana sor</a></header>
+<main>
+<h1 id="yazılım-kodlar-ve-görevler">Yazılım, kodlar ve görevler</h1>
+<p>Arabanın bütün kodu hazır: <code>kod/</code> klasörü (sitede Kodlar
+sayfası, indir: kod.zip). Jetson kamerayı okur ve karar verir; Raspberry
+Pi Pico motorları ve direksiyonu sürer.</p>
+<h2 id="1-araba-nasıl-düşünüyor">1. Araba nasıl düşünüyor?</h2>
+<p>Her karede (saniyede 30 kez) aynı sıra çalışır: Kamera (640 × 480) →
+Kuşbakışı dönüşüm (yer düzlemi, 1 cm = 4 piksel) → Algılama (şerit,
+trafik ışığı, geçit, tümsek, turuncu araç, park alanı, tabela) → Görev
+yöneticisi (durum makinesi) → Pico'ya
+<code>S &lt;hız&gt; &lt;direksiyon&gt;</code> komutu → VNH5019 motor
+sürücü ve servo.</p>
+<p>Durum makinesi (gorev.py): BEKLE_BUTON → BEKLE_ISIK → SERIT ⇄
+{DUR_GECIT, TUMSEK, SOLLAMA, KAVSAK_SAG, KAYIP} → PARK → BITTI. Görev
+bitince araç SERIT (şerit takibi) durumuna döner. Şerit kaybolursa
+KAYIP: durur, çizgi görününce devam eder.</p>
+<p>Güvenlik: Pico 200 ms Jetson'dan komut alamazsa motorları kendisi
+durdurur.</p>
+<h2 id="2-kod-dosyaları">2. Kod dosyaları</h2>
+<ul>
+<li><code>pico/main.py</code>: Pico: motorlar, direksiyon, buton, LED.
+Jetson'dan gelen hız ve direksiyon komutunu uygular. 0,2 sn komut
+gelmezse motorları durdurur.</li>
+<li><code>jetson/ana.py</code>: Ana program. Kamerayı okur, bütün
+algılayıcıları sırayla çalıştırır, kararı Pico'ya yollar.</li>
+<li><code>jetson/ayarlar.py</code>: Bütün ayarlar. Hızlar, mesafeler,
+renkler, süreler. Ayar yapılacak tek yer burası.</li>
+<li><code>jetson/gorev.py</code>: Görev yöneticisi (durum makinesi).
+Hangi görevde olduğunu bilir; hız ve direksiyon kararını verir.</li>
+<li><code>jetson/serit.py</code>: Şerit takibi. Beyaz çizgileri bulur,
+Pure Pursuit ile direksiyon açısını hesaplar.</li>
+<li><code>jetson/nesneler.py</code>: Nesne algılama. Trafik ışığı, yaya
+ve hemzemin geçidi, tümsek, turuncu araç, kırmızı park alanı.</li>
+<li><code>jetson/tabela.py</code>: Tabela tanıma. Tabelaları kayıtlı
+şablon resimlerle karşılaştırır.</li>
+<li><code>jetson/kusbakisi.py</code>: Kuşbakışı dönüşüm. Görüntüyü
+yukarıdan bakıyormuş gibi düzleştirir; mesafe doğrudan cm çıkar.</li>
+<li><code>jetson/kamera.py</code>: Kamera. Kamerayı açar, pozlamayı
+kilitler (salon ışığı renkleri bozmasın).</li>
+<li><code>jetson/pico_baglanti.py</code>: Pico bağlantısı. USB seri
+port: S ve L komutlarını yollar, BUTON mesajını okur.</li>
+<li><code>jetson/test_donanim.py</code>: Donanım testi. Kamera, Pico,
+buton, LED, direksiyon ve motorları sırayla dener.</li>
+<li><code>jetson/kalibrasyon.py</code>: Kamera kalibrasyonu. Yere konan
+4 işarete tıklayarak kuşbakışı ayarı.</li>
+<li><code>jetson/renk_ayar.py</code>: Renk ayarı. Kaydırıcılarla renk
+aralığını bulur.</li>
+<li><code>jetson/sablon_kaydet.py</code>: Tabela şablonu kaydetme.
+Yarışma tabelalarının fotoğrafından şablon çıkarır.</li>
+<li><code>jetson/sentetik_test.py</code>: Bilgisayarda test. Yapay
+kamera görüntüleriyle 28 test: hepsi TAMAM demeli.</li>
+<li><code>jetson/otonom.service</code>: Otomatik başlatma. Jetson
+açılınca programı kendiliğinden başlatır.</li>
+</ul>
+<h2 id="3-görevler-araç-ne-görüyor-ne-yapıyor">3. Görevler: araç ne
+görüyor, ne yapıyor?</h2>
+<h3 id="buton-ile-başlatma-50-puan">Buton ile başlatma (50 puan)</h3>
+<ul>
+<li>Kural: Araç bilgisayar bağlanmadan, butona basınca hazır hâle
+gelmeli.</li>
+<li>Araç nasıl görüyor: Buton Pico'nun GP16 pinine bağlı. Basılınca Pico
+Jetson'a BUTON yazar.</li>
+<li>Ne yapıyor: Program Jetson açılınca kendiliğinden başlar
+(otonom.service). Butona basılınca trafik ışığını beklemeye geçer, LED
+yanar.</li>
+<li>Kod: pico/main.py · gorev.py → BEKLE_BUTON</li>
+<li>Ayarlar (ayarlar.py): —</li>
+<li>Nasıl denenir: test_donanim.py 4. adım: butona bas, 'BUTON TAMAM'
+yazmalı.</li>
+</ul>
+<h3 id="trafik-ışığı-50-puan">Trafik ışığı (50 puan)</h3>
+<ul>
+<li>Kural: Yeşil yandıktan sonra en geç 3 sn içinde hareket etmeli. Işık
+başlangıçtan 1 m ileride, sağda.</li>
+<li>Araç nasıl görüyor: Görüntünün sağ üst bölgesinde çok parlak,
+yuvarlak, renkli leke arar: kırmızı, sarı ya da yeşil.</li>
+<li>Ne yapıyor: Yeşili art arda 3 karede (0,1 sn) görünce kalkar. Süre
+araç hareket edince başlar.</li>
+<li>Kod: nesneler.trafik_isigi · BEKLE_ISIK</li>
+<li>Ayarlar (ayarlar.py): ISIK_BOLGESI, ISIK_LAMBA_V_MIN,
+YESIL_ONAY_KARE</li>
+<li>Nasıl denenir: LED'li ışıkla dene: kırmızıda beklemeli, yeşilde
+hemen kalkmalı.</li>
+</ul>
+<h3 id="şerit-takibi-ve-bölge-tamamlama-50-puan">Şerit takibi ve bölge
+tamamlama (50 puan)</h3>
+<ul>
+<li>Kural: Parkurdan çıkmadan, sollama yasağı olan bölgelerde şerit
+ihlali yapmadan bölgeyi bitirmek.</li>
+<li>Araç nasıl görüyor: Kuşbakışı görüntüde beyaz çizgileri kayan
+pencerelerle bulur. Sağ ve sol çizginin ortası şeridin ortasıdır.</li>
+<li>Ne yapıyor: Pure Pursuit: 45 cm ileriye bakıp oraya gidecek
+direksiyon açısını hesaplar. Virajda yavaşlar. Şerit kaybolursa durur
+(KAYIP).</li>
+<li>Kod: serit.py · gorev.py → SERIT, KAYIP</li>
+<li>Ayarlar (ayarlar.py): ILERI_BAKIS_CM, HIZ_DUZ, HIZ_VIRAJ,
+SERIT_KAYIP_S</li>
+<li>Nasıl denenir: python3 ana.py --goster: kuşbakışı pencerede kırmızı
+nokta şeridin ortasında olmalı.</li>
+</ul>
+<h3 id="yaya-geçidi-50-puan">Yaya geçidi (50 puan)</h3>
+<ul>
+<li>Kural: Geçide en fazla 30 cm kala durmalı, en az 5 sn
+beklemeli.</li>
+<li>Araç nasıl görüyor: Şeridi enine kesen beyaz çubuk deseni. Mesafe
+kuşbakışından doğrudan cm olarak ölçülür.</li>
+<li>Ne yapıyor: 60 cm'de yavaşlar, 15 cm kala durur, 5,8 sn bekler,
+devam eder. Geçtiği geçitte tekrar durmaz.</li>
+<li>Kod: nesneler.gecit_bul · DUR_GECIT</li>
+<li>Ayarlar (ayarlar.py): GECIT_DURMA_CM, GECIT_BEKLEME_S,
+GECIT_YAVASLA_CM</li>
+<li>Nasıl denenir: Bant ile geçit çiz. Durduğunda tampon ile geçit
+arasını cetvelle ölç.</li>
+</ul>
+<h3 id="hemzemin-geçit-50-puan">Hemzemin geçit (50 puan)</h3>
+<ul>
+<li>Kural: Yaya geçidi ile aynı: en fazla 30 cm kala dur, en az 5 sn
+bekle.</li>
+<li>Araç nasıl görüyor: Rayları gösteren boydan boya çizgiler +
+traversler. Tek bir enine çizgi geçit sayılmaz.</li>
+<li>Ne yapıyor: Yaya geçidiyle aynı: 15 cm kala dur, 5,8 sn bekle.</li>
+<li>Kod: nesneler.gecit_bul · DUR_GECIT</li>
+<li>Ayarlar (ayarlar.py): GECIT_DURMA_CM, GECIT_BEKLEME_S</li>
+<li>Nasıl denenir: Yarışmadaki hemzemin geçit çizimini kopyala, araç
+durmalı.</li>
+</ul>
+<h3 id="hız-tümseği-50-puan">Hız tümseği (50 puan)</h3>
+<ul>
+<li>Kural: Şeritten ve parkurdan çıkmadan geçmeli. Elle yardım = 0 puan.
+Tümsek 100 × 30 cm, 1 cm yüksek, sarı-siyah.</li>
+<li>Araç nasıl görüyor: Yerde, kendi şeridinde sarı renk bandı.</li>
+<li>Ne yapıyor: 50 cm kala yavaşlar. Tümseğin üstündeyken direksiyonu
+düz tutar, 1,5 sn sonra normale döner.</li>
+<li>Kod: nesneler.tumsek_bul · TUMSEK</li>
+<li>Ayarlar (ayarlar.py): SARI, TUMSEK_YAVASLA_CM, TUMSEK_GECIS_S</li>
+<li>Nasıl denenir: 1 cm'lik çıta + sarı-siyah bant ile dene.</li>
+</ul>
+<h3 id="araç-sollama-100-puan">Araç sollama (100 puan)</h3>
+<ul>
+<li>Kural: Sadece "sollama serbest" bölgesinde sollamalı. Sollanacak
+araç turuncu, 20 × 30 × 25 cm.</li>
+<li>Araç nasıl görüyor: Turuncu renkli blok ve tabanının yere değdiği
+noktadan mesafesi. "Sollama serbest" tabelası şablonla tanınır.</li>
+<li>Ne yapıyor: Tabeladan sonra araç 70 cm kala sola geçer, 1,6 sn
+yanından gider, sağa döner. Tabela okunamazsa 45 cm'de yine solar
+(turuncu araç kurala göre zaten serbest bölgede).</li>
+<li>Kod: nesneler.turuncu_arac · tabela.py · SOLLAMA</li>
+<li>Ayarlar (ayarlar.py): TURUNCU, SOLLAMA_BASLA_CM, SOLLAMA_SOLA_S,
+SOLLAMA_YANINDA_S, SOLLAMA_SAGA_S</li>
+<li>Nasıl denenir: Turuncu kutu koy. Süreleri, araç karşı şeride
+taşmadan geçecek şekilde ayarla.</li>
+</ul>
+<h3 id="çıkmaz-yol-100-puan">Çıkmaz yol (100 puan)</h3>
+<ul>
+<li>Kural: Çıkmaz yola girmeden sağa dönmeli.</li>
+<li>Araç nasıl görüyor: "Çıkmaz yol" tabelası + sağ kenar çizgisinin
+kesildiği yer (kavşak ağzı).</li>
+<li>Ne yapıyor: Tabelayı görünce sağ çizgiyi takip etmeye başlar. Sağda
+yol açılınca 2,2 sn sağa döner, sonra şerit takibine döner.</li>
+<li>Kod: tabela.py · nesneler.sag_bosluk · KAVSAK_SAG</li>
+<li>Ayarlar (ayarlar.py): KAVSAK_SAG_S, KAVSAK_DIREKSIYON</li>
+<li>Nasıl denenir: T kavşak çiz, tabelayı koy. Araç düz gitmemeli.</li>
+</ul>
+<h3 id="kırmızı-alana-park-100-puan">Kırmızı alana park (100 puan)</h3>
+<ul>
+<li>Kural: Aracın tamamı kırmızı alanın içinde durmalı. 3 alan (kırmızı,
+mavi, yeşil) her turda farklı sırada.</li>
+<li>Araç nasıl görüyor: Yerdeki kırmızı dikdörtgen; ortasının yeri ve uç
+kenarının mesafesi.</li>
+<li>Ne yapıyor: Kırmızı alanın ortasına yönelir, uç kenara 4 cm kala
+durur. Kenar görünmez olursa kalan mesafeyi hızdan hesaplar. LED yanıp
+söner: bitti.</li>
+<li>Kod: nesneler.park_alani · PARK → BITTI</li>
+<li>Ayarlar (ayarlar.py): KIRMIZI_1, KIRMIZI_2, PARK_DURMA_PAYI_CM</li>
+<li>Nasıl denenir: Renklerin yerini değiştirerek 10 kez dene.</li>
+</ul>
+<h2 id="4-yazılım-kurulumu-adım-adım">4. Yazılım kurulumu (adım
+adım)</h2>
+<p>İki bilgisayar var:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Kart</th>
+<th>Görevi</th>
+<th>Dosyalar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Jetson Orin Nano</strong></td>
+<td>Kamerayı okur, yolu ve nesneleri görür, karar verir</td>
+<td><code>jetson/</code></td>
+</tr>
+<tr class="even">
+<td><strong>Raspberry Pi Pico</strong></td>
+<td>Motorları ve direksiyonu sürer, butonu okur</td>
+<td><code>pico/main.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Jetson her karede Pico'ya
+<code>S &lt;hız&gt; &lt;direksiyon&gt;</code> gönderir. Kablo çıkarsa
+Pico 0,2 sn içinde motorları durdurur.</p>
+<h3 id="kurulum-1-jetsonu-hazırla-bir-kez">Kurulum 1: Jetson'u hazırla
+(bir kez)</h3>
+<ol type="1">
+<li>Başka bir bilgisayara (Ubuntu 22.04) <strong>NVIDIA SDK
+Manager</strong> kur.</li>
+<li>Jetson'u kurtarma modunda USB-C ile bağla ve <strong>JetPack
+6.2</strong>'yi NVMe SSD'ye yükle.</li>
+<li>Jetson'a ekran, klavye ve <strong>Ethernet</strong> kablosu tak.
+Kullanıcı adını <code>otonom</code> yap.</li>
+<li>Terminalde şunları çalıştır:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> python3-serial python3-numpy v4l-utils git</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">&quot;import cv2; print(cv2.__version__)&quot;</span>   <span class="co"># OpenCV JetPack ile gelir; hata verirse: sudo apt install -y python3-opencv</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> usermod <span class="at">-aG</span> dialout,video otonom   <span class="co"># sonra oturumu kapatıp aç</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/gencbeyinlernet/otonomclaude.git</span></code></pre></div>
+<ol start="5" type="1">
+<li>Hızı en yükseğe al: ekranın sağ üstündeki güç menüsünden en yüksek
+modu (<strong>MAXN SUPER</strong>) seç, sonra
+<code>sudo jetson_clocks</code> çalıştır.</li>
+</ol>
+<h3 id="kurulum-2-picoyu-hazırla-bir-kez">Kurulum 2: Pico'yu hazırla
+(bir kez)</h3>
+<ol type="1">
+<li>Pico'nun <strong>BOOTSEL</strong> tuşuna basılı tutup USB'yi tak.
+Bilgisayarda <code>RPI-RP2</code> diski açılır.</li>
+<li>micropython.org'dan <strong>Raspberry Pi Pico</strong> için
+<code>.uf2</code> dosyasını indir ve diske sürükle.</li>
+<li><strong>Thonny</strong>'yi aç → sağ altta "MicroPython (Raspberry Pi
+Pico)" seç.</li>
+<li><code>pico/main.py</code> dosyasını aç → <em>Farklı kaydet</em> →
+<em>Raspberry Pi Pico</em> → adı <code>main.py</code> olsun.</li>
+<li>Pico'yu Jetson'a USB ile bağla. <code>ls /dev/ttyACM*</code> komutu
+<code>/dev/ttyACM0</code> göstermeli.</li>
+</ol>
+<h3 id="kurulum-3-donanım-testi-tekerler-havada">Kurulum 3: Donanım
+testi (tekerler havada!)</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> test_donanim.py</span></code></pre></div>
+<p>Kamera, LED, buton, direksiyon, motorlar ve güvenlik durdurması tek
+tek denenir. Ters dönen bir şey varsa <code>pico/main.py</code> içindeki
+<code>SERVO_TERS</code>, <code>SOL_MOTOR_TERS</code> ya da
+<code>SAG_MOTOR_TERS</code> değerini <code>True</code> yap.</p>
+<p><strong>Direksiyonu ortala:</strong> Thonny konsolunda
+<code>P 1500</code> yaz. Tekerler tam düz değilse 1450, 1550 gibi
+değerleri dene. Bulduğun sayıyı <code>SERVO_ORTA_US</code> satırına
+yaz.</p>
+<h3
+id="kurulum-4-kamera-kalibrasyonu-kamera-yerinden-oynarsa-tekrarla">Kurulum
+4: Kamera kalibrasyonu (kamera yerinden oynarsa tekrarla)</h3>
+<ol type="1">
+<li>Kameranın tam altındaki noktayı yere işaretle.</li>
+<li>Oradan şu dört noktaya bant yapıştır: 20 cm sol ve 30 cm ileri, 20
+cm sağ ve 30 cm ileri, 20 cm sağ ve 80 cm ileri, 20 cm sol ve 80 cm
+ileri.</li>
+<li>Programı çalıştır: <code>python3 kalibrasyon.py</code>.</li>
+<li>Dört noktaya sırayla tıkla, sonra <code>s</code> tuşuna bas.
+Kuşbakışı pencerede şerit çizgileri <strong>paralel</strong>
+görünmeli.</li>
+</ol>
+<h3
+id="kurulum-5-renk-ve-tabela-ayarı-yarışma-salonunda-deneme-turunda">Kurulum
+5: Renk ve tabela ayarı (yarışma salonunda, deneme turunda)</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> renk_ayar.py turuncu    <span class="co"># sari, kirmizi, yesil, mavi, beyaz</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sablon_kaydet.py yaya   <span class="co"># hemzemin, tumsek, sollama_serbest, cikmaz_yol, park</span></span></code></pre></div>
+<p>Renk ayarında çıkan sayıları <code>ayarlar.py</code> içindeki satıra
+yaz. Her tabeladan 2–3 şablon kaydet.</p>
+<h3 id="kurulum-6-pistte-dene">Kurulum 6: Pistte dene</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span>          <span class="co"># ekranda ne gördüğünü ve ne karar verdiğini gösterir</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span> <span class="at">--kayit</span>  <span class="co"># ayrıca kayit/ klasörüne görüntü ve karar yazar</span></span></code></pre></div>
+<p>Butona bas. Araba ışığın yeşil yanmasını bekler, sonra gider. Ekran
+açıkken <code>q</code> tuşu programı kapatır.</p>
+<h3 id="kurulum-7-yarışma-modu-jetson-açılınca-kendisi-başlasın">Kurulum
+7: Yarışma modu (Jetson açılınca kendisi başlasın)</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp otonom.service /etc/systemd/system/</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable otonom.service</span></code></pre></div>
+<p>Yarışmadan önce <strong>Wi-Fi kartını sök</strong> ve
+<strong>Ethernet kablosunu çıkar</strong>. Kurallara göre araçta
+kablosuz bağlantı olmamalı.</p>
+<h2 id="5-pist-simülasyonu">5. Pist simülasyonu</h2>
+<p>Sitedeki Simülasyon sayfasında araç temsilî bir pistte tur atar.
+Durum adları, hızlar, mesafeler ve bekleme süreleri gerçek kodla
+(gorev.py, ayarlar.py) aynıdır. Örnek turda 9 görevin hepsi yapılır, tur
+yaklaşık 58 sn sürer: 600 görev puanı + (240 − 58) ≈ 782 puan. Yeni pist
+düğmesi geçit, tümsek, turuncu araç ve park renklerinin yerini
+değiştirir. Pistin şekli temsilîdir; gerçek pistte süreleri deneme
+turunda ayarlayın.</p>
+<h2 id="6-sitede-ne-nerede">6. Sitede ne nerede?</h2>
+<ul>
+<li>Parçalar: 14 parça, her biri ayrı sayfa (animasyon, nedir, ne işe
+yarar, nasıl takılır).</li>
+<li>Montaj: 12 adım, her biri ayrı sayfa; tam montaj videosu.</li>
+<li>Kablolama: güç hattı, Pico pin planı, ilk test.</li>
+<li>Yazılım kurulumu, Kodlar, Görevler, Simülasyon.</li>
+<li>Sunum: 29 slaytın hepsi resim olarak; PowerPoint ve PDF
+indirilebilir.</li>
+<li>Görseller: bitmiş araç, kural kutusu, parça kartları, parça
+fotoğrafları, montaj resimleri.</li>
+<li>Videolar: montaj videosu (1080p ve 720p), 12 adım videosu, 14 parça
+animasyonu.</li>
+<li>İndir: Word, PowerPoint, PDF, video, görsel, kod ZIP; bütün site tek
+ZIP.</li>
+</ul>
+</main>
+</body></html>

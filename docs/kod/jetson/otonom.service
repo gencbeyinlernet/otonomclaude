@@ -1,0 +1,20 @@
+# Jetson acilinca arabanin programini otomatik baslatir.
+# Kurulum:
+#   sudo cp otonom.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable otonom.service
+# Kapatmak icin: sudo systemctl disable --now otonom.service
+[Unit]
+Description=Otonom arac ana programi
+After=multi-user.target
+
+[Service]
+Type=simple
+User=otonom
+WorkingDirectory=/home/otonom/otonomclaude/kod/jetson
+ExecStart=/usr/bin/python3 ana.py --kayit
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

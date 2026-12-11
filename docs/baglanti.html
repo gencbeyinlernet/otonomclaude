@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kablolama ve ilk test · Otonom Araç</title>
+<meta name="description" content="Güç hattı, Pico pin planı ve ilk çalıştırma kontrol listesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="site/tasarim.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html" aria-current="page">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html" aria-current="page">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">3. adım</span><h1>Kabloları bağla, ilk testi yap</h1><p>Önce güç hattını kur, sonra sinyal kablolarını tak. En son tekerler havadayken ilk testi yap.</p></div></section><section class="band" id="guc"><div class="wrap">
+<div class="sec-head"><h2>Güç hattı</h2><p class="lead"><b>Jetson için ayrı güç kaynağı gerekmez.</b> Bataryadan 5 A sigortayla DC girişine bağlanır (giriş 9–20 V; 3S batarya 10,5–12,6 V). 19 V adaptör sadece masa başında.</p></div>
+<div class="flow"><div class="row"><b>Ana hat</b><div class="chain"><span class="bx ">Batarya<small>3S · 11,1 V</small></span><span class="ar">→</span><span class="bx red">15 A sigorta<small>kısa devreye karşı</small></span><span class="ar">→</span><span class="bx red">Ana şalter<small>KCD1</small></span><span class="ar">→</span><span class="bx ">XT60 Y<small>3 kola ayrılır</small></span></div></div><div class="row"><b>Motor kolu</b><div class="chain"><span class="bx red">Motor kesme<small>KCD1</small></span><span class="ar">→</span><span class="bx ">VNH5019<small>VIN / GND</small></span><span class="ar">→</span><span class="bx ">2 arka motor<small>M1 sol · M2 sağ</small></span></div></div><div class="row"><b>Jetson kolu</b><div class="chain"><span class="bx acc">5 A sigorta<small>alınacak (×4)</small></span><span class="ar">→</span><span class="bx ">DC jak<small>5,5 × 2,5 · iç uç +</small></span><span class="ar">→</span><span class="bx ">Jetson<small>giriş 9–20 V</small></span></div></div><div class="row"><b>Servo kolu</b><div class="chain"><span class="bx ">UBEC<small>6,0 V çıkış</small></span><span class="ar">→</span><span class="bx ">Servo<small>LD-1501MG</small></span></div></div><div class="row"><b>Sinyal</b><div class="chain"><span class="bx ">Kamera<small>USB</small></span><span class="ar">→</span><span class="bx ">Jetson<small>görür, karar verir</small></span><span class="ar">→</span><span class="bx ">Pico<small>USB seri</small></span><span class="ar">→</span><span class="bx ">VNH5019 + servo<small>PWM</small></span></div></div></div>
+<div class="grid g2" style="margin-top:24px">
+ <div class="card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/klip/adim_12.jpg"><img class="media" src="site/anim/adim_12.webp" alt="Kablolama animasyonu" loading="lazy" width="480" height="270"></picture><div class="in"><h3>Kablolama animasyonu</h3><p>Bütün kablolar yerinde. Kablolar tekere ve servo koluna değmemeli.</p></div></div>
+ <a class="card" href="gorseller/once_sonra.png"><img class="media" src="site/img/k_once_sonra.jpg" alt="Önce ve sonra" loading="lazy"><div class="in"><h3>Önce / sonra</h3><p>Şasinin ilk hali ve bitmiş araç.</p></div></a>
+</div></div></section>
+<section class="band white" id="pin"><div class="wrap">
+<div class="sec-head"><h2>Pico pin planı</h2><p class="lead">Kamera → USB → Jetson → USB → Pico → PWM → VNH5019 ve servo. Kod bu pinlere göre yazıldı (<a href="kod.html#pico-main-py">pico/main.py</a>).</p></div>
+<div class="scroll"><table class="tbl"><thead><tr><th>Pico pini</th><th>Bağlantı</th><th>Görev</th></tr></thead><tbody><tr><td>GP2 · GP3</td><td>M1INA · M1INB</td><td>Sol motor yönü</td></tr><tr><td>GP4</td><td>M1PWM</td><td>Sol motor hızı</td></tr><tr><td>GP6 · GP7</td><td>M2INA · M2INB</td><td>Sağ motor yönü</td></tr><tr><td>GP8</td><td>M2PWM</td><td>Sağ motor hızı</td></tr><tr><td>GP15</td><td>Servo sinyal</td><td>Direksiyon · 50 Hz</td></tr><tr><td>GP16</td><td>Başlat butonu → GND</td><td>İç pull-up açık</td></tr><tr><td>GP17</td><td>330 Ω → LED → GND</td><td>Hazır ışığı</td></tr><tr><td>3V3(OUT)</td><td>VNH5019 VDD</td><td>Mantık beslemesi</td></tr><tr><td>GND</td><td>Ortak GND</td><td>Bütün toprak hatları</td></tr></tbody></table></div>
+</div></section>
+<section class="band" id="test"><div class="wrap">
+<div class="sec-head"><h2>İlk test</h2><p class="lead">Tekerler havadayken başla. Bir adım tutmazsa dur, sebebini bul.</p></div>
+<div class="box"><ol class="steps"><li>Batarya takılı değilken multimetreyle + ile − arasında kısa devre var mı bak.</li><li>İki şalter kapalıyken bataryayı tak.</li><li>Ana şalteri aç. UBEC çıkışı 6,0 V mu ölç.</li><li>Jetson açılıyor mu? Fan dönüyor mu?</li><li>Tekerler havadayken motor kesme şalterini aç, motorları dene.</li><li>Servo orta konumda tekerler düz duruyor mu?</li><li>Buton ve LED&#x27;i dene. Batarya 10,5 V&#x27;a inince şarja al.</li><li>Hepsi tamamsa yerel pistte ilk sürüş.</li></ol></div>
+<p>Sonra yazılımı kur: <code>test_donanim.py</code> programı kamera, buton, LED, direksiyon ve motorları tek tek dener.</p>
+<nav class="pager"><a href="montaj.html"><small>← Önceki</small>Montaj</a><a class="next" href="yazilim.html"><small>Sıradaki →</small>Yazılımı kur</a></nav>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller 3B çizimdir; ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+<a class="btn btn-acc fab" href="asistan.html">Soru sor</a>
+
+</body></html>

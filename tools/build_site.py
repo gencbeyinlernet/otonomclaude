@@ -14,6 +14,7 @@ BELGELER = [
     ('docs/02-malzeme-listesi-revize.md', 'malzeme', 'Malzeme listesi (ilk plan)'),
     ('docs/03-urun-linkleri.md', 'linkler', 'Ürün linkleri ve sipariş durumu'),
     ('tools/kb/04-son-durum.md', 'son-durum', 'Son durum: alınanlar, kablolama, montaj'),
+    ('tools/kb/05-yazilim-ve-gorevler.md', 'yazilim-gorevler', 'Yazılım, kodlar ve görevler'),
 ]
 
 TEMPLATE = '''<!DOCTYPE html>
@@ -23,7 +24,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="../site/belge.css">
 </head><body>
-<header><a href="../index.html">← Otonom Araç sitesi</a><a href="../index.html#asistan">Asistana sor</a></header>
+<header><a href="../index.html">← Otonom Araç sitesi</a><a href="../asistan.html">Asistana sor</a></header>
 <main>
 $body$
 </main>

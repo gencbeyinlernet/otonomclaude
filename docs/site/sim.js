@@ -319,7 +319,6 @@
     c.setLineDash([]);
     // cikmaz yol sonu bariyeri
     for (var b = 0; b < 5; b++) { c.fillStyle = b % 2 ? "#fff" : "#ef4444"; c.fillRect(X(0.55), Y(pk.y - 0.5 + b * 0.2), 0.07 * olcek, 0.2 * olcek); }
-    yazi("ÇIKMAZ", X(0.95), Y(pk.y) + 4, "rgba(255,255,255,.6)", Math.max(9, olcek * 0.11));
     // baslangic cizgisi
     for (var q = 0; q < 10; q++) kutu(0.32 + (q % 2) * 0.05, -0.45 + q * 0.1, 0.05, 0.1, q % 2 ? "#fff" : "#111");
     for (var q2 = 0; q2 < 10; q2++) kutu(0.32 + ((q2 + 1) % 2) * 0.05, -0.45 + q2 * 0.1, 0.05, 0.1, (q2 + 1) % 2 ? "#fff" : "#111");
@@ -352,7 +351,7 @@
       yazi(t.yazi, X(p.x), Y(p.y) + h * 0.3, "#fff", Math.max(8, h * 0.62));
     });
     // trafik isigi
-    var pi = nokta(N.isik, 0.66), r0 = Math.max(4, olcek * 0.055);
+    var pi = nokta(N.isik, 0.63), r0 = Math.max(4, olcek * 0.055);
     c.fillStyle = "#0b0b0b"; c.fillRect(X(pi.x) - r0 * 1.4, Y(pi.y) - r0 * 3.6, r0 * 2.8, r0 * 7.2);
     [["kirmizi", "#ef4444", -2.3], ["sari", "#eab308", 0], ["yesil", "#22c55e", 2.3]].forEach(function (l) {
       c.beginPath(); c.arc(X(pi.x), Y(pi.y) + l[2] * r0, r0, 0, 7);

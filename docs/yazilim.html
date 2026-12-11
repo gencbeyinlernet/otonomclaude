@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazılım kurulumu · Otonom Araç</title>
+<meta name="description" content="Jetson ve Pico&#x27;ya yazılım kurulumu, adım adım.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="site/tasarim.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html" aria-current="page">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html" aria-current="page">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">4. adım</span><h1>Yazılımı kur: arabayı hazır hale getir</h1><p>Jetson'a ve Pico'ya programı yükle, donanımı dene, kamerayı ayarla. Komutların yanındaki <b>Kopyala</b> düğmesine bas, terminale yapıştır.</p></div></section><section class="band"><div class="wrap"><div class="md"><h1>Araç kodları: adım adım kurulum</h1>
+<p>İki bilgisayar var:</p>
+<table>
+<thead>
+<tr>
+<th>Kart</th>
+<th>Görevi</th>
+<th>Dosyalar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jetson Orin Nano</strong></td>
+<td>Kamerayı okur, yolu ve nesneleri görür, karar verir</td>
+<td><code>jetson/</code></td>
+</tr>
+<tr>
+<td><strong>Raspberry Pi Pico</strong></td>
+<td>Motorları ve direksiyonu sürer, butonu okur</td>
+<td><code>pico/main.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Jetson her karede Pico'ya <code>S &lt;hız&gt; &lt;direksiyon&gt;</code> gönderir. Kablo çıkarsa Pico 0,2 sn içinde motorları durdurur.</p>
+<h2>1. Jetson'u hazırla (bir kez)</h2>
+<ol>
+<li>Başka bir bilgisayara (Ubuntu 22.04) <strong>NVIDIA SDK Manager</strong> kur.</li>
+<li>Jetson'u kurtarma modunda USB-C ile bağla ve <strong>JetPack 6.2</strong>'yi NVMe SSD'ye yükle.</li>
+<li>Jetson'a ekran, klavye ve <strong>Ethernet</strong> kablosu tak. Kullanıcı adını <code>otonom</code> yap.</li>
+<li>Terminalde şunları çalıştır:</li>
+</ol>
+<div class="term"><pre>sudo apt update
+sudo apt install -y python3-serial python3-numpy v4l-utils git
+python3 -c &quot;import cv2; print(cv2.__version__)&quot;   # OpenCV JetPack ile gelir; hata verirse: sudo apt install -y python3-opencv
+sudo usermod -aG dialout,video otonom   # sonra oturumu kapatıp aç
+git clone https://github.com/gencbeyinlernet/otonomclaude.git
+</pre></div>
+<ol>
+<li>Hızı en yükseğe al: ekranın sağ üstündeki güç menüsünden en yüksek modu (<strong>MAXN SUPER</strong>) seç, sonra <code>sudo jetson_clocks</code> çalıştır.</li>
+</ol>
+<h2>2. Pico'yu hazırla (bir kez)</h2>
+<ol>
+<li>Pico'nun <strong>BOOTSEL</strong> tuşuna basılı tutup USB'yi tak. Bilgisayarda <code>RPI-RP2</code> diski açılır.</li>
+<li>micropython.org'dan <strong>Raspberry Pi Pico</strong> için <code>.uf2</code> dosyasını indir ve diske sürükle.</li>
+<li><strong>Thonny</strong>'yi aç → sağ altta "MicroPython (Raspberry Pi Pico)" seç.</li>
+<li><code>pico/main.py</code> dosyasını aç → <em>Farklı kaydet</em> → <em>Raspberry Pi Pico</em> → adı <code>main.py</code> olsun.</li>
+<li>Pico'yu Jetson'a USB ile bağla. <code>ls /dev/ttyACM*</code> komutu <code>/dev/ttyACM0</code> göstermeli.</li>
+</ol>
+<h2>3. Donanım testi (tekerler havada!)</h2>
+<div class="term"><pre>cd ~/otonomclaude/kod/jetson
+python3 test_donanim.py
+</pre></div>
+<p>Kamera, LED, buton, direksiyon, motorlar ve güvenlik durdurması tek tek denenir. Ters dönen bir şey varsa <code>pico/main.py</code> içindeki <code>SERVO_TERS</code>, <code>SOL_MOTOR_TERS</code> ya da <code>SAG_MOTOR_TERS</code> değerini <code>True</code> yap.</p>
+<p><strong>Direksiyonu ortala:</strong> Thonny konsolunda <code>P 1500</code> yaz. Tekerler tam düz değilse 1450, 1550 gibi değerleri dene. Bulduğun sayıyı <code>SERVO_ORTA_US</code> satırına yaz.</p>
+<h2>4. Kamera kalibrasyonu (kamera yerinden oynarsa tekrarla)</h2>
+<ol>
+<li>Kameranın tam altındaki noktayı yere işaretle.</li>
+<li>Oradan şu dört noktaya bant yapıştır: 20 cm sol ve 30 cm ileri, 20 cm sağ ve 30 cm ileri, 20 cm sağ ve 80 cm ileri, 20 cm sol ve 80 cm ileri.</li>
+<li>Programı çalıştır: <code>python3 kalibrasyon.py</code>.</li>
+<li>Dört noktaya sırayla tıkla, sonra <code>s</code> tuşuna bas. Kuşbakışı pencerede şerit çizgileri <strong>paralel</strong> görünmeli.</li>
+</ol>
+<h2>5. Renk ve tabela ayarı (yarışma salonunda, deneme turunda)</h2>
+<div class="term"><pre>python3 renk_ayar.py turuncu    # sari, kirmizi, yesil, mavi, beyaz
+python3 sablon_kaydet.py yaya   # hemzemin, tumsek, sollama_serbest, cikmaz_yol, park
+</pre></div>
+<p>Renk ayarında çıkan sayıları <code>ayarlar.py</code> içindeki satıra yaz. Her tabeladan 2–3 şablon kaydet.</p>
+<h2>6. Pistte dene</h2>
+<div class="term"><pre>python3 ana.py --goster          # ekranda ne gördüğünü ve ne karar verdiğini gösterir
+python3 ana.py --goster --kayit  # ayrıca kayit/ klasörüne görüntü ve karar yazar
+</pre></div>
+<p>Butona bas. Araba ışığın yeşil yanmasını bekler, sonra gider. Ekran açıkken <code>q</code> tuşu programı kapatır.</p>
+<h2>7. Yarışma modu (Jetson açılınca kendisi başlasın)</h2>
+<div class="term"><pre>sudo cp otonom.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable otonom.service
+</pre></div>
+<p>Yarışmadan önce <strong>Wi-Fi kartını sök</strong> ve <strong>Ethernet kablosunu çıkar</strong>. Kurallara göre araçta kablosuz bağlantı olmamalı.</p></div>
+<div class="btns"><a class="btn btn-acc" href="kod.zip" download>Kodları indir (ZIP)</a><a class="btn" href="kod.html">Kodları oku</a><a class="btn" href="gorevler.html">Görevler →</a></div>
+<nav class="pager"><a href="baglanti.html"><small>← Önceki</small>Kablolama ve ilk test</a><a class="next" href="kod.html"><small>Sıradaki →</small>Kodlar</a></nav>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller 3B çizimdir; ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+<a class="btn btn-acc fab" href="asistan.html">Soru sor</a>
+<script>
+document.querySelectorAll('pre').forEach(function(p){if(!p.closest('.term'))return;var b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Kopyala';
+b.onclick=function(){navigator.clipboard.writeText(p.innerText).then(function(){b.textContent='Kopyalandı ✓';setTimeout(function(){b.textContent='Kopyala'},1500)})};p.parentNode.appendChild(b);});
+</script>
+</body></html>

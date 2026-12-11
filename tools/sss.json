@@ -1,514 +1,676 @@
 [
-{
-"s": "Jetson'u ne besliyor? Ayrı güç kaynağı gerekir mi?",
-"k": [
-"jetson",
-"nvidia",
-"guc",
-"besle",
-"kaynak",
-"adaptor",
-"volt",
-"jak",
-"dc",
-"reset",
-"kapaniyor",
-"yeniden basliyor",
-"step-up"
-],
-"c": "<p><b>Ayrı güç kaynağı gerekmez.</b> Jetson bataryadan doğrudan beslenir:</p><p>batarya → 15 A sigorta → ana şalter → XT60 Y → <b>5 A sigorta</b> → 5,5 × 2,5 mm DC jak (iç uç +) → Jetson</p><ul><li>Jetson DC girişi 9–20 V kabul eder (en fazla 4,2 A). 3S batarya 10,5–12,6 V verir.</li><li>Masa başında kutudan çıkan 19 V adaptörü kullan.</li><li>Testte Jetson kendi kendine yeniden başlarsa 12→19 V step-up eklenir; şimdiden alma.</li></ul>",
-"b": "guc"
-},
-{
-"s": "Eksik parça var mı? Ne almamız lazım?",
-"k": [
-"eksik",
-"alin",
-"al",
-"siparis",
-"lazim",
-"gerek",
-"kalan",
-"almali"
-],
-"c": "<p><b>Tek zorunlu eksik: 5 A bıçak sigorta ×4</b> (Jetson hattı; 2 takılı + 2 yedek).</p><ul><li>Önerilen: ProFuse 2200 mAh batarya ×2, Arducam ×1 yedek.</li><li>Şasi gelip ölçülünce aynı tip yedek teker.</li><li>LD-1501MG yedek servo için Hiwonder'a sorulacak.</li></ul>",
-"b": "urunler"
-},
-{
-"s": "Servo nasıl beslenir ve bağlanır?",
-"k": [
-"servo",
-"ld1501",
-"ld-1501mg",
-"direksiyon",
-"ubec",
-"6v"
-],
-"c": "<ul><li>Besleme: <b>UBEC 6,0 V</b> (Hobbywing 5A V2-Air). LD-1501MG 6–8,4 V ile çalışır.</li><li>Sinyal: Pico <b>GP15</b>, 50 Hz PWM.</li><li>GND ortak. Servo orta konumda tekerler düz olmalı.</li></ul>",
-"b": "guc"
-},
-{
-"s": "Motor sürücü (VNH5019) nasıl bağlanır?",
-"k": [
-"vnh5019",
-"pololu",
-"surucu",
-"motor surucu",
-"m1a",
-"m2a",
-"vin",
-"ters",
-"donuyor",
-"yon"
-],
-"c": "<ul><li>Güç: VIN/GND, <b>motor kesme şalterinden</b> gelir.</li><li>Sol motor → M1A/M1B, sağ motor → M2A/M2B.</li><li>Pico: GP2/GP3 → M1INA/M1INB, GP4 → M1PWM, GP6/GP7 → M2INA/M2INB, GP8 → M2PWM.</li><li>VDD ← Pico 3V3(OUT). GND ortak.</li><li>Motor ters dönerse iki ucunu değiştir ya da yazılımda düzelt.</li></ul>",
-"b": "pin"
-},
-{
-"s": "Pico pin planı nedir?",
-"k": [
-"pico",
-"pin",
-"gp",
-"rp2040",
-"bacak"
-],
-"c": "<p>Öneri:</p><ul><li>GP2, GP3 → M1INA, M1INB (sol motor yönü)</li><li>GP4 → M1PWM (sol motor hızı)</li><li>GP6, GP7 → M2INA, M2INB (sağ motor yönü)</li><li>GP8 → M2PWM (sağ motor hızı)</li><li>GP15 → servo sinyali (50 Hz)</li><li>GP16 → başlat butonu → GND (iç pull-up)</li><li>GP17 → 330 Ω → LED → GND</li><li>3V3(OUT) → VNH5019 VDD; GND ortak</li></ul>",
-"b": "pin"
-},
-{
-"s": "Başlat butonu ve LED nereye bağlanır?",
-"k": [
-"buton",
-"baslat",
-"led",
-"isik",
-"hazir",
-"wd16h"
-],
-"c": "<ul><li>Buton: Pico <b>GP16 ↔ GND</b>, iç pull-up açık.</li><li>LED: <b>GP17 → 330 Ω → LED → GND</b>.</li><li>Butonla başlatma <b>50 puan</b>; bilgisayar bağlamadan çalışmalı. Program açılışta otomatik başlamalı (systemd).</li></ul>",
-"b": "pin"
-},
-{
-"s": "Wi-Fi ve Bluetooth kuralı nedir?",
-"k": [
-"wifi",
-"wi-fi",
-"bluetooth",
-"bt",
-"kablosuz",
-"m.2",
-"key e",
-"kapat",
-"kapatma",
-"sok",
-"sokme"
-],
-"c": "<ul><li>Yarışmada Wi-Fi, Bluetooth, IR, RF <b>kapalı</b> olmalı.</li><li>Jetson'un Wi-Fi/BT kartını <b>M.2 Key E</b> yuvasından sök. En güvenli yol budur.</li><li>Pico'da kablosuz yok (W modeli değil).</li><li>Hakeme gösterebilmek için kartı sökülü tut.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Hangi sensörler yasak?",
-"k": [
-"sensor",
-"yasak",
-"enkoder",
-"encoder",
-"imu",
-"ultrasonik",
-"lidar",
-"kizilotesi",
-"mesafe"
-],
-"c": "<p><b>Kamera dışında sensör yasak.</b> Enkoder, IMU, ultrasonik, IR, lidar, derinlik kamerası kullanılmaz.</p><ul><li>Şasinin enkoderli motorları sökülür; yerine enkodersiz JGB37-520 takılır.</li><li>Hız ve mesafe kamerayla ölçülür (kesik çizgi sayımı, görsel odometri).</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Ölçü sınırları nedir? Araç sığıyor mu?",
-"k": [
-"olcu",
-"boyut",
-"genislik",
-"uzunluk",
-"yukseklik",
-"kutu",
-"20",
-"30",
-"25",
-"sigiyor",
-"sinir"
-],
-"c": "<p>Kural: <b>20 × 30 cm kutuya rahatça</b> sığmalı, yükseklik ≤ 25 cm, teker çapı ≤ 10 cm.</p><ul><li>Genişlik ≈24–25 cm (tahmini) → <b>aşıyor olabilir, ölç.</b></li><li>Uzunluk ≈30 cm → sınırda.</li><li>Yükseklik ≈23 cm, teker ≈9,6 cm → uygun.</li></ul><p>Ölçüler fotoğraftan tahmin; şasi gelince cetvelle ölç.</p>",
-"b": "kurallar"
-},
-{
-"s": "Genişlik 20 cm'yi aşarsa ne yapacağız?",
-"k": [
-"asarsa",
-"asiyor",
-"genis",
-"dar",
-"daralt",
-"cozum",
-"braket"
-],
-"c": "<ol><li>Enkodersiz (daha kısa) motor takılınca yeniden ölç.</li><li>Dar teker veya kısa kaplin kullan.</li><li>3B yazıcıyla yeni arka motor braketi bas.</li></ol><p>Montaja geçmeden önce çöz.</p>",
-"b": "kurallar"
-},
-{
-"s": "Puanlama nasıl? Nasıl birinci oluruz?",
-"k": [
-"puan",
-"puanlama",
-"birinci",
-"kazan",
-"skor",
-"sure",
-"strateji"
-],
-"c": "<ul><li>Puan = görevler (en fazla 600) + <b>(240 − bitirme süresi sn)</b>.</li><li>Süre puanı sadece parkuru bitirene verilir.</li><li>Önce görevlerin tamamı, sonra hız. Hedef: tüm görevler + 60–75 sn ≈ 765–780 puan.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Görevler ve puanları neler?",
-"k": [
-"gorev",
-"gorevler",
-"trafik",
-"yaya",
-"hemzemin",
-"tumsek",
-"sollama",
-"cikmaz",
-"park"
-],
-"c": "<ul><li>Buton ile başlatma 50</li><li>Trafik ışığı 50 (yeşilden sonra ≤ 3 sn)</li><li>Yaya geçidi 50 · Hemzemin geçit 50 (≤ 30 cm kala dur, ≥ 5 sn bekle)</li><li>Hız tümseği 50</li><li>Sollama 100 (sadece serbest bölgede)</li><li>Çıkmaz yol 100 (girmeden sağa dön)</li><li>Kırmızı alana park 100</li><li>Bölge tamamlama 50</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Yaya geçidi ve hemzemin geçitte ne yapmalı?",
-"k": [
-"yaya",
-"hemzemin",
-"gecit",
-"dur",
-"bekle"
-],
-"c": "<ul><li>Geçide <b>≤ 30 cm</b> kala dur, <b>≥ 5 sn</b> bekle.</li><li>Güvenli olsun diye 10–20 cm kala dur, 5,5–6 sn bekle.</li><li>Yaya geçidi paralel çubuk, hemzemin ızgara desenidir.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Trafik ışığında ne yapmalı?",
-"k": [
-"trafik",
-"isik",
-"yesil",
-"kirmizi",
-"kalk"
-],
-"c": "<ul><li>Yeşilden sonra <b>≤ 3 sn</b> içinde hareket et (50 puan; 2. denemede 25).</li><li>Lambayı konum + renkle bul. Yeşili 3 ardışık karede görünce kalk.</li><li>Önce kırmızı/sarı görülmüş olsun (erken kalkış koruması).</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Sollama nasıl yapılır?",
-"k": [
-"sollama",
-"sollamak",
-"turuncu",
-"serbest",
-"solla"
-],
-"c": "<ul><li>100 puan; <b>sadece \"sollama serbest\" bölgesinde.</b></li><li>Kendi şeridinde turuncu blok + izin + karşı şerit boş → sola geç, geç, sağa dön.</li><li>Yasak bölgede asla şerit değiştirme.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Park görevi nasıl?",
-"k": [
-"park",
-"kirmizi alan",
-"renk"
-],
-"c": "<ul><li>Aracın <b>tamamı kırmızı alanın içinde</b> durmalı (100 puan).</li><li>Park alanları 400 × 280 mm; renk sırası değişebilir.</li><li>Pay az (yanda ±4 cm) → araç küçük olmalı.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Batarya nasıl kullanılır, ne zaman şarj edilir?",
-"k": [
-"batarya",
-"pil",
-"lipo",
-"li-po",
-"sarj",
-"2200",
-"3s",
-"hucre"
-],
-"c": "<ul><li>ProFuse 3S 11,1 V 2200 mAh 40C, XT60.</li><li><b>10,5 V'a</b> (hücre başına 3,5 V) inince şarja al.</li><li>Balanslı şarj cihazıyla, yanmaz torbada şarj et.</li><li>Montaj ve lehim sırasında batarya takılı olmasın.</li></ul>",
-"b": "parcalar"
-},
-{
-"s": "Sigortalar nerede, kaç amper?",
-"k": [
-"sigorta",
-"amper",
-"15a",
-"5a",
-"korum"
-],
-"c": "<ul><li><b>15 A</b>: ana hatta, bataryadan hemen sonra.</li><li><b>5 A</b>: sadece Jetson kolunda (4 adet alınacak).</li><li>Sigorta yanarsa önce kısa devreyi bul, sonra yenisini tak.</li></ul>",
-"b": "guc"
-},
-{
-"s": "Motor kesme şalteri ne işe yarar?",
-"k": [
-"salter",
-"kcd1",
-"kesme",
-"ana salter",
-"anahtar"
-],
-"c": "<ul><li><b>Ana şalter</b>: tüm aracı açar/kapatır.</li><li><b>Motor kesme şalteri</b>: sadece motorları durdurur, Jetson açık kalır. Testte güvenlik için.</li></ul>",
-"b": "guc"
-},
-{
-"s": "Neden 320 RPM motor? 107 RPM neden olmaz?",
-"k": [
-"rpm",
-"320",
-"107",
-"hiz",
-"yavas",
-"hizli"
-],
-"c": "<ul><li>Düzlüklerde ≥ 1 m/s gerekir; süre puanı için hız önemli.</li><li>107 RPM bunun için yavaş; ≈320 RPM enkodersiz JGB37-520 alındı (6 adet: 4 + 2 yedek).</li></ul>",
-"b": "parcalar"
-},
-{
-"s": "Hangi kamera kullanılıyor?",
-"k": [
-"kamera",
-"arducam",
-"imx291",
-"b0200",
-"goruntu",
-"usb"
-],
-"c": "<ul><li>Arducam B0200: Sony IMX291, 1080p, ≈100°, USB (UVC, sürücü gerekmez).</li><li>Aracın tek sensörü. Mikrofon kullanılmaz.</li><li>Pozlama, beyaz dengesi ve odak kilitli olmalı.</li></ul>",
-"b": "parcalar"
-},
-{
-"s": "SSD ve JetPack kurulumu nasıl?",
-"k": [
-"ssd",
-"jetpack",
-"kurulum",
-"isletim",
-"sdk",
-"microsd",
-"nvme",
-"flash"
-],
-"c": "<ul><li>WD SN580'i Jetson altındaki <b>M.2 Key M (2280)</b> yuvasına tak.</li><li>Sistemi SSD'ye kurmak için NVIDIA SDK Manager (Ubuntu bilgisayar) kullanılır. İlk deneme için 128 GB microSD var.</li><li>\"Super\" mod için JetPack 6.2 veya daha yenisi.</li><li>Ekran: Jetson'da HDMI yok, <b>DisplayPort</b> var.</li></ul>",
-"b": "montaj"
-},
-{
-"s": "Montaj adımları neler?",
-"k": [
-"montaj",
-"adim",
-"kur",
-"birlestir",
-"nasil yapilir",
-"sira"
-],
-"c": "<ol><li>Şasiyi aç, say, ölç</li><li>Arka motorları değiştir</li><li>Bataryayı yerleştir</li><li>Motor sürücüyü bağla</li><li>Güç dağıtımını kur</li><li>Üst katı kapat</li><li>Jetson'u hazırla</li><li>Jetson'u yerleştir</li><li>Pico ve seviye dönüştürücü</li><li>Kamera ve QR kod</li><li>Şalterler, buton, LED</li><li>Kablolama ve son kontrol</li></ol>",
-"b": "montaj"
-},
-{
-"s": "İlk test nasıl yapılır?",
-"k": [
-"test",
-"ilk",
-"calistir",
-"dene",
-"kontrol"
-],
-"c": "<ol><li>Batarya takılı değilken + ile − arasında kısa devre ölç.</li><li>Şalterler kapalıyken bataryayı tak.</li><li>Ana şalteri aç, UBEC çıkışı 6,0 V mu ölç.</li><li>Jetson açılıyor mu, fan dönüyor mu?</li><li>Tekerler havadayken motorları dene.</li><li>Servo ortada, tekerler düz mü?</li><li>Buton ve LED'i dene.</li></ol>",
-"b": "test"
-},
-{
-"s": "İade edilecek ürünler hangileri?",
-"k": [
-"iade",
-"geri",
-"mg995",
-"tb6612",
-"107"
-],
-"c": "<ul><li>MG995 servo ×4 (şasinin LD-1501MG servosu kullanılacak)</li><li>12 V 107 RPM motor ×4 (yavaş)</li><li>TB6612FNG ×4 (akımı yetersiz; VNH5019 alındı)</li></ul>",
-"b": "urunler"
-},
-{
-"s": "Toplam maliyet ne kadar?",
-"k": [
-"maliyet",
-"fiyat",
-"tutar",
-"butce",
-"para",
-"tl",
-"kac"
-],
-"c": "<ul><li>Siparişler ≈106.400 TL</li><li>İadeler düşülünce ≈102.500 TL</li><li>Şasi dahil ≈138.500 TL</li><li>Bütçe 220.000 TL</li></ul>",
-"b": "urunler"
-},
-{
-"s": "Seviye dönüştürücü gerekli mi?",
-"k": [
-"seviye",
-"donusturucu",
-"level",
-"3.3",
-"5v",
-"lojik"
-],
-"c": "<ul><li>VNH5019 3,3 V sinyalle çalışır; ona gerek yok.</li><li>Servo genelde 3,3 V sinyalle çalışır. Çalışmazsa servo sinyali seviye dönüştürücüden geçirilir.</li></ul>",
-"b": "pin"
-},
-{
-"s": "Hazır yazılım kullanabilir miyiz?",
-"k": [
-"yazilim",
-"kod",
-"hazir",
-"donkeycar",
-"openpilot",
-"opencv",
-"yapay",
-"model"
-],
-"c": "<ul><li>Karar ve kontrol kodu takımın olmalı. Donkeycar, openpilot gibi hazır otonom sürüş projeleri yasak.</li><li>OpenCV gibi kütüphaneler serbest.</li><li>Mimari: kamera → kuşbakışı → şerit + nesne algılama → görev durum makinesi → Pure Pursuit → Pico.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Yarışma günü kontrol listesi",
-"k": [
-"yarisma gunu",
-"gun",
-"kontrol listesi",
-"hakem",
-"yedek"
-],
-"c": "<ul><li>Deneme turunda pozlama, beyaz dengesi ve renk eşiklerini salona göre ayarla.</li><li>Wi-Fi/BT kartı sökülü.</li><li>Dolu yedek bataryalar; aynı tip yedek parçalar.</li><li>QR kod sabit gövdede; araç kayıt fotoğrafıyla aynı.</li><li>Geçitte 5,5–6 sn bekle, 10–20 cm kala dur.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "İki araç neden birebir aynı olmalı?",
-"k": [
-"iki arac",
-"ayni",
-"yedek parca",
-"ikinci"
-],
-"c": "<p>Yedek parçalar kullanılan parçayla <b>aynı model</b> olmalı. İki araç aynı donanımla kurulunca birbirinin yedeği olur.</p>",
-"b": "parcalar"
-},
-{
-"s": "Video, sunum ve dosyalar nerede?",
-"k": [
-"video",
-"sunum",
-"indir",
-"dosya",
-"word",
-"pdf",
-"pptx",
-"zip"
-],
-"c": "<ul><li><a href=\"#video\">Montaj videosu</a></li><li><a href=\"#sunum\">Sunum</a> (PowerPoint ve PDF indirilebilir)</li><li><a href=\"#indir\">Tüm dosyalar ve ZIP</a></li></ul>",
-"b": "indir"
-},
-{
-"s": "Kabloları nasıl bağlamalıyım? Renkler?",
-"k": [
-"kablo",
-"renk",
-"gnd",
-"toprak",
-"kirmizi",
-"siyah",
-"awg"
-],
-"c": "<ul><li>Kırmızı = +, siyah = −. Güç hattında 16 AWG.</li><li><b>Bütün GND'ler ortak.</b></li><li>Bağlamadan önce multimetreyle ölç. Kablolar tekere ve servo koluna değmesin.</li></ul>",
-"b": "guc"
-},
-{
-"s": "Test pisti için ne gerekir?",
-"k": [
-"pist",
-"parkur",
-"zemin",
-"bant",
-"tabela"
-],
-"c": "<ul><li>Mat siyah zemin, 5 cm beyaz bant.</li><li>Tabelalar (13 cm levha + 20 cm direk), LED'li trafik ışığı.</li><li>Turuncu 20 × 30 × 25 kutu, sarı 20 × 45 × 25 kutu, 10 mm tümsek.</li><li>Kırmızı/mavi/yeşil 400 × 280 mm park alanları.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Hız tümseğinde ne yapmalı?",
-"k": [
-"tumsek",
-"hiz tumsegi",
-"yukseklik",
-"sari-siyah"
-],
-"c": "<ul><li>Tümsek 1000 × 300 mm, <b>10 mm</b> yüksek, sarı-siyah; 50 puan.</li><li>Şeritten çıkmadan geç; elle yardım = 0 puan.</li><li>Tümseğe yavaş gir, üstündeyken direksiyonu sabit tut.</li><li>Araç tabanı yerden en az 2 cm yüksek olmalı.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "Çıkmaz yolda ne yapmalı?",
-"k": [
-"cikmaz",
-"cikmaz yol",
-"kavsak",
-"saga don"
-],
-"c": "<ul><li>Çıkmaz yola <b>girmeden sağa dön</b> (100 puan).</li><li>Çıkmaz yol tabelasını (mavi kare, beyaz T) ve düz yolun bittiğini algıla.</li><li>Kavşakta sağ kenar çizgisini takip et; araç kendiliğinden sağa döner.</li></ul>",
-"b": "kurallar"
-},
-{
-"s": "QR kod nereye yapıştırılır?",
-"k": [
-"qr",
-"kare kod",
-"karekod"
-],
-"c": "<ul><li>QR kod <b>sabit gövdede</b>, görünür yerde olmalı.</li><li>Sökülebilir parçaya (kamera direği, kapak) yapıştırma.</li></ul>",
-"b": "montaj"
-},
-{
-"s": "Jetson'a ekran nasıl bağlanır?",
-"k": [
-"ekran",
-"monitor",
-"hdmi",
-"displayport",
-"dp"
-],
-"c": "<ul><li>Jetson Orin Nano geliştirme kitinde <b>HDMI yok, DisplayPort var</b>.</li><li>Takımda DP kablosu / DP-HDMI adaptör var.</li></ul>",
-"b": "montaj"
-},
-{
-"s": "Kamera direği ve kontrol paneli nasıl yapılacak?",
-"k": [
-"3b",
-"3d",
-"yazici",
-"baski",
-"direk",
-"panel"
-],
-"c": "<ul><li>Kamera direği ve kontrol paneli <b>3B yazıcıda basılacak</b> (okul, Deneyap veya baskı servisi).</li><li>Panelde iki şalter, başlat butonu ve LED olur.</li><li>Kamera direğiyle birlikte yükseklik ≤ 25 cm kalmalı.</li></ul>",
-"b": "montaj"
-}
+ {
+  "s": "Jetson'u ne besliyor? Ayrı güç kaynağı gerekir mi?",
+  "k": [
+   "jetson",
+   "nvidia",
+   "guc",
+   "besle",
+   "kaynak",
+   "adaptor",
+   "volt",
+   "jak",
+   "dc",
+   "reset",
+   "kapaniyor",
+   "yeniden basliyor",
+   "step-up"
+  ],
+  "c": "<p><b>Ayrı güç kaynağı gerekmez.</b> Jetson bataryadan doğrudan beslenir:</p><p>batarya → 15 A sigorta → ana şalter → XT60 Y → <b>5 A sigorta</b> → 5,5 × 2,5 mm DC jak (iç uç +) → Jetson</p><ul><li>Jetson DC girişi 9–20 V kabul eder (en fazla 4,2 A). 3S batarya 10,5–12,6 V verir.</li><li>Masa başında kutudan çıkan 19 V adaptörü kullan.</li><li>Testte Jetson kendi kendine yeniden başlarsa 12→19 V step-up eklenir; şimdiden alma.</li></ul>",
+  "b": "guc"
+ },
+ {
+  "s": "Eksik parça var mı? Ne almamız lazım?",
+  "k": [
+   "eksik",
+   "alin",
+   "al",
+   "siparis",
+   "lazim",
+   "gerek",
+   "kalan",
+   "almali"
+  ],
+  "c": "<p><b>Tek zorunlu eksik: 5 A bıçak sigorta ×4</b> (Jetson hattı; 2 takılı + 2 yedek).</p><ul><li>Önerilen: ProFuse 2200 mAh batarya ×2, Arducam ×1 yedek.</li><li>Şasi gelip ölçülünce aynı tip yedek teker.</li><li>LD-1501MG yedek servo için Hiwonder'a sorulacak.</li></ul>",
+  "b": "urunler"
+ },
+ {
+  "s": "Servo nasıl beslenir ve bağlanır?",
+  "k": [
+   "servo",
+   "ld1501",
+   "ld-1501mg",
+   "direksiyon",
+   "ubec",
+   "6v"
+  ],
+  "c": "<ul><li>Besleme: <b>UBEC 6,0 V</b> (Hobbywing 5A V2-Air). LD-1501MG 6–8,4 V ile çalışır.</li><li>Sinyal: Pico <b>GP15</b>, 50 Hz PWM.</li><li>GND ortak. Servo orta konumda tekerler düz olmalı.</li></ul>",
+  "b": "guc"
+ },
+ {
+  "s": "Motor sürücü (VNH5019) nasıl bağlanır?",
+  "k": [
+   "vnh5019",
+   "pololu",
+   "surucu",
+   "motor surucu",
+   "m1a",
+   "m2a",
+   "vin",
+   "ters",
+   "donuyor",
+   "yon"
+  ],
+  "c": "<ul><li>Güç: VIN/GND, <b>motor kesme şalterinden</b> gelir.</li><li>Sol motor → M1A/M1B, sağ motor → M2A/M2B.</li><li>Pico: GP2/GP3 → M1INA/M1INB, GP4 → M1PWM, GP6/GP7 → M2INA/M2INB, GP8 → M2PWM.</li><li>VDD ← Pico 3V3(OUT). GND ortak.</li><li>Motor ters dönerse iki ucunu değiştir ya da yazılımda düzelt.</li></ul>",
+  "b": "pin"
+ },
+ {
+  "s": "Pico pin planı nedir?",
+  "k": [
+   "pico",
+   "pin",
+   "gp",
+   "rp2040",
+   "bacak"
+  ],
+  "c": "<p>Öneri:</p><ul><li>GP2, GP3 → M1INA, M1INB (sol motor yönü)</li><li>GP4 → M1PWM (sol motor hızı)</li><li>GP6, GP7 → M2INA, M2INB (sağ motor yönü)</li><li>GP8 → M2PWM (sağ motor hızı)</li><li>GP15 → servo sinyali (50 Hz)</li><li>GP16 → başlat butonu → GND (iç pull-up)</li><li>GP17 → 330 Ω → LED → GND</li><li>3V3(OUT) → VNH5019 VDD; GND ortak</li></ul>",
+  "b": "pin"
+ },
+ {
+  "s": "Başlat butonu ve LED nereye bağlanır?",
+  "k": [
+   "buton",
+   "baslat",
+   "led",
+   "isik",
+   "hazir",
+   "wd16h"
+  ],
+  "c": "<ul><li>Buton: Pico <b>GP16 ↔ GND</b>, iç pull-up açık.</li><li>LED: <b>GP17 → 330 Ω → LED → GND</b>.</li><li>Butonla başlatma <b>50 puan</b>; bilgisayar bağlamadan çalışmalı. Program açılışta otomatik başlamalı (systemd).</li></ul>",
+  "b": "pin"
+ },
+ {
+  "s": "Wi-Fi ve Bluetooth kuralı nedir?",
+  "k": [
+   "wifi",
+   "wi-fi",
+   "bluetooth",
+   "bt",
+   "kablosuz",
+   "m.2",
+   "key e",
+   "kapat",
+   "kapatma",
+   "sok",
+   "sokme"
+  ],
+  "c": "<ul><li>Yarışmada Wi-Fi, Bluetooth, IR, RF <b>kapalı</b> olmalı.</li><li>Jetson'un Wi-Fi/BT kartını <b>M.2 Key E</b> yuvasından sök. En güvenli yol budur.</li><li>Pico'da kablosuz yok (W modeli değil).</li><li>Hakeme gösterebilmek için kartı sökülü tut.</li></ul>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Hangi sensörler yasak?",
+  "k": [
+   "sensor",
+   "yasak",
+   "enkoder",
+   "encoder",
+   "imu",
+   "ultrasonik",
+   "lidar",
+   "kizilotesi",
+   "mesafe"
+  ],
+  "c": "<p><b>Kamera dışında sensör yasak.</b> Enkoder, IMU, ultrasonik, IR, lidar, derinlik kamerası kullanılmaz.</p><ul><li>Şasinin enkoderli motorları sökülür; yerine enkodersiz JGB37-520 takılır.</li><li>Hız ve mesafe kamerayla ölçülür (kesik çizgi sayımı, görsel odometri).</li></ul>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Ölçü sınırları nedir? Araç sığıyor mu?",
+  "k": [
+   "olcu",
+   "boyut",
+   "genislik",
+   "uzunluk",
+   "yukseklik",
+   "kutu",
+   "20",
+   "30",
+   "25",
+   "sigiyor",
+   "sinir"
+  ],
+  "c": "<p>Kural: <b>20 × 30 cm kutuya rahatça</b> sığmalı, yükseklik ≤ 25 cm, teker çapı ≤ 10 cm.</p><ul><li>Genişlik ≈24–25 cm (tahmini) → <b>aşıyor olabilir, ölç.</b></li><li>Uzunluk ≈30 cm → sınırda.</li><li>Yükseklik ≈23 cm, teker ≈9,6 cm → uygun.</li></ul><p>Ölçüler fotoğraftan tahmin; şasi gelince cetvelle ölç.</p>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Genişlik 20 cm'yi aşarsa ne yapacağız?",
+  "k": [
+   "asarsa",
+   "asiyor",
+   "genis",
+   "dar",
+   "daralt",
+   "cozum",
+   "braket"
+  ],
+  "c": "<ol><li>Enkodersiz (daha kısa) motor takılınca yeniden ölç.</li><li>Dar teker veya kısa kaplin kullan.</li><li>3B yazıcıyla yeni arka motor braketi bas.</li></ol><p>Montaja geçmeden önce çöz.</p>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Puanlama nasıl? Nasıl birinci oluruz?",
+  "k": [
+   "puan",
+   "puanlama",
+   "birinci",
+   "kazan",
+   "skor",
+   "sure",
+   "strateji"
+  ],
+  "c": "<ul><li>Puan = görevler (en fazla 600) + <b>(240 − bitirme süresi sn)</b>.</li><li>Süre puanı sadece parkuru bitirene verilir.</li><li>Önce görevlerin tamamı, sonra hız. Hedef: tüm görevler + 60–75 sn ≈ 765–780 puan.</li></ul>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Görevler ve puanları neler?",
+  "k": [
+   "gorev",
+   "gorevler",
+   "trafik",
+   "yaya",
+   "hemzemin",
+   "tumsek",
+   "sollama",
+   "cikmaz",
+   "park"
+  ],
+  "c": "<ul><li>Buton ile başlatma 50</li><li>Trafik ışığı 50 (yeşilden sonra ≤ 3 sn)</li><li>Yaya geçidi 50 · Hemzemin geçit 50 (≤ 30 cm kala dur, ≥ 5 sn bekle)</li><li>Hız tümseği 50</li><li>Sollama 100 (sadece serbest bölgede)</li><li>Çıkmaz yol 100 (girmeden sağa dön)</li><li>Kırmızı alana park 100</li><li>Bölge tamamlama 50</li></ul>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Yaya geçidi ve hemzemin geçitte ne yapmalı?",
+  "k": [
+   "yaya",
+   "hemzemin",
+   "gecit",
+   "dur",
+   "bekle"
+  ],
+  "c": "<ul><li>Geçide <b>≤ 30 cm</b> kala dur, <b>≥ 5 sn</b> bekle.</li><li>Güvenli olsun diye 10–20 cm kala dur, 5,5–6 sn bekle.</li><li>Yaya geçidi paralel çubuk, hemzemin ızgara desenidir.</li><li><b>Kod:</b> 60 cm kala yavaşlar, 15 cm kala durur, 5,8 sn bekler, devam eder (nesneler.gecit_bul, DUR_GECIT).</li></ul><p><a href=\"#gorevler\">Görevler sayfası</a> · <a href=\"#simulasyon\">Simülasyonda izle</a></p>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Trafik ışığında ne yapmalı?",
+  "k": [
+   "trafik",
+   "isik",
+   "yesil",
+   "kirmizi",
+   "kalk"
+  ],
+  "c": "<ul><li>Yeşilden sonra <b>≤ 3 sn</b> içinde hareket et (50 puan; 2. denemede 25).</li><li>Lambayı konum + renkle bul. Yeşili 3 ardışık karede görünce kalk.</li><li><b>Kod:</b> görüntünün sağ üstünde parlak, yuvarlak renkli lekeyi arar; yeşili 3 karede (0,1 sn) görünce kalkar (nesneler.trafik_isigi).</li></ul><p><a href=\"#gorevler\">Görevler sayfası</a> · <a href=\"#simulasyon\">Simülasyonda izle</a></p>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Sollama nasıl yapılır?",
+  "k": [
+   "sollama",
+   "sollamak",
+   "turuncu",
+   "serbest",
+   "solla"
+  ],
+  "c": "<ul><li>100 puan; <b>sadece \"sollama serbest\" bölgesinde.</b></li><li>Kendi şeridinde turuncu blok + izin + karşı şerit boş → sola geç, geç, sağa dön.</li><li>Yasak bölgede asla şerit değiştirme.</li><li><b>Kod:</b> \"sollama serbest\" tabelasından sonra turuncu araç 70 cm kala sola geçer, 1,6 sn yanından gider, sağa döner. Tabela okunamazsa 45 cm kala yine solar.</li></ul><p><a href=\"#gorevler\">Görevler sayfası</a> · <a href=\"#simulasyon\">Simülasyonda izle</a></p>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Park görevi nasıl?",
+  "k": [
+   "park",
+   "kirmizi alan",
+   "renk"
+  ],
+  "c": "<ul><li>Aracın <b>tamamı kırmızı alanın içinde</b> durmalı (100 puan).</li><li>Park alanları 400 × 280 mm; renk sırası değişebilir.</li><li>Pay az (yanda ±4 cm) → araç küçük olmalı.</li><li><b>Kod:</b> yerdeki kırmızı dikdörtgenin ortasına yönelir, uç kenara 4 cm kala durur; LED yanıp söner (nesneler.park_alani, PARK → BITTI).</li></ul><p><a href=\"#gorevler\">Görevler sayfası</a> · <a href=\"#simulasyon\">Simülasyonda izle</a></p>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Batarya nasıl kullanılır, ne zaman şarj edilir?",
+  "k": [
+   "batarya",
+   "pil",
+   "lipo",
+   "li-po",
+   "sarj",
+   "2200",
+   "3s",
+   "hucre"
+  ],
+  "c": "<ul><li>ProFuse 3S 11,1 V 2200 mAh 40C, XT60.</li><li><b>10,5 V'a</b> (hücre başına 3,5 V) inince şarja al.</li><li>Balanslı şarj cihazıyla, yanmaz torbada şarj et.</li><li>Montaj ve lehim sırasında batarya takılı olmasın.</li></ul>",
+  "b": "parcalar"
+ },
+ {
+  "s": "Sigortalar nerede, kaç amper?",
+  "k": [
+   "sigorta",
+   "amper",
+   "15a",
+   "5a",
+   "korum"
+  ],
+  "c": "<ul><li><b>15 A</b>: ana hatta, bataryadan hemen sonra.</li><li><b>5 A</b>: sadece Jetson kolunda (4 adet alınacak).</li><li>Sigorta yanarsa önce kısa devreyi bul, sonra yenisini tak.</li></ul>",
+  "b": "guc"
+ },
+ {
+  "s": "Motor kesme şalteri ne işe yarar?",
+  "k": [
+   "salter",
+   "kcd1",
+   "kesme",
+   "ana salter",
+   "anahtar"
+  ],
+  "c": "<ul><li><b>Ana şalter</b>: tüm aracı açar/kapatır.</li><li><b>Motor kesme şalteri</b>: sadece motorları durdurur, Jetson açık kalır. Testte güvenlik için.</li></ul>",
+  "b": "guc"
+ },
+ {
+  "s": "Neden 320 RPM motor? 107 RPM neden olmaz?",
+  "k": [
+   "rpm",
+   "320",
+   "107",
+   "hiz",
+   "yavas",
+   "hizli"
+  ],
+  "c": "<ul><li>Düzlüklerde ≥ 1 m/s gerekir; süre puanı için hız önemli.</li><li>107 RPM bunun için yavaş; ≈320 RPM enkodersiz JGB37-520 alındı (6 adet: 4 + 2 yedek).</li></ul>",
+  "b": "parcalar"
+ },
+ {
+  "s": "Hangi kamera kullanılıyor?",
+  "k": [
+   "kamera",
+   "arducam",
+   "imx291",
+   "b0200",
+   "goruntu",
+   "usb"
+  ],
+  "c": "<ul><li>Arducam B0200: Sony IMX291, 1080p, ≈100°, USB (UVC, sürücü gerekmez).</li><li>Aracın tek sensörü. Mikrofon kullanılmaz.</li><li>Pozlama, beyaz dengesi ve odak kilitli olmalı.</li></ul>",
+  "b": "parcalar"
+ },
+ {
+  "s": "SSD ve JetPack kurulumu nasıl?",
+  "k": [
+   "ssd",
+   "jetpack",
+   "kurulum",
+   "isletim",
+   "sdk",
+   "microsd",
+   "nvme",
+   "flash"
+  ],
+  "c": "<ul><li>WD SN580'i Jetson altındaki <b>M.2 Key M (2280)</b> yuvasına tak.</li><li>Sistemi SSD'ye kurmak için NVIDIA SDK Manager (Ubuntu bilgisayar) kullanılır. İlk deneme için 128 GB microSD var.</li><li>\"Super\" mod için JetPack 6.2 veya daha yenisi.</li><li>Ekran: Jetson'da HDMI yok, <b>DisplayPort</b> var.</li></ul>",
+  "b": "montaj"
+ },
+ {
+  "s": "Montaj adımları neler?",
+  "k": [
+   "montaj",
+   "adim",
+   "kur",
+   "birlestir",
+   "nasil yapilir",
+   "sira"
+  ],
+  "c": "<ol><li>Şasiyi aç, say, ölç</li><li>Arka motorları değiştir</li><li>Bataryayı yerleştir</li><li>Motor sürücüyü bağla</li><li>Güç dağıtımını kur</li><li>Üst katı kapat</li><li>Jetson'u hazırla</li><li>Jetson'u yerleştir</li><li>Pico ve seviye dönüştürücü</li><li>Kamera ve QR kod</li><li>Şalterler, buton, LED</li><li>Kablolama ve son kontrol</li></ol>",
+  "b": "montaj"
+ },
+ {
+  "s": "İlk test nasıl yapılır?",
+  "k": [
+   "test",
+   "ilk",
+   "calistir",
+   "dene",
+   "kontrol"
+  ],
+  "c": "<ol><li>Batarya takılı değilken + ile − arasında kısa devre ölç.</li><li>Şalterler kapalıyken bataryayı tak.</li><li>Ana şalteri aç, UBEC çıkışı 6,0 V mu ölç.</li><li>Jetson açılıyor mu, fan dönüyor mu?</li><li>Tekerler havadayken motorları dene.</li><li>Servo ortada, tekerler düz mü?</li><li>Buton ve LED'i dene.</li></ol>",
+  "b": "test"
+ },
+ {
+  "s": "İade edilecek ürünler hangileri?",
+  "k": [
+   "iade",
+   "geri",
+   "mg995",
+   "tb6612",
+   "107"
+  ],
+  "c": "<ul><li>MG995 servo ×4 (şasinin LD-1501MG servosu kullanılacak)</li><li>12 V 107 RPM motor ×4 (yavaş)</li><li>TB6612FNG ×4 (akımı yetersiz; VNH5019 alındı)</li></ul>",
+  "b": "urunler"
+ },
+ {
+  "s": "Toplam maliyet ne kadar?",
+  "k": [
+   "maliyet",
+   "fiyat",
+   "tutar",
+   "butce",
+   "para",
+   "tl",
+   "kac"
+  ],
+  "c": "<ul><li>Siparişler ≈106.400 TL</li><li>İadeler düşülünce ≈102.500 TL</li><li>Şasi dahil ≈138.500 TL</li><li>Bütçe 220.000 TL</li></ul>",
+  "b": "urunler"
+ },
+ {
+  "s": "Seviye dönüştürücü gerekli mi?",
+  "k": [
+   "seviye",
+   "donusturucu",
+   "level",
+   "3.3",
+   "5v",
+   "lojik"
+  ],
+  "c": "<ul><li>VNH5019 3,3 V sinyalle çalışır; ona gerek yok.</li><li>Servo genelde 3,3 V sinyalle çalışır. Çalışmazsa servo sinyali seviye dönüştürücüden geçirilir.</li></ul>",
+  "b": "pin"
+ },
+ {
+  "s": "Hazır yazılım kullanabilir miyiz?",
+  "k": [
+   "yazilim",
+   "kod",
+   "hazir",
+   "donkeycar",
+   "openpilot",
+   "opencv",
+   "yapay",
+   "model"
+  ],
+  "c": "<ul><li>Karar ve kontrol kodu takımın olmalı. Donkeycar, openpilot gibi hazır otonom sürüş projeleri yasak.</li><li>OpenCV gibi kütüphaneler serbest.</li><li>Mimari: kamera → kuşbakışı → şerit + nesne algılama → görev durum makinesi → Pure Pursuit → Pico.</li><li>Takımın kodu hazır: <a href=\"#kod\">Kodlar sayfası</a>.</li></ul>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Yarışma günü kontrol listesi",
+  "k": [
+   "yarisma gunu",
+   "gun",
+   "kontrol listesi",
+   "hakem",
+   "yedek"
+  ],
+  "c": "<ul><li>Deneme turunda pozlama, beyaz dengesi ve renk eşiklerini salona göre ayarla.</li><li>Wi-Fi/BT kartı sökülü.</li><li>Dolu yedek bataryalar; aynı tip yedek parçalar.</li><li>QR kod sabit gövdede; araç kayıt fotoğrafıyla aynı.</li><li>Geçitte 5,5–6 sn bekle, 10–20 cm kala dur.</li></ul>",
+  "b": "kurallar"
+ },
+ {
+  "s": "İki araç neden birebir aynı olmalı?",
+  "k": [
+   "iki arac",
+   "ayni",
+   "yedek parca",
+   "ikinci"
+  ],
+  "c": "<p>Yedek parçalar kullanılan parçayla <b>aynı model</b> olmalı. İki araç aynı donanımla kurulunca birbirinin yedeği olur.</p>",
+  "b": "parcalar"
+ },
+ {
+  "s": "Video, sunum ve dosyalar nerede?",
+  "k": [
+   "video",
+   "sunum",
+   "indir",
+   "dosya",
+   "word",
+   "pdf",
+   "pptx",
+   "zip",
+   "resim",
+   "gorsel",
+   "foto",
+   "slayt",
+   "ppt",
+   "powerpoint",
+   "pdf",
+   "video"
+  ],
+  "c": "<ul><li><a href=\"#sunum\">Sunum</a>: 29 slaytın hepsi resim olarak, PowerPoint ve PDF indir.</li><li><a href=\"#videolar\">Videolar</a>: montaj videosu, 12 adım videosu, 14 parça animasyonu.</li><li><a href=\"#gorseller\">Görseller</a>: bitmiş araç, parça kartları, montaj resimleri.</li><li><a href=\"#indir\">İndir</a>: bütün dosyalar ve tek ZIP.</li></ul>",
+  "b": "indir"
+ },
+ {
+  "s": "Kabloları nasıl bağlamalıyım? Renkler?",
+  "k": [
+   "kablo",
+   "renk",
+   "gnd",
+   "toprak",
+   "kirmizi",
+   "siyah",
+   "awg"
+  ],
+  "c": "<ul><li>Kırmızı = +, siyah = −. Güç hattında 16 AWG.</li><li><b>Bütün GND'ler ortak.</b></li><li>Bağlamadan önce multimetreyle ölç. Kablolar tekere ve servo koluna değmesin.</li></ul>",
+  "b": "guc"
+ },
+ {
+  "s": "Test pisti için ne gerekir?",
+  "k": [
+   "pist",
+   "parkur",
+   "zemin",
+   "bant",
+   "tabela"
+  ],
+  "c": "<ul><li>Mat siyah zemin, 5 cm beyaz bant.</li><li>Tabelalar (13 cm levha + 20 cm direk), LED'li trafik ışığı.</li><li>Turuncu 20 × 30 × 25 kutu, sarı 20 × 45 × 25 kutu, 10 mm tümsek.</li><li>Kırmızı/mavi/yeşil 400 × 280 mm park alanları.</li></ul>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Hız tümseğinde ne yapmalı?",
+  "k": [
+   "tumsek",
+   "hiz tumsegi",
+   "yukseklik",
+   "sari-siyah"
+  ],
+  "c": "<ul><li>Tümsek 1000 × 300 mm, <b>10 mm</b> yüksek, sarı-siyah; 50 puan.</li><li>Şeritten çıkmadan geç; elle yardım = 0 puan.</li><li>Tümseğe yavaş gir, üstündeyken direksiyonu sabit tut.</li><li>Araç tabanı yerden en az 2 cm yüksek olmalı.</li><li><b>Kod:</b> yerde sarı bandı 50 cm kala görünce yavaşlar, üstündeyken direksiyonu 1,5 sn düz tutar (nesneler.tumsek_bul).</li></ul><p><a href=\"#gorevler\">Görevler sayfası</a> · <a href=\"#simulasyon\">Simülasyonda izle</a></p>",
+  "b": "kurallar"
+ },
+ {
+  "s": "Çıkmaz yolda ne yapmalı?",
+  "k": [
+   "cikmaz",
+   "cikmaz yol",
+   "kavsak",
+   "saga don"
+  ],
+  "c": "<ul><li>Çıkmaz yola <b>girmeden sağa dön</b> (100 puan).</li><li>Çıkmaz yol tabelasını (mavi kare, beyaz T) ve düz yolun bittiğini algıla.</li><li>Kavşakta sağ kenar çizgisini takip et; araç kendiliğinden sağa döner.</li><li><b>Kod:</b> tabelayı görünce sağ çizgiyi takip eder; sağda yol açılınca 2,2 sn sağa döner (KAVSAK_SAG).</li></ul><p><a href=\"#gorevler\">Görevler sayfası</a> · <a href=\"#simulasyon\">Simülasyonda izle</a></p>",
+  "b": "kurallar"
+ },
+ {
+  "s": "QR kod nereye yapıştırılır?",
+  "k": [
+   "qr",
+   "kare kod",
+   "karekod"
+  ],
+  "c": "<ul><li>QR kod <b>sabit gövdede</b>, görünür yerde olmalı.</li><li>Sökülebilir parçaya (kamera direği, kapak) yapıştırma.</li></ul>",
+  "b": "montaj"
+ },
+ {
+  "s": "Jetson'a ekran nasıl bağlanır?",
+  "k": [
+   "ekran",
+   "monitor",
+   "hdmi",
+   "displayport",
+   "dp"
+  ],
+  "c": "<ul><li>Jetson Orin Nano geliştirme kitinde <b>HDMI yok, DisplayPort var</b>.</li><li>Takımda DP kablosu / DP-HDMI adaptör var.</li></ul>",
+  "b": "montaj"
+ },
+ {
+  "s": "Kamera direği ve kontrol paneli nasıl yapılacak?",
+  "k": [
+   "3b",
+   "3d",
+   "yazici",
+   "baski",
+   "direk",
+   "panel"
+  ],
+  "c": "<ul><li>Kamera direği ve kontrol paneli <b>3B yazıcıda basılacak</b> (okul, Deneyap veya baskı servisi).</li><li>Panelde iki şalter, başlat butonu ve LED olur.</li><li>Kamera direğiyle birlikte yükseklik ≤ 25 cm kalmalı.</li></ul>",
+  "b": "montaj"
+ },
+ {
+  "s": "Kodlar nerede? Nasıl indiririm?",
+  "k": [
+   "kod",
+   "kodlar",
+   "program",
+   "yazilim",
+   "python",
+   "indir",
+   "zip",
+   "github",
+   "dosya"
+  ],
+  "c": "<ul><li>Bütün kod <b>kod/</b> klasöründe: <b>jetson/</b> (Jetson) ve <b>pico/main.py</b> (Pico).</li><li>Sitede <a href=\"#kod\">Kodlar</a> sayfasında her dosya açıklamalı; <b>kod.zip</b> ile hepsini indir.</li><li>Pistteki bütün görevler hazır: buton, trafik ışığı, şerit, yaya ve hemzemin geçit, tümsek, sollama, çıkmaz yol, park.</li></ul>",
+  "b": "kod"
+ },
+ {
+  "s": "Jetson'a yazılım nasıl kurulur?",
+  "k": [
+   "jetson",
+   "kurulum",
+   "kur",
+   "jetpack",
+   "sdk",
+   "apt",
+   "opencv",
+   "yukle",
+   "hazir",
+   "hazirla"
+  ],
+  "c": "<ol><li>SDK Manager ile <b>JetPack 6.2</b>'yi NVMe SSD'ye kur.</li><li>Ethernet tak, kullanıcı adı <code>otonom</code>.</li><li><code>sudo apt install -y python3-serial python3-numpy v4l-utils git</code> (OpenCV JetPack ile gelir).</li><li><code>sudo usermod -aG dialout,video otonom</code>, sonra depoyu <code>git clone</code> ile indir.</li><li>Güç menüsünden <b>MAXN SUPER</b>, sonra <code>sudo jetson_clocks</code>.</li></ol><p><a href=\"#yazilim\">Yazılım kurulumu sayfası</a></p>",
+  "b": "yazilim"
+ },
+ {
+  "s": "Pico'ya kod nasıl yüklenir?",
+  "k": [
+   "pico",
+   "micropython",
+   "thonny",
+   "uf2",
+   "bootsel",
+   "main.py",
+   "yukle",
+   "kod"
+  ],
+  "c": "<ol><li>BOOTSEL tuşuna basılı tutup USB'yi tak; <b>RPI-RP2</b> diski açılır.</li><li>micropython.org'dan Pico için <b>.uf2</b> dosyasını indirip diske sürükle.</li><li>Thonny'de \"MicroPython (Raspberry Pi Pico)\" seç.</li><li><code>pico/main.py</code>'yi aç, Pico'ya <b>main.py</b> adıyla kaydet.</li><li>Pico'yu Jetson'a USB ile bağla: <code>/dev/ttyACM0</code> görünmeli.</li></ol>",
+  "b": "yazilim"
+ },
+ {
+  "s": "Kamera kalibrasyonu nasıl yapılır?",
+  "k": [
+   "kamera",
+   "kalibrasyon",
+   "kusbakisi",
+   "ipm",
+   "nokta",
+   "ayar",
+   "aci"
+  ],
+  "c": "<ul><li>Kameranın altındaki noktayı yere işaretle. 4 bant koy: 20 cm sol/sağ, 30 cm ve 80 cm ileri.</li><li><code>python3 kalibrasyon.py</code> → 4 noktaya sırayla tıkla → <b>s</b>.</li><li>Kuşbakışı pencerede çizgiler paralel görünmeli. Kamera oynarsa tekrarla.</li></ul>",
+  "b": "yazilim"
+ },
+ {
+  "s": "Salon ışığında renkler tutmazsa ne yapmalı?",
+  "k": [
+   "renk",
+   "isik",
+   "hsv",
+   "ayar",
+   "turuncu",
+   "kirmizi",
+   "sari",
+   "yesil",
+   "salon",
+   "tabela",
+   "sablon"
+  ],
+  "c": "<ul><li><code>python3 renk_ayar.py turuncu</code> (sari, kirmizi, yesil, mavi, beyaz): kaydırıcılarla sadece nesne beyaz kalsın, <b>p</b> ile sayıları yaz, ayarlar.py'ye koy.</li><li>Tabelalar: <code>python3 sablon_kaydet.py yaya</code>; her tabeladan 2–3 şablon.</li><li>Kamera pozlaması kilitli (kamera.py), ışık değişince renk kaymaz.</li></ul>",
+  "b": "yazilim"
+ },
+ {
+  "s": "Araba şeridi nasıl takip ediyor?",
+  "k": [
+   "serit",
+   "takip",
+   "cizgi",
+   "pure",
+   "pursuit",
+   "direksiyon",
+   "viraj",
+   "donus"
+  ],
+  "c": "<ul><li>Görüntü kuşbakışına çevrilir (1 cm = 4 piksel).</li><li>Beyaz çizgiler kayan pencerelerle bulunur; iki çizginin ortası şeridin ortası.</li><li><b>Pure Pursuit</b>: 45 cm ileriye bakıp direksiyon açısını hesaplar; virajda yavaşlar.</li><li>Şerit 0,5 sn görünmezse durur (KAYIP).</li></ul><p><a href=\"#kod\">serit.py</a></p>",
+  "b": "kod"
+ },
+ {
+  "s": "Kodu araba olmadan nasıl denerim?",
+  "k": [
+   "test",
+   "dene",
+   "sentetik",
+   "bilgisayar",
+   "simulasyon",
+   "video",
+   "kayit"
+  ],
+  "c": "<ul><li><code>python3 sentetik_test.py</code>: yapay kamera görüntüleriyle 28 test, hepsi TAMAM demeli.</li><li>Kayıtlı video ile: <code>python3 ana.py --video tur.mp4 --sahte-pico --goster</code>.</li><li><a href=\"#simulasyon\">Simülasyon</a> sayfasında pistte bir turu izle.</li></ul>",
+  "b": "kod"
+ },
+ {
+  "s": "Simülasyon nedir? Kaç puan alıyor?",
+  "k": [
+   "simulasyon",
+   "pist",
+   "tur",
+   "puan",
+   "sure",
+   "izle",
+   "canli"
+  ],
+  "c": "<ul><li>Araç temsilî pistte tur atar; durumlar, hızlar ve süreler gerçek kodla aynı.</li><li>Örnek tur: 9 görevin hepsi, ≈58 sn → 600 + (240 − 58) ≈ <b>782 puan</b>.</li><li><b>Yeni pist</b> nesnelerin yerini ve park renklerini değiştirir.</li><li>Pist şekli temsilî; gerçek süreleri deneme turunda ayarla.</li></ul><p><a href=\"#simulasyon\">Simülasyonu aç</a></p>",
+  "b": "simulasyon"
+ },
+ {
+  "s": "Program Jetson açılınca kendiliğinden nasıl başlar?",
+  "k": [
+   "otomatik",
+   "basla",
+   "systemd",
+   "servis",
+   "service",
+   "acilis",
+   "buton",
+   "yarisma"
+  ],
+  "c": "<ul><li><code>sudo cp otonom.service /etc/systemd/system/</code></li><li><code>sudo systemctl daemon-reload</code> ve <code>sudo systemctl enable otonom.service</code></li><li>Jetson açılınca program başlar, LED yanar; butona basınca ışığı bekler.</li><li>Yarışmadan önce Wi-Fi kartını sök, Ethernet'i çıkar.</li></ul>",
+  "b": "yazilim"
+ },
+ {
+  "s": "Donanımı nasıl test ederim?",
+  "k": [
+   "test",
+   "donanim",
+   "motor",
+   "servo",
+   "buton",
+   "led",
+   "kamera",
+   "calisiyor",
+   "ters"
+  ],
+  "c": "<ul><li>Tekerleri havaya kaldır, <code>python3 test_donanim.py</code>.</li><li>Sırayla: kamera, Pico, LED, buton, direksiyon, motorlar, güvenlik durdurması.</li><li>Ters dönen varsa pico/main.py: <code>SERVO_TERS</code>, <code>SOL_MOTOR_TERS</code>, <code>SAG_MOTOR_TERS</code> = True.</li><li>Direksiyon ortası: Thonny'de <code>P 1500</code>, düz olana kadar değiştir, <code>SERVO_ORTA_US</code>'a yaz.</li></ul>",
+  "b": "test"
+ }
 ]

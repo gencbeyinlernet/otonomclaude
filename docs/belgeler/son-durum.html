@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="../site/belge.css">
 </head><body>
-<header><a href="../index.html">← Otonom Araç sitesi</a><a href="../index.html#asistan">Asistana sor</a></header>
+<header><a href="../index.html">← Otonom Araç sitesi</a><a href="../asistan.html">Asistana sor</a></header>
 <main>
 <h1 id="son-durum-alınanlar-kablolama-montaj-10122026">Son Durum:
 Alınanlar, Kablolama, Montaj (10.12.2026)</h1>
@@ -280,10 +280,9 @@ pin planı (öneri)</h2>
 </tr>
 </tbody>
 </table>
-<p>Bu bir öneridir; kod yazılırken pin numaraları buna göre ayarlanır.
-Pico'ya pin başlıkları lehimlenir. Pico, Jetson'dan USB ile komut alır
-ve PWM'e çevirir. Jetson'dan 200 ms komut gelmezse Pico motorları
-durdurmalı.</p>
+<p>Kod (kod/pico/main.py) bu pin numaralarına göre yazıldı. Pico'ya pin
+başlıkları lehimlenir. Pico, Jetson'dan USB ile komut alır ve PWM'e
+çevirir. Jetson'dan 200 ms komut gelmezse Pico motorları durdurmalı.</p>
 <h2 id="5-montaj-adımları-12-adım">5. Montaj adımları (12 adım)</h2>
 <ol type="1">
 <li>Şasiyi aç, say, ölç: parçaları listeyle karşılaştır; teker dış
@@ -394,6 +393,9 @@ performans modu için JetPack 6.2 veya daha yenisi gerekir.</li>
 <li>Yarışmada program açılışta otomatik başlamalı (systemd servisi);
 butona basınca araç hazır olur, LED yanar.</li>
 <li>Wi-Fi/BT kartı sökülü olmalı; hakeme gösterilebilmeli.</li>
+<li>Kodlar hazır: kurulum adımları, kod dosyaları ve görevlerin
+ayrıntısı "Yazılım, kodlar ve görevler" belgesinde ve sitedeki Yazılım
+kurulumu / Kodlar / Görevler sayfalarında.</li>
 </ul>
 <h2 id="10-parça-parça-nedir-ne-işe-yarar-nasıl-takılır">10. Parça
 parça: nedir, ne işe yarar, nasıl takılır</h2>

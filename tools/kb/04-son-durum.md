@@ -87,7 +87,7 @@ Kamera →USB→ Jetson →USB→ Pico →PWM→ VNH5019 + servo
 | 3V3(OUT) | VNH5019 VDD | Mantık beslemesi |
 | GND | Ortak GND | Bütün toprak hatları |
 
-Bu bir öneridir; kod yazılırken pin numaraları buna göre ayarlanır. Pico'ya pin başlıkları lehimlenir. Pico, Jetson'dan USB ile komut alır ve PWM'e çevirir. Jetson'dan 200 ms komut gelmezse Pico motorları durdurmalı.
+Kod (kod/pico/main.py) bu pin numaralarına göre yazıldı. Pico'ya pin başlıkları lehimlenir. Pico, Jetson'dan USB ile komut alır ve PWM'e çevirir. Jetson'dan 200 ms komut gelmezse Pico motorları durdurmalı.
 
 ## 5. Montaj adımları (12 adım)
 
@@ -142,6 +142,7 @@ Kural: araç 20 × 30 cm kutuya rahatça sığmalı, yükseklik ≤ 25 cm, teker
 - İlk kurulum için 128 GB microSD var. Sistemi SSD'ye kurmak için NVIDIA SDK Manager (Ubuntu yüklü bir bilgisayar) kullanılır. "Super" performans modu için JetPack 6.2 veya daha yenisi gerekir.
 - Yarışmada program açılışta otomatik başlamalı (systemd servisi); butona basınca araç hazır olur, LED yanar.
 - Wi-Fi/BT kartı sökülü olmalı; hakeme gösterilebilmeli.
+- Kodlar hazır: kurulum adımları, kod dosyaları ve görevlerin ayrıntısı "Yazılım, kodlar ve görevler" belgesinde ve sitedeki Yazılım kurulumu / Kodlar / Görevler sayfalarında.
 
 ## 10. Parça parça: nedir, ne işe yarar, nasıl takılır
 

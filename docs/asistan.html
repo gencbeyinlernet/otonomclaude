@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistan · Otonom Araç</title>
+<meta name="description" content="Otonom araçla ilgili soru sor.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="site/tasarim.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html" aria-current="page">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html" aria-current="page">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Soru sor</span><h1>Asistan</h1><p><b>Hızlı</b>: site bilgisinden anında cevap verir, ücretsiz. <b>Claude</b>: Claude cevap verir; kendi Claude hesabınla aç ya da aşağıya API anahtarı gir.</p></div></section><section class="band"><div class="wrap" style="max-width:900px">
+<div class="chat">
+ <div class="chat-head"><div class="mode" role="group" aria-label="Cevap veren"><button id="mFast" aria-pressed="true">Hızlı</button><button id="mClaude" aria-pressed="false">Claude</button></div>
+ <button class="btn ghost" id="reset" style="min-height:40px;padding:6px 12px;font-size:14px">Yeni sohbet</button></div>
+ <div class="log" id="log" aria-live="polite"><div class="msg bot"><div class="who">Asistan</div><p>Merhaba. Araç, montaj, kablolama, kod, görevler, kurallar ya da alınan ürünlerle ilgili sorunu yaz.</p><div class="sugg" id="sugg"></div></div></div>
+ <form class="ask" id="ask"><label for="q" class="skip">Soru</label><textarea id="q" rows="1" placeholder="Sorunu yaz… (ör. Jetson'u ne besliyor?)"></textarea><button class="btn" type="submit">Sor</button></form>
+</div>
+<details class="set" id="set"><summary>Claude ayarları</summary>
+ <p><b>1) Claude hesabınla (ek ücret yok):</b> <a id="artLink" href="#" target="_blank" rel="noopener">Claude asistanını aç</a>. Sorunu orada yaz; aynı proje bilgisiyle Claude cevaplar.</p>
+ <p><b>2) Bu sitede Claude (API anahtarı):</b> Anthropic Console'dan alınan anahtar. Kullandıkça ücretlidir.</p>
+ <div class="f"><input id="key" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="API anahtarı">
+ <select id="model" aria-label="Model"><option value="claude-opus-5-5">Claude Opus 5.5 (en iyi)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (en ucuz)</option></select></div>
+ <div class="cta" style="margin:0 0 10px"><button class="btn dark" id="save" type="button">Kaydet</button><button class="btn ghost" id="del" type="button">Anahtarı sil</button></div>
+ <p class="small">Anahtar sadece bu tarayıcıda saklanır, siteye yüklenmez. Ortak bilgisayarda kaydetme. Yaklaşık maliyet: Opus 5.5 ile soru başına birkaç kuruş, Haiku 5.5 ile çok daha az.</p>
+ <p class="small" id="keyState"></p></details>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller 3B çizimdir; ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+
+<script src="site/bilgi.js"></script>
+<script>var HARITA={"guc": "baglanti.html#guc", "pin": "baglanti.html#pin", "test": "baglanti.html#test", "kurallar": "gorevler.html#kurallar", "montaj": "montaj.html", "parcalar": "parcalar.html", "urunler": "urunler.html", "indir": "indir.html", "video": "videolar.html", "videolar": "videolar.html", "sunum": "sunum.html", "galeri": "gorseller.html", "gorseller": "gorseller.html", "kod": "kod.html", "yazilim": "yazilim.html", "gorevler": "gorevler.html", "simulasyon": "simulasyon.html", "asistan": "asistan.html"};document.addEventListener('click',function(ev){var a=ev.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);if(HARITA[k]){ev.preventDefault();location.href=HARITA[k];}});</script>
+<script type="module" src="site/asistan.js"></script>
+</body></html>

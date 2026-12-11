@@ -1,252 +1,64 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
+<html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otonom Araç Montaj Rehberi</title>
-<meta name="description" content="Rize Borsa İstanbul MTAL Bilişim Teknolojileri takımının MEB Robot Yarışması otonom aracı: montaj videosu, sunum, 12 adımda montaj, parçalar, güç hattı, kurallar, dosyalar ve soru-cevap asistanı.">
+<title>Otonom Araç · Sıfırdan yarışmaya</title>
+<meta name="description" content="Otonom araç: parçalar, montaj, kablolama, yazılım, görevler ve pist simülasyonu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site/style.css">
-</head>
-<body>
-<header class="top">
-  <b>Otonom Araç</b>
-  <nav class="nav" aria-label="Bölümler">
-    <a href="#parcalar">Parçalar</a><a href="#video">Video</a><a href="#montaj">Montaj</a><a href="#test">İlk test</a><a href="#sunum">Sunum</a><a href="#guc">Güç hattı</a><a href="#pin">Pin planı</a><a href="#kurallar">Kurallar</a><a href="#urunler">Alınanlar</a><a href="#galeri">Bitmiş araç</a><a href="#indir">İndir</a>
-  </nav>
-  <a class="btn" href="#asistan">Asistana sor</a>
-</header>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="site/tasarim.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
 
-<section class="band hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">MEB Robot Yarışması · Otonom Araç</p>
-      <h1>Otonom Araç Montaj Rehberi</h1>
-      <p class="lead">Hiwonder Ackermann şasi ve Jetson Orin Nano ile kurulan, sadece kamerayla süren iki aynı aracın montajı: her parçanın animasyonlu anlatımı, montaj videoları, sunum, güç hattı ve bütün dosyalar.</p>
-      <div class="cta">
-        <a class="btn" href="#parcalar">Parçaları gör</a>
-        <a class="btn ghost" href="#video">Videoyu izle</a>
-        <a class="btn ghost" href="#asistan">Soru sor</a>
-        <a class="btn ghost" href="https://github.com/gencbeyinlernet/otonomclaude/archive/refs/heads/claude/quirky-keller-atwspp.zip">Hepsini indir (ZIP)</a>
-      </div>
-      <div class="facts">
-        <div><strong>2 araç</strong><span>birebir aynı</span></div>
-        <div><strong>12 adım</strong><span>montaj</span></div>
-        <div><strong>≈138.500 TL</strong><span>şasi dahil</span></div>
-        <div><strong>220.000 TL</strong><span>bütçe</span></div>
-      </div>
-    </div>
-    <img src="site/img/f_front2.jpg" alt="Tüm parçaları takılmış otonom aracın 3B çizimi: üst katta Jetson, önde kamera direği" width="1600" height="900">
-  </div>
-</section>
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="eyebrow">MEB Robot Yarışması · Otonom Araç</span>
+  <h1>Sıfırdan yarışmaya: <em>kendi kendine giden</em> araç</h1>
+  <p>Hiç bilmeyen biri bile bu sitedeki 6 adımı sırayla izleyerek aracı kurar, programlar ve pistte çalıştırır.</p>
+  <div class="btns"><a class="btn btn-acc" href="parcalar.html">1. adımdan başla →</a><a class="btn btn-ghost" href="simulasyon.html">Simülasyonu izle</a><a class="btn btn-ghost" href="sunum.html">Sunum</a></div>
+  <div class="stats"><div class="stat"><b>600</b><span>görev puanı</span></div><div class="stat"><b>240 sn</b><span>süre sınırı</span></div><div class="stat"><b>14</b><span>parça</span></div><div class="stat"><b>12</b><span>montaj adımı</span></div></div>
+ </div>
+ <img class="hero-img" src="site/img/f_front.jpg" alt="Bitmiş otonom araç, önden 3B çizim" width="960" height="540">
+</div></section>
 
-<section class="band" id="parcalar">
-  <div class="wrap">
-    <h2>Parçalar: tek tek</h2>
-    <p class="sub">Her parça için animasyon, görsel, ne olduğu, ne işe yaradığı ve nasıl takıldığı. Animasyon ekrana gelince kendiliğinden oynar; dokununca durur.</p>
-    <nav class="chips" id="pchips" aria-label="Parçalar"></nav>
-    <div id="parts"></div>
-    <h3 style="margin:48px 0 6px">Parça tanıtım kartları</h3>
-    <p class="sub">14 parçanın kartı. Büyük halini açmak için resme bas.</p>
-    <div class="kartlar" id="kartlar"></div>
-  </div>
-</section>
+<section class="band"><div class="wrap road">
+ <div class="sec-head"><span class="eyebrow">Yol haritası</span><h2>6 adımda sıfırdan yarışmaya</h2><p class="lead">Sırayla git. Her kartın içinde resimler, hareketli anlatım ve yapılacakların listesi var.</p></div>
+ <div class="grid g3"><a class="card" href="parcalar.html"><span class="num">1</span><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/klip/parca_02_jetson.jpg"><img class="media" src="site/anim/parca_02_jetson.webp" alt="Jetson bilgisayarın animasyonu" loading="lazy" width="480" height="270"></picture><div class="in"><h3>Parçaları tanı</h3><p>14 parça: her birinin ne olduğu, ne işe yaradığı ve nereye takıldığı.</p><span class="more">Aç →</span></div></a><a class="card" href="montaj.html"><span class="num">2</span><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/klip/adim_05.jpg"><img class="media" src="site/anim/adim_05.webp" alt="Güç dağıtımı montaj animasyonu" loading="lazy" width="480" height="270"></picture><div class="in"><h3>Aracı monte et</h3><p>12 adımda şasiden bitmiş araca. Her adımın hareketli anlatımı var.</p><span class="more">Aç →</span></div></a><a class="card" href="baglanti.html"><span class="num">3</span><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/klip/adim_12.jpg"><img class="media" src="site/anim/adim_12.webp" alt="Kablolama animasyonu" loading="lazy" width="480" height="270"></picture><div class="in"><h3>Kabloları bağla, ilk test</h3><p>Güç hattı, pin planı ve ilk çalıştırma kontrol listesi.</p><span class="more">Aç →</span></div></a><a class="card" href="yazilim.html"><span class="num">4</span><img class="media" src="site/img/kod.jpg" alt="Arabanın programı" loading="lazy" width="960" height="540"><div class="in"><h3>Yazılımı kur</h3><p>Jetson ve Pico&#x27;ya programı yükle, kamerayı kalibre et.</p><span class="more">Aç →</span></div></a><a class="card" href="gorevler.html"><span class="num">5</span><img class="media" src="site/img/sim2.jpg" alt="Araç turuncu aracı solluyor" loading="lazy" width="960" height="540"><div class="in"><h3>Görevleri öğren</h3><p>Trafik ışığı, geçitler, tümsek, sollama, çıkmaz yol, park: araç ne görür, ne yapar?</p><span class="more">Aç →</span></div></a><a class="card" href="simulasyon.html"><span class="num">6</span><img class="media" src="site/img/sim.jpg" alt="Pist simülasyonu" loading="lazy" width="960" height="540"><div class="in"><h3>Simülasyonda dene</h3><p>Pistte bir turu izle: durumlar, puan ve süre canlı hesaplanır.</p><span class="more">Aç →</span></div></a></div>
+</div></section>
 
-<section class="band alt" id="video">
-  <div class="wrap">
-    <h2>Montaj videosu</h2>
-    <p class="sub">68 saniyede bütün montaj. Bölüm adına basınca video oraya atlar.</p>
-    <div class="vid">
-      <video id="vid" controls preload="metadata" poster="site/img/poster.jpg" playsinline>
-        <source src="site/montaj_720p.mp4" type="video/mp4">
-      </video>
-      <ol class="chap" id="chap"></ol>
-    </div>
-  </div>
-</section>
+<section class="band dark" id="video"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Montaj videosu</span><h2>68 saniyede bütün montaj</h2><p class="lead">Oynat'a bas. Bölüm adına basınca video oraya atlar.</p></div>
+ <div class="player"><video id="vid" controls playsinline preload="metadata" poster="site/img/poster.jpg"><source src="site/montaj_720p.mp4" type="video/mp4"><a href="site/montaj_720p.mp4">Videoyu indir</a></video></div>
+ <ul class="chap" id="chap"><li><button data-t="3"><time>0:03</time>Şasi</button></li><li><button data-t="7"><time>0:07</time>Motor değişimi</button></li><li><button data-t="13"><time>0:13</time>Batarya</button></li><li><button data-t="17"><time>0:17</time>Motor sürücü</button></li><li><button data-t="21"><time>0:21</time>Güç dağıtımı</button></li><li><button data-t="26"><time>0:26</time>Üst kat</button></li><li><button data-t="29"><time>0:29</time>Jetson: Wi-Fi sökümü, SSD</button></li><li><button data-t="36"><time>0:36</time>Pico</button></li><li><button data-t="40"><time>0:40</time>Kamera</button></li><li><button data-t="44"><time>0:44</time>Şalterler ve buton</button></li><li><button data-t="49"><time>0:49</time>Kablolama</button></li><li><button data-t="53"><time>0:53</time>Bitmiş araç</button></li><li><button data-t="62"><time>1:02</time>Kural kontrolü</button></li></ul>
+ <p class="small" style="margin-top:14px;color:#9fb0c9">Büyük boy (1080p): <a href="gorseller/otonom_arac_montaj.mp4" style="color:#ffb27a">indir</a></p>
+</div></section>
 
-<section class="band" id="montaj">
-  <div class="wrap">
-    <h2>Adım adım montaj videoları</h2>
-    <p class="sub">Önce ölç, sonra kur. Lehim ve montaj boyunca batarya takılı olmasın. İkinci araç aynı adımlarla kurulur. Her adımın videosu ekrana gelince oynar.</p>
-    <div class="grid g3" id="steps"></div>
-  </div>
-</section>
+<section class="band white"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Bitmiş araç</span><h2>Böyle görünecek</h2></div>
+ <div class="gal wide">
+  <a href="gorseller/final_front.png"><img src="site/img/f_front2.jpg" alt="Önden" loading="lazy"><span>Önden</span></a>
+  <a href="gorseller/final_side.png"><img src="site/img/f_side.jpg" alt="Yandan" loading="lazy"><span>Yandan</span></a>
+  <a href="gorseller/final_rule.png"><img src="site/img/f_rule.jpg" alt="Kural kutusu içinde" loading="lazy"><span>20 × 30 × 25 cm kural kutusunda</span></a>
+ </div>
+</div></section>
 
-<section class="band alt" id="test">
-  <div class="wrap">
-    <h2>İlk test: sırayla, acele etmeden</h2>
-    <p class="sub">Tekerler havadayken başla. Bir adım tutmazsa durdur, sebebini bul.</p>
-    <div class="grid g4" id="tests"></div>
-  </div>
-</section>
+<section class="band"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Her şey burada</span><h2>Sunum, resimler, videolar, dosyalar</h2></div>
+ <div class="grid g3"><a class="card" href="sunum.html"><img class="media" src="site/img/f_front.jpg" alt="" loading="lazy"><div class="in"><h3>Sunum</h3><p>29 slaytın hepsi resim olarak; PowerPoint ve PDF indir.</p></div></a><a class="card" href="gorseller.html"><img class="media" src="site/img/k_final_summary.jpg" alt="" loading="lazy"><div class="in"><h3>Görseller</h3><p>Bitmiş araç, kural kutusu, 14 parça kartı, montaj resimleri.</p></div></a><a class="card" href="videolar.html"><img class="media" src="site/img/poster.jpg" alt="" loading="lazy"><div class="in"><h3>Videolar</h3><p>Montaj videosu, 12 adım videosu, 14 parça animasyonu.</p></div></a><a class="card" href="urunler.html"><img class="media" src="site/img/p_jetson.jpg" alt="" loading="lazy"><div class="in"><h3>Alınan ürünler</h3><p>Ne alındı, kaç tane, nereden, ne işe yarar.</p></div></a><a class="card" href="indir.html"><img class="media" src="site/img/f_top.jpg" alt="" loading="lazy"><div class="in"><h3>İndir</h3><p>Word, PowerPoint, PDF, video ve kodlar: tek tıkla indir.</p></div></a><a class="card" href="asistan.html"><img class="media" src="site/img/f_side.jpg" alt="" loading="lazy"><div class="in"><h3>Asistan</h3><p>Takıldığın yeri yaz, cevap versin.</p></div></a></div>
+</div></section>
 
-<section class="band" id="sunum">
-  <div class="wrap">
-    <h2>Sunum</h2>
-    <p class="sub">29 slayt. Kaydır ya da oklarla geç. İndirmek için PowerPoint veya PDF'e bas.</p>
-    <div class="deck">
-      <div class="strip" id="strip" tabindex="0" aria-label="Sunum slaytları"></div>
-      <div class="deckbar">
-        <button class="btn dark" id="prev" aria-label="Önceki slayt">←</button>
-        <output id="cnt">1 / 29</output>
-        <button class="btn dark" id="next" aria-label="Sonraki slayt">→</button>
-        <button class="btn ghost" id="full">Tam ekran</button>
-        <a class="btn" href="sunum/Otonom_Arac_Montaj_Sunumu.pptx" download>PowerPoint indir</a>
-        <a class="btn ghost" href="sunum/Otonom_Arac_Montaj_Sunumu.pdf" download>PDF indir</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="guc">
-  <div class="wrap">
-    <h2>Güç hattı: bataryadan üç kola</h2>
-    <p class="sub"><b>Jetson için ayrı güç kaynağı gerekmez.</b> Bataryadan 5 A sigortayla DC girişine bağlanır (giriş 9–20 V; 3S batarya 10,5–12,6 V). 19 V adaptör sadece masa başında.</p>
-    <div class="flow" id="flow"></div>
-    <p class="note" style="margin-top:18px">Bütün GND'ler ortak. Motor kesme şalteri yalnızca motorları durdurur; Jetson açık kalır. Kırmızı = +, siyah = −.</p>
-  </div>
-</section>
-
-<section class="band" id="pin">
-  <div class="wrap cols">
-    <div>
-      <h2>Sinyal yolu ve Pico pin planı</h2>
-      <p class="sub">Kamera → USB → Jetson → USB → Pico → PWM → VNH5019 ve servo. Pin numaraları öneridir; kod buna göre yazılır.</p>
-      <div class="flow">
-        <div class="chain"><span class="box">Kamera<small>Arducam B0200</small></span><span class="arr">→ USB</span><span class="box">Jetson<small>karar verir</small></span><span class="arr">→ USB</span><span class="box">Pico<small>PWM üretir</small></span><span class="arr">→ PWM</span><span class="box acc">VNH5019 + servo<small>hız ve direksiyon</small></span></div>
-      </div>
-    </div>
-    <div class="scroll">
-      <table class="stack"><thead><tr><th>Pico pini</th><th>Bağlantı</th><th>Görev</th></tr></thead><tbody id="pins"></tbody></table>
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="kurallar">
-  <div class="wrap cols">
-    <div>
-      <h2>Kural kontrolü</h2>
-      <p class="sub">Araç 20 × 30 cm kutuya rahatça sığmalı, yükseklik ≤ 25 cm, teker ≤ 10 cm. Ölçüler fotoğraftan tahmin; şasi gelince cetvelle ölç.</p>
-      <table class="stack"><thead><tr><th>Ölçü</th><th>Araç</th><th>Sınır</th><th>Durum</th></tr></thead><tbody>
-        <tr><td>Genişlik</td><td>≈24–25 cm</td><td>20 cm</td><td class="bad">Aşıyor olabilir</td></tr>
-        <tr><td>Uzunluk</td><td>≈30 cm</td><td>30 cm</td><td class="mid">Sınırda</td></tr>
-        <tr><td>Yükseklik</td><td>≈23 cm</td><td>25 cm</td><td class="ok">Uygun</td></tr>
-        <tr><td>Teker çapı</td><td>≈9,6 cm</td><td>10 cm</td><td class="ok">Uygun</td></tr>
-      </tbody></table>
-      <p class="small" style="margin-top:12px">Kamera dışında sensör yok · Wi-Fi/BT kartı sökülü · QR kod sabit gövdede · başlat butonu var. Genişlik aşarsa: kısa motor, dar teker veya 3B baskı braket.</p>
-      <img src="site/img/f_rule.jpg" alt="Araç 20 × 30 × 25 cm kural kutusunun içinde" style="width:100%;border-radius:16px;margin-top:10px" loading="lazy">
-    </div>
-    <div>
-      <h3 style="margin-bottom:12px">Görevler ve puanlar</h3>
-      <table class="stack"><thead><tr><th>Görev</th><th>Puan</th><th>Şart</th></tr></thead><tbody>
-        <tr><td>Buton ile başlatma</td><td class="n">50</td><td>Bilgisayar bağlamadan</td></tr>
-        <tr><td>Trafik ışığı</td><td class="n">50</td><td>Yeşilden sonra ≤ 3 sn</td></tr>
-        <tr><td>Yaya geçidi</td><td class="n">50</td><td>≤ 30 cm kala dur, ≥ 5 sn bekle</td></tr>
-        <tr><td>Hemzemin geçit</td><td class="n">50</td><td>≤ 30 cm kala dur, ≥ 5 sn bekle</td></tr>
-        <tr><td>Hız tümseği</td><td class="n">50</td><td>Şeritten çıkmadan</td></tr>
-        <tr><td>Araç sollama</td><td class="n">100</td><td>Sadece serbest bölgede</td></tr>
-        <tr><td>Çıkmaz yol</td><td class="n">100</td><td>Girmeden sağa dön</td></tr>
-        <tr><td>Kırmızı alana park</td><td class="n">100</td><td>Aracın tamamı içinde</td></tr>
-        <tr><td>Bölge tamamlama</td><td class="n">50</td><td>Şerit ihlali yok</td></tr>
-        <tr><td>Bitirme süresi</td><td class="n">240 − sn</td><td>Sadece bitirene</td></tr>
-      </tbody></table>
-      <p style="margin-top:14px"><a href="belgeler/sartname.html">Şartname analizinin tamamı →</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="urunler">
-  <div class="wrap">
-    <h2>Alınan ürünler</h2>
-    <p class="sub"><b>Tek eksik: 5 A bıçak sigorta ×4.</b> Siparişler ≈106.400 TL, iadeler düşülünce ≈102.500 TL, şasi dahil ≈138.500 TL.</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>Ürün</th><th>Adet</th><th>Satıcı</th><th>Ne işe yarar</th></tr></thead><tbody id="prod"></tbody></table></div>
-    <div class="cols" style="margin-top:24px">
-      <div><h3 style="margin-bottom:10px">Takımda olanlar</h3><table class="stack"><thead><tr><th>Ürün</th><th>Adet</th><th>Not</th></tr></thead><tbody id="own"></tbody></table></div>
-      <div><h3 style="margin-bottom:10px">İade edilecekler</h3><table class="stack"><thead><tr><th>Ürün</th><th>Adet</th><th>Neden</th></tr></thead><tbody id="ret"></tbody></table></div>
-    </div>
-    <div class="cols" style="margin-top:28px">
-      <div><h3 style="margin-bottom:10px">Tahmini tutar</h3><table><thead><tr><th>Kalem</th><th style="text-align:right">TL</th></tr></thead><tbody id="tutar"></tbody></table>
-        <p class="small" style="margin-top:8px">Jetson ve batarya fiyatları satıcı sayfalarından; diğerleri tahmini (±%10). Kargo hariç.</p></div>
-      <div><h3 style="margin-bottom:10px">Önerilen (isteğe bağlı)</h3><table class="stack"><thead><tr><th>Ürün</th><th>Neden</th></tr></thead><tbody id="istege"></tbody></table>
-        <p style="margin-top:14px">İlk plan ve fiyatları: <a href="belgeler/malzeme.html">Malzeme listesi</a> · <a href="belgeler/linkler.html">Ürün linkleri</a> · <a href="Alinan_Urunler_Son_Hali.docx" download>Word dosyası</a></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="galeri">
-  <div class="wrap">
-    <h2>Bitmiş araç görselleri</h2>
-    <p class="sub">8 görsel. Büyük (PNG) halini açmak için resme bas.</p>
-    <div class="gal">
-      <a href="gorseller/final_front.png" target="_blank" rel="noopener"><img src="site/img/f_front.jpg" alt="Bitmiş araç: Önden" loading="lazy"><span>Önden</span></a>
-      <a href="gorseller/final_front2.png" target="_blank" rel="noopener"><img src="site/img/f_front2.jpg" alt="Bitmiş araç: Önden 2" loading="lazy"><span>Önden 2</span></a>
-      <a href="gorseller/final_rear.png" target="_blank" rel="noopener"><img src="site/img/f_rear.jpg" alt="Bitmiş araç: Arkadan" loading="lazy"><span>Arkadan</span></a>
-      <a href="gorseller/final_side.png" target="_blank" rel="noopener"><img src="site/img/f_side.jpg" alt="Bitmiş araç: Yandan" loading="lazy"><span>Yandan</span></a>
-      <a href="gorseller/final_top.png" target="_blank" rel="noopener"><img src="site/img/f_top.jpg" alt="Bitmiş araç: Üstten, parçalar etiketli" loading="lazy"><span>Üstten, parçalar etiketli</span></a>
-      <a href="gorseller/final_rule.png" target="_blank" rel="noopener"><img src="site/img/f_rule.jpg" alt="Bitmiş araç: Kural kutusu: 20 × 30 × 25 cm" loading="lazy"><span>Kural kutusu: 20 × 30 × 25 cm</span></a>
-      <a href="gorseller/final_summary.png" target="_blank" rel="noopener"><img src="site/img/k_final_summary.jpg" alt="Bitmiş araç: Özet kartı" loading="lazy"><span>Özet kartı</span></a>
-      <a href="gorseller/once_sonra.png" target="_blank" rel="noopener"><img src="site/img/k_once_sonra.jpg" alt="Bitmiş araç: Önce / sonra" loading="lazy"><span>Önce / sonra</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="indir">
-  <div class="wrap">
-    <h2>İndir</h2>
-    <p class="sub">Hepsi tek dosyada: <a href="https://github.com/gencbeyinlernet/otonomclaude/archive/refs/heads/claude/quirky-keller-atwspp.zip">ZIP indir</a>. Belgeler: <a href="belgeler/son-durum.html">Son durum</a> · <a href="belgeler/sartname.html">Şartname analizi</a> · <a href="belgeler/linkler.html">Ürün linkleri</a> · <a href="belgeler/malzeme.html">Malzeme listesi</a></p>
-    <div id="files"></div>
-  </div>
-</section>
-
-<section class="band alt" id="asistan">
-  <div class="wrap">
-    <h2>Asistan</h2>
-    <p class="sub"><b>Hızlı</b>: site bilgisinden anında cevap verir, ücretsiz. <b>Claude</b>: Claude cevap verir; kendi Claude hesabınla aç ya da aşağıya API anahtarı gir.</p>
-    <div class="chat">
-      <div class="chat-head">
-        <div class="mode" role="group" aria-label="Cevap veren">
-          <button id="mFast" aria-pressed="true">Hızlı</button>
-          <button id="mClaude" aria-pressed="false">Claude</button>
-        </div>
-        <button class="btn ghost" id="reset" style="min-height:40px;padding:6px 12px;font-size:14px">Yeni sohbet</button>
-      </div>
-      <div class="log" id="log" aria-live="polite">
-        <div class="msg bot"><div class="who">Asistan</div><p>Merhaba. Araç, montaj, kablolama, kurallar ya da alınan ürünlerle ilgili sorunu yaz.</p><div class="sugg" id="sugg"></div></div>
-      </div>
-      <form class="ask" id="ask">
-        <label for="q" class="small" style="position:absolute;left:-9999px">Soru</label>
-        <textarea id="q" rows="1" placeholder="Sorunu yaz… (ör. Jetson'u ne besliyor?)"></textarea>
-        <button class="btn" type="submit">Sor</button>
-      </form>
-    </div>
-    <details class="set" id="set">
-      <summary>Claude ayarları</summary>
-      <p><b>1) Claude hesabınla (ek ücret yok):</b> <a id="artLink" href="#" target="_blank" rel="noopener">Claude asistanını aç</a>. Sorunu orada yaz; aynı proje bilgisiyle Claude cevaplar.</p>
-      <p><b>2) Bu sitede Claude (API anahtarı):</b> Anthropic Console'dan alınan anahtar. Kullandıkça ücretlidir.</p>
-      <div class="f">
-        <input id="key" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="API anahtarı">
-        <select id="model" aria-label="Model">
-          <option value="claude-opus-5-5">Claude Opus 5.5 (en iyi)</option>
-          <option value="claude-haiku-5-5">Claude Haiku 5.5 (en ucuz)</option>
-        </select>
-      </div>
-      <div class="cta" style="margin:0 0 10px"><button class="btn dark" id="save" type="button">Kaydet</button><button class="btn ghost" id="del" type="button">Anahtarı sil</button></div>
-      <p class="small">Anahtar sadece bu tarayıcıda saklanır, siteye yüklenmez. Ortak bilgisayarda kaydetme. Yaklaşık maliyet: Opus 5.5 ile soru başına birkaç kuruş, Haiku 5.5 ile çok daha az.</p>
-      <p class="small" id="keyState"></p>
-    </details>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">Rize Borsa İstanbul MTAL · Bilişim Teknolojileri · MEB Robot Yarışması, Otonom Araç kategorisi · Görseller 3B çizimdir; ölçüler şasi fotoğrafından tahmin edildi.</div>
-</footer>
-<a class="btn fab" href="#asistan" id="fab">Asistan</a>
-
-<script src="site/veri.js"></script>
-<script src="site/bilgi.js"></script>
-<script src="site/app.js"></script>
-<script type="module" src="site/asistan.js"></script>
-</body>
-</html>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller 3B çizimdir; ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Yazılım kurulumu</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="sunum.html">Sunum</a><a href="gorseller.html">Görseller</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+<a class="btn btn-acc fab" href="asistan.html">Soru sor</a>
+<script>
+document.getElementById('chap').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var v=document.getElementById('vid');v.currentTime=+b.dataset.t;v.play();});
+</script>
+</body></html>
