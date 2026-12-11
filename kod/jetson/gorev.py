@@ -30,6 +30,7 @@ class Gorev:
         self.kavsak_bekle = False   # cikmaz yol tabelasi goruldu
         self.park_bekle = False     # park tabelasi goruldu
         self.sollama_yapildi = False
+        self.sollama_izin = False   # "sollama serbest" tabelasi goruldu
         self.son_serit = 0.0        # seridi en son gordugumuz an
         self.son_direksiyon = 0.0
         self.park_kalan_cm = None
@@ -61,6 +62,9 @@ class Gorev:
         if tabela == "cikmaz_yol" and not self.kavsak_bekle:
             self.kavsak_bekle = True
             self.olaylar.append((t, "tabela: cikmaz yol -> ilk sag acilista don"))
+        if tabela == "sollama_serbest" and not self.sollama_izin:
+            self.sollama_izin = True
+            self.olaylar.append((t, "tabela: sollama serbest"))
         if tabela == "park" and not self.park_bekle:
             self.park_bekle = True
             self.olaylar.append((t, "tabela: park"))
@@ -153,7 +157,10 @@ class Gorev:
         tur = algi.get("turuncu")
         if tur and not self.sollama_yapildi:
             x, mesafe = tur
-            if abs(x) < A.SERIT_GENISLIGI_CM / 2 and mesafe <= A.SOLLAMA_BASLA_CM:
+            # Izin: tabela goruldu. Tabela okunamadiysa arac cok yaklasinca yine de sollar
+            # (turuncu arac kurala gore zaten sollama serbest bolgededir; takilip kalmayalim).
+            sinir = A.SOLLAMA_BASLA_CM if self.sollama_izin else A.SOLLAMA_TABELASIZ_CM
+            if abs(x) < A.SERIT_GENISLIGI_CM / 2 and mesafe <= sinir:
                 self._gec("SOLLAMA", t, "sola")
                 return A.HIZ_YAVAS + 10, -A.SOLLAMA_DIREKSIYON
             if mesafe <= A.SOLLAMA_BASLA_CM + 40:

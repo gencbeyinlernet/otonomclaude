@@ -164,7 +164,11 @@ kos(0.5, tumsek=10)
 kos(2.0)
 kontrol("Tumsekten sonra seride dondu", g.durum == "SERIT")
 kos(0.1, turuncu=(2.0, 65.0))
-kontrol("Turuncu araci sollamaya basladi", g.durum == "SOLLAMA")
+kontrol("Tabela yokken 65 cm'de sollamadi", g.durum == "SERIT")
+for _ in range(A.TABELA_ONAY_KARE):
+    kos(dt, tabela="sollama_serbest")
+kos(0.1, turuncu=(2.0, 65.0))
+kontrol("Tabeladan sonra sollamaya basladi", g.durum == "SOLLAMA")
 kos(A.SOLLAMA_SOLA_S + A.SOLLAMA_YANINDA_S + A.SOLLAMA_SAGA_S + 0.2)
 kontrol("Sollama bitti, kendi seridinde", g.durum == "SERIT" and g.sollama_yapildi)
 for _ in range(A.TABELA_ONAY_KARE):

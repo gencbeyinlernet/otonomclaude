@@ -89,9 +89,9 @@ Yarışmadan önce **Wi-Fi kartını sök** ve **Ethernet kablosunu çıkar**. K
 | Şerit takibi | Kuşbakışı görüntüde beyaz çizgiler | Pure Pursuit ile 45 cm ileriye bakarak döner | `serit.py` |
 | Yaya geçidi / hemzemin | Şeridi kesen beyaz desen, mesafe cm olarak | 15 cm kala durur, 5,8 sn bekler | `nesneler.gecit_bul` |
 | Hız tümseği | Yerde sarı-siyah bant | Yavaşlar, direksiyonu düz tutar | `nesneler.tumsek_bul` |
-| Sollama | Turuncu araç ve mesafesi | 70 cm kala sola geçer, geçer, sağa döner | `nesneler.turuncu_arac` |
+| Sollama | "Sollama serbest" tabelası + turuncu araç | Tabeladan sonra 70 cm kala sola geçer, aracı geçer, sağa döner | `nesneler.turuncu_arac` |
 | Çıkmaz yol | Tabela ve sağ çizgide açıklık | İlk sağ açılışta sağa döner | `tabela.py`, `nesneler.sag_bosluk` |
 | Park | Yerde kırmızı alan | Ortasına yönelir, uç kenara 4 cm kala durur | `nesneler.park_alani` |
 | Güvenlik | Şerit kaybolursa | Durur, çizgi görününce devam eder | `gorev.py` |
 
-Bütün sayılar `ayarlar.py` dosyasında. Kodu bilgisayarda denemek için `python3 sentetik_test.py` çalıştır. 27 testin hepsi "TAMAM" demeli.
+Bütün sayılar `ayarlar.py` dosyasında. Kodu bilgisayarda denemek için `python3 sentetik_test.py` çalıştır. 28 testin hepsi "TAMAM" demeli.
