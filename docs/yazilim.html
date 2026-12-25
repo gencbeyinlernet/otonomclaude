@@ -15,59 +15,120 @@
 </div></header>
 <main id="ana">
 <section class="page-hero"><div class="wrap"><span class="eyebrow">4. adım</span><h1>Yazılımı kur: arabayı hazır hale getir</h1><p>Jetson'a ve Pico'ya programı yükle, donanımı dene, kamerayı ayarla. Komutların yanındaki <b>Kopyala</b> düğmesine bas, terminale yapıştır.</p></div></section><section class="band"><div class="wrap"><div class="md"><h1>Araç kodları: adım adım kurulum</h1>
-<p>İki bilgisayar var:</p>
-<table>
+<p><strong>Kod yazmana gerek yok.</strong> Bütün kod hazır. Sen sadece programları kurup kodu doğru yere kopyalayacak, birkaç ayar satırını değiştireceksin.</p>
+<h2>0. Hangi program, hangi bilgisayarda?</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Nerede</th>
+<th>Program</th>
+<th>Ne için</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Okul bilgisayarı (Windows)</td>
+<td><strong>Thonny</strong> (thonny.org, ücretsiz)</td>
+<td>Pico'ya MicroPython ve <code>main.py</code> yüklemek</td>
+</tr>
+<tr>
+<td>Okul bilgisayarı (Windows)</td>
+<td>Tarayıcı</td>
+<td>Siteden <strong>Kodları indir (ZIP)</strong></td>
+</tr>
+<tr>
+<td>Ubuntu 22.04 kurulu bir bilgisayar</td>
+<td><strong>NVIDIA SDK Manager</strong></td>
+<td>Jetson'a işletim sistemini (JetPack 6.2) SSD'ye yüklemek. Bir kez.</td>
+</tr>
+<tr>
+<td>Jetson</td>
+<td><strong>Terminal</strong> (Ctrl + Alt + T)</td>
+<td>Komutları çalıştırmak</td>
+</tr>
+<tr>
+<td>Jetson</td>
+<td><strong>Metin düzenleyici</strong> (dosyaya çift tıkla)</td>
+<td><code>ayarlar.py</code> içindeki sayıları değiştirmek</td>
+</tr>
+</tbody>
+</table></div>
+<p>İki kart, iki ayrı kod:</p>
+<div class="scroll"><table class="tbl">
 <thead>
 <tr>
 <th>Kart</th>
 <th>Görevi</th>
-<th>Dosyalar</th>
+<th>Kod nerede durur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Jetson Orin Nano</strong></td>
 <td>Kamerayı okur, yolu ve nesneleri görür, karar verir</td>
-<td><code>jetson/</code></td>
+<td>Jetson'da <code>~/otonomclaude/kod/jetson/</code></td>
 </tr>
 <tr>
 <td><strong>Raspberry Pi Pico</strong></td>
 <td>Motorları ve direksiyonu sürer, butonu okur</td>
-<td><code>pico/main.py</code></td>
+<td>Pico'nun içinde <code>main.py</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Jetson her karede Pico'ya <code>S &lt;hız&gt; &lt;direksiyon&gt;</code> gönderir. Kablo çıkarsa Pico 0,2 sn içinde motorları durdurur.</p>
-<h2>1. Jetson'u hazırla (bir kez)</h2>
+<p><strong>Ayar değiştirilecek tek yerler:</strong></p>
+<ul>
+<li>Pico: <code>main.py</code> dosyasının en üstündeki ayar satırları (<code>SURUCU</code>, <code>SERVO_ORTA_US</code>, <code>..._TERS</code>).</li>
+<li>Jetson: <code>kod/jetson/ayarlar.py</code> (renkler, hızlar, mesafeler).</li>
+</ul>
+<h2>1. Jetson'u hazırla (bir kez, her araç için)</h2>
 <ol>
-<li>Başka bir bilgisayara (Ubuntu 22.04) <strong>NVIDIA SDK Manager</strong> kur.</li>
-<li>Jetson'u kurtarma modunda USB-C ile bağla ve <strong>JetPack 6.2</strong>'yi NVMe SSD'ye yükle.</li>
-<li>Jetson'a ekran, klavye ve <strong>Ethernet</strong> kablosu tak. Kullanıcı adını <code>otonom</code> yap.</li>
-<li>Terminalde şunları çalıştır:</li>
+<li>Ubuntu 22.04 bilgisayara <strong>NVIDIA SDK Manager</strong>'ı kur (developer.nvidia.com/sdk-manager, ücretsiz NVIDIA hesabı ister).</li>
+<li>Jetson'u kurtarma moduna al: güç kapalıyken taşıyıcı kartta <strong>FC REC</strong> ile <strong>GND</strong> pinlerini jumper ile kısa devre et, gücü ver. USB-C kablosuyla Ubuntu bilgisayara bağla.</li>
+<li>SDK Manager'da Jetson Orin Nano (8 GB) ve <strong>JetPack 6.2</strong> seç. Hedef depolama olarak <strong>NVMe</strong> (SSD) seç. Kurulum bitince jumper'ı çıkar.</li>
+<li>Jetson'a DisplayPort ekran, USB klavye-fare ve <strong>Ethernet</strong> kablosu tak (HDMI yok). Kullanıcı adını <code>otonom</code> yap.</li>
+<li>Terminali aç (Ctrl + Alt + T) ve şunları sırayla yapıştır:</li>
 </ol>
 <div class="term"><pre>sudo apt update
 sudo apt install -y python3-serial python3-numpy v4l-utils git
-python3 -c &quot;import cv2; print(cv2.__version__)&quot;   # OpenCV JetPack ile gelir; hata verirse: sudo apt install -y python3-opencv
-sudo usermod -aG dialout,video otonom   # sonra oturumu kapatıp aç
+python3 -c &quot;import cv2; print(cv2.__version__)&quot;   # sayı yazmalı; hata verirse: sudo apt install -y python3-opencv
+sudo usermod -aG dialout,video otonom             # sonra oturumu kapatıp aç
+sudo systemctl disable --now ModemManager          # Pico'nun seri portuna karışmasın
 git clone https://github.com/gencbeyinlernet/otonomclaude.git
 </pre></div>
+<p>İnternet yoksa: siteden <strong>Kodları indir (ZIP)</strong>, USB belleğe at, Jetson'da ev klasörüne <code>otonomclaude</code> adıyla aç.</p>
 <ol>
-<li>Hızı en yükseğe al: ekranın sağ üstündeki güç menüsünden en yüksek modu (<strong>MAXN SUPER</strong>) seç, sonra <code>sudo jetson_clocks</code> çalıştır.</li>
+<li>Hızı en yükseğe al: ekranın sağ üstündeki güç menüsünden <strong>MAXN SUPER</strong> seç, sonra <code>sudo jetson_clocks</code> çalıştır.</li>
 </ol>
-<h2>2. Pico'yu hazırla (bir kez)</h2>
+<h2>2. Pico'yu hazırla (bir kez, her araç için)</h2>
 <ol>
-<li>Pico'nun <strong>BOOTSEL</strong> tuşuna basılı tutup USB'yi tak. Bilgisayarda <code>RPI-RP2</code> diski açılır.</li>
-<li>micropython.org'dan <strong>Raspberry Pi Pico</strong> için <code>.uf2</code> dosyasını indir ve diske sürükle.</li>
-<li><strong>Thonny</strong>'yi aç → sağ altta "MicroPython (Raspberry Pi Pico)" seç.</li>
-<li><code>pico/main.py</code> dosyasını aç → <em>Farklı kaydet</em> → <em>Raspberry Pi Pico</em> → adı <code>main.py</code> olsun.</li>
-<li>Pico'yu Jetson'a USB ile bağla. <code>ls /dev/ttyACM*</code> komutu <code>/dev/ttyACM0</code> göstermeli.</li>
+<li>Okul bilgisayarına <strong>Thonny</strong>'yi kur. Siteden <strong>Kodları indir (ZIP)</strong> ve klasöre çıkar.</li>
+<li>Pico'nun <strong>BOOTSEL</strong> tuşuna basılı tutarak USB kablosunu bilgisayara tak. <code>RPI-RP2</code> adlı bir disk açılır.</li>
+<li>micropython.org/download/RPI_PICO adresinden <strong>Raspberry Pi Pico</strong> (W olmayan) için <code>.uf2</code> dosyasını indir, <code>RPI-RP2</code> diskine sürükle. Disk kapanır, Pico yeniden başlar.</li>
+<li>Thonny'yi aç. Sağ alttaki yazıya tıkla → <strong>MicroPython (Raspberry Pi Pico)</strong> seç. Alttaki <em>Shell</em> bölümünde <code>&gt;&gt;&gt;</code> görünmeli.</li>
+<li><em>Dosya → Aç → Bu bilgisayar</em> → ZIP'ten çıkan <code>kod/pico/main.py</code> dosyasını aç.</li>
+<li>En üstteki <code>SURUCU</code> satırını <strong>araçtaki karta göre</strong> değiştir:</li>
+<li><strong>1. araç</strong> (Pololu Dual VNH5019): <code>SURUCU = "VNH5019"</code></li>
+<li><strong>2. araç</strong> (iki BTS7960): <code>SURUCU = "BTS7960"</code></li>
+<li><em>Dosya → Farklı kaydet</em> → <strong>Raspberry Pi Pico</strong> → adı tam olarak <code>main.py</code> yaz → Tamam. Pico her açılışta bu dosyayı çalıştırır.</li>
+<li>Thonny'de yeşil <strong>Çalıştır</strong> (F5) düğmesine bas, Shell'e <code>?</code> yaz, Enter. <code>DURUM surucu=VNH5019 ...</code> (ya da BTS7960) satırı gelmeli.</li>
+<li>Thonny'yi kapat. Pico'yu micro USB ile Jetson'a bağla. Jetson terminalinde <code>ls /dev/ttyACM*</code> komutu <code>/dev/ttyACM0</code> göstermeli.</li>
 </ol>
+<p>Bağlantılar (pin planı) <strong>Kablolama</strong> sayfasında. Pinler iki araçta aynı; yalnızca bağlandıkları kart farklı.</p>
+<p><strong>Pico'yu sonradan Jetson üzerinden güncellemek istersen</strong> (isteğe bağlı):</p>
+<div class="term"><pre>sudo apt install -y python3-pip
+pip3 install --user mpremote
+cd ~/otonomclaude/kod/pico
+~/.local/bin/mpremote connect /dev/ttyACM0 cp main.py :main.py + reset
+</pre></div>
+<p>Bunu yaparken araç programı (<code>ana.py</code> ya da servis) kapalı olmalı.</p>
 <h2>3. Donanım testi (tekerler havada!)</h2>
+<p>Batarya takılı, iki şalter açık, araç bir kutunun üstünde, tekerler boşta:</p>
 <div class="term"><pre>cd ~/otonomclaude/kod/jetson
 python3 test_donanim.py
 </pre></div>
-<p>Kamera, LED, buton, direksiyon, motorlar ve güvenlik durdurması tek tek denenir. Ters dönen bir şey varsa <code>pico/main.py</code> içindeki <code>SERVO_TERS</code>, <code>SOL_MOTOR_TERS</code> ya da <code>SAG_MOTOR_TERS</code> değerini <code>True</code> yap.</p>
-<p><strong>Direksiyonu ortala:</strong> Thonny konsolunda <code>P 1500</code> yaz. Tekerler tam düz değilse 1450, 1550 gibi değerleri dene. Bulduğun sayıyı <code>SERVO_ORTA_US</code> satırına yaz.</p>
+<p>Kamera, LED, buton, direksiyon, motorlar ve güvenlik durdurması tek tek denenir. Ters dönen bir şey varsa Thonny'de Pico'daki <code>main.py</code>'yi aç, <code>SERVO_TERS</code>, <code>SOL_MOTOR_TERS</code> ya da <code>SAG_MOTOR_TERS</code> değerini <code>True</code> yap, kaydet.</p>
+<p><strong>Direksiyonu ortala:</strong> Pico'yu Thonny'ye bağla, F5'e bas, Shell'e <code>P 1500</code> yaz (servo için batarya takılı olmalı). Tekerler tam düz değilse 1450, 1550 gibi değerleri dene. Bulduğun sayıyı <code>SERVO_ORTA_US</code> satırına yaz, kaydet. Her aracın sayısı farklı olabilir.</p>
 <h2>4. Kamera kalibrasyonu (kamera yerinden oynarsa tekrarla)</h2>
 <ol>
 <li>Kameranın tam altındaki noktayı yere işaretle.</li>
@@ -79,7 +140,7 @@ python3 test_donanim.py
 <div class="term"><pre>python3 renk_ayar.py turuncu    # sari, kirmizi, yesil, mavi, beyaz
 python3 sablon_kaydet.py yaya   # hemzemin, tumsek, sollama_serbest, cikmaz_yol, park
 </pre></div>
-<p>Renk ayarında çıkan sayıları <code>ayarlar.py</code> içindeki satıra yaz. Her tabeladan 2–3 şablon kaydet.</p>
+<p>Renk ayarında çıkan sayıları <code>ayarlar.py</code> içindeki ilgili satıra yaz (Dosyalar → <code>otonomclaude/kod/jetson/ayarlar.py</code> → çift tıkla → değiştir → Kaydet). Her tabeladan 2–3 şablon kaydet.</p>
 <h2>6. Pistte dene</h2>
 <div class="term"><pre>python3 ana.py --goster          # ekranda ne gördüğünü ve ne karar verdiğini gösterir
 python3 ana.py --goster --kayit  # ayrıca kayit/ klasörüne görüntü ve karar yazar
@@ -90,7 +151,10 @@ python3 ana.py --goster --kayit  # ayrıca kayit/ klasörüne görüntü ve kara
 sudo systemctl daemon-reload
 sudo systemctl enable otonom.service
 </pre></div>
-<p>Yarışmadan önce <strong>Wi-Fi kartını sök</strong> ve <strong>Ethernet kablosunu çıkar</strong>. Kurallara göre araçta kablosuz bağlantı olmamalı.</p></div>
+<p>Kapatmak için: <code>sudo systemctl disable --now otonom.service</code>.</p>
+<p>Yarışmadan önce <strong>Wi-Fi kartını sök</strong>, <strong>Ethernet kablosunu çıkar</strong>, FlySky alıcısı takılıysa onu da sök. Kurallara göre araçta kablosuz bağlantı olmamalı.</p>
+<h2>8. İkinci araç</h2>
+<p>Aynı adımları tekrarla. Tek farklar: Pico'daki <code>SURUCU = "BTS7960"</code> ve her aracın kendi <code>SERVO_ORTA_US</code> sayısı, kendi kamera kalibrasyonu.</p></div>
 <div class="btns"><a class="btn btn-acc" href="kod.zip" download>Kodları indir (ZIP)</a><a class="btn" href="kod.html">Kodları oku</a><a class="btn" href="gorevler.html">Görevler →</a></div>
 <nav class="pager"><a href="baglanti.html"><small>← Önceki</small>Kablolama ve ilk test</a><a class="next" href="kod.html"><small>Sıradaki →</small>Kodlar</a></nav>
 </div></section>

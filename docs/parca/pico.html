@@ -23,13 +23,13 @@
 <div>
  <div class="box"><h3><span class="ic">?</span>Nedir?</h3><p>RP2040 mikrodenetleyici kartı: 133 MHz, 3,3 V mantık seviyesi.</p></div>
  <div class="box"><h3><span class="ic">⚙</span>Ne işe yarar?</h3><p>Jetson&#x27;dan USB ile komut alır. Motor sürücüye ve servoya PWM sinyali üretir, butonu okur, LED&#x27;i yakar.</p></div>
- <div class="box"><h3><span class="ic">🔧</span>Nasıl takılır?</h3><ol class="steps"><li>Pin başlıklarını lehimle.</li><li>Üst kata aralayıcıyla ya da çift taraflı bantla sabitle.</li><li>Micro USB kablosuyla Jetson&#x27;a bağla.</li><li>Sinyal kablolarını pin planına göre tak.</li></ol></div>
- <div class="box"><h3><span class="ic">⚡</span>Bağlantı</h3><p>GP2 · GP3 · GP4 → sol motor; GP6 · GP7 · GP8 → sağ motor; GP15 → servo; GP16 → buton; GP17 → LED; 3V3(OUT) → VNH5019 VDD; GND ortak.</p></div>
+ <div class="box"><h3><span class="ic">🔧</span>Nasıl takılır?</h3><ol class="steps"><li>Pin başlıklarını lehimle.</li><li>Üst kata aralayıcıyla ya da çift taraflı bantla sabitle.</li><li>Micro USB kablosuyla Jetson&#x27;a bağla.</li><li>Sinyal kablolarını pin planına göre tak; main.py içindeki SURUCU satırını araca göre ayarla.</li></ol></div>
+ <div class="box"><h3><span class="ic">⚡</span>Bağlantı</h3><p>GP2 · GP3 · GP4 → sol motor; GP6 · GP7 · GP8 → sağ motor; GP15 → servo; GP16 → buton; GP17 → LED; 3V3(OUT) → Pololu VDD ya da seviye dönüştürücü LV; VBUS → seviye dönüştürücü HV (yalnız BTS7960&#x27;lı araç); GND ortak.</p></div>
  <div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Jetson&#x27;dan 200 ms komut gelmezse Pico motorları durdurmalı (yazılımda).</p></div>
  <div class="box"><h3><span class="ic">▶</span>Hangi montaj adımında?</h3><p><a href="../adim/09.html">Adım 9: Pico ve seviye dönüştürücü</a></p></div>
  <img src="../site/img/p_pico.jpg" alt="Raspberry Pi Pico fotoğrafı" loading="lazy" style="border-radius:18px;background:#fff;box-shadow:var(--sh)">
 </div></div>
-<div class="wrap"><nav class="pager"><a href="servo.html"><small>← Önceki parça</small>LD-1501MG servo</a><a class="next" href="vnh.html"><small>Sonraki parça →</small>Pololu Dual VNH5019</a></nav></div></section>
+<div class="wrap"><nav class="pager"><a href="servo.html"><small>← Önceki parça</small>LD-1501MG servo</a><a class="next" href="vnh.html"><small>Sonraki parça →</small>Motor sürücü: Pololu VNH5019 / BTS7960</a></nav></div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller 3B çizimdir; ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>

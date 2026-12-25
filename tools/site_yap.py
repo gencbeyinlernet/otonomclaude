@@ -278,31 +278,51 @@ def baglanti():
         return '<span class="bx %s">%s<small>%s</small></span>' % (c, e(t), e(s))
     ar = '<span class="ar">→</span>'
     akis = [("Ana hat", [B("Batarya", "3S · 11,1 V"), B("15 A sigorta", "kısa devreye karşı", "red"), B("Ana şalter", "KCD1", "red"), B("XT60 Y", "3 kola ayrılır")]),
-            ("Motor kolu", [B("Motor kesme", "KCD1", "red"), B("VNH5019", "VIN / GND"), B("2 arka motor", "M1 sol · M2 sağ")]),
-            ("Jetson kolu", [B("5 A sigorta", "alınacak (×4)", "acc"), B("DC jak", "5,5 × 2,5 · iç uç +"), B("Jetson", "giriş 9–20 V")]),
+            ("Motor kolu · 1. araç", [B("Motor kesme", "KCD1", "red"), B("Pololu VNH5019", "VIN / GND"), B("2 arka motor", "M1 sol · M2 sağ")]),
+            ("Motor kolu · 2. araç", [B("Motor kesme", "KCD1", "red"), B("XT60 Y", "2 karta böl"), B("BTS7960 ×2", "B+ / B−"), B("2 arka motor", "her kart 1 motor · M+ / M−")]),
+            ("Jetson kolu", [B("4 A sigorta", "Jetson hattı", "red"), B("DC jak", "5,5 × 2,5 · iç uç +"), B("Jetson", "giriş 9–20 V")]),
             ("Servo kolu", [B("UBEC", "6,0 V çıkış"), B("Servo", "LD-1501MG")]),
-            ("Sinyal", [B("Kamera", "USB"), B("Jetson", "görür, karar verir"), B("Pico", "USB seri"), B("VNH5019 + servo", "PWM")])]
+            ("Sinyal", [B("Kamera", "USB"), B("Jetson", "görür, karar verir"), B("Pico", "USB seri"), B("Motor sürücü + servo", "PWM")])]
     akis_h = "".join('<div class="row"><b>%s</b><div class="chain">%s</div></div>' % (e(a), ar.join(b)) for a, b in akis)
     pin = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % e(c) for c in r) for r in D["pins"])
+    bts_h = """<div class="grid g2" style="margin-top:28px">
+<div class="box"><h3><span class="ic">1</span>1. araç: Pololu VNH5019</h3><ol class="steps">
+<li>Pololu'nun alt sırasındaki pinlere başlık lehimle; VIN / GND ve M1A, M1B, M2A, M2B için klemensleri lehimle.</li>
+<li>Güç: motor kesme şalterinden gelen + → VIN, − → GND.</li>
+<li>Motor: sol motor → M1A / M1B, sağ motor → M2A / M2B.</li>
+<li>Sinyal (doğrudan, dönüştürücü yok): GP2 → M1INA, GP3 → M1INB, GP4 → M1PWM, GP6 → M2INA, GP7 → M2INB, GP8 → M2PWM.</li>
+<li>Pico 3V3(OUT) (pin 36) → VDD, Pico GND → GND. EN ve CS pinleri boş kalır.</li>
+<li>Thonny'de <code>main.py</code>: <code>SURUCU = "VNH5019"</code>.</li></ol></div>
+<div class="box"><h3><span class="ic">2</span>2. araç: BTS7960 ×2</h3><ol class="steps">
+<li>Her motora bir kart: sol kart ve sağ kart. Kartları etiketle.</li>
+<li>Güç: motor kesme şalterinden sonra XT60 Y → iki kartın B+ / B− vidalı girişi.</li>
+<li>Motor: sol motor → sol kart M+ / M−, sağ motor → sağ kart M+ / M−.</li>
+<li>Her kartta R_EN ile L_EN'i kısa bir kabloyla birleştir (ikisi aynı sinyali alır).</li>
+<li>Seviye dönüştürücü 1: LV ← Pico 3V3(OUT), HV ← Pico VBUS (pin 40), GND ← GND. LV1 ← GP2, LV2 ← GP3, LV3 ← GP4; HV1 → sol RPWM, HV2 → sol LPWM, HV3 → sol EN.</li>
+<li>Seviye dönüştürücü 2: aynı besleme. LV1 ← GP6, LV2 ← GP7, LV3 ← GP8; HV1 → sağ RPWM, HV2 → sağ LPWM, HV3 → sağ EN.</li>
+<li>İki kartın VCC'si → Pico VBUS (5 V), GND → ortak GND. R_IS ve L_IS boş kalır.</li>
+<li>Thonny'de <code>main.py</code>: <code>SURUCU = "BTS7960"</code>.</li></ol></div></div>
+<p class="small" style="margin-top:10px">Yanlış SURUCU ayarında motorlar dönmez ya da hep frende kalır; kart bozulmaz. Pico'ya bağlanınca Thonny'de <code>?</code> yaz: <code>DURUM surucu=...</code> satırı hangi ayarın yüklü olduğunu söyler.</p>"""
     test = "".join("<li>%s</li>" % e(t) for t in D["tests"])
     govde = hero("Kabloları bağla, ilk testi yap", "Önce güç hattını kur, sonra sinyal kablolarını tak. En son tekerler havadayken ilk testi yap.", "3. adım")
     govde += """<section class="band" id="guc"><div class="wrap">
-<div class="sec-head"><h2>Güç hattı</h2><p class="lead"><b>Jetson için ayrı güç kaynağı gerekmez.</b> Bataryadan 5 A sigortayla DC girişine bağlanır (giriş 9–20 V; 3S batarya 10,5–12,6 V). 19 V adaptör sadece masa başında.</p></div>
+<div class="sec-head"><h2>Güç hattı</h2><p class="lead"><b>Jetson için ayrı güç kaynağı gerekmez.</b> Bataryadan 4 A sigortayla DC girişine bağlanır (giriş 9–20 V; 3S batarya 10,5–12,6 V). 19 V adaptör sadece masa başında.</p></div>
 <div class="flow">{akis}</div>
 <div class="grid g2" style="margin-top:24px">
  <div class="card">{a12}<div class="in"><h3>Kablolama animasyonu</h3><p>Bütün kablolar yerinde. Kablolar tekere ve servo koluna değmemeli.</p></div></div>
  <a class="card" href="gorseller/once_sonra.png"><img class="media" src="site/img/k_once_sonra.jpg" alt="Önce ve sonra" loading="lazy"><div class="in"><h3>Önce / sonra</h3><p>Şasinin ilk hali ve bitmiş araç.</p></div></a>
 </div></div></section>
 <section class="band white" id="pin"><div class="wrap">
-<div class="sec-head"><h2>Pico pin planı</h2><p class="lead">Kamera → USB → Jetson → USB → Pico → PWM → VNH5019 ve servo. Kod bu pinlere göre yazıldı (<a href="kod.html#pico-main-py">pico/main.py</a>).</p></div>
-<div class="scroll"><table class="tbl"><thead><tr><th>Pico pini</th><th>Bağlantı</th><th>Görev</th></tr></thead><tbody>{pin}</tbody></table></div>
+<div class="sec-head"><h2>Pico pin planı</h2><p class="lead">Kamera → USB → Jetson → USB → Pico → PWM → motor sürücü ve servo. Pinler iki araçta aynı; yalnız bağlandıkları kart farklı. Kod bu pinlere göre yazıldı (<a href="kod.html#pico-main-py">pico/main.py</a>).</p></div>
+<div class="scroll"><table class="tbl"><thead><tr><th>Pico pini</th><th>1. araç · Pololu VNH5019</th><th>2. araç · BTS7960 ×2</th><th>Görev</th></tr></thead><tbody>{pin}</tbody></table></div>
+{bts}
 </div></section>
 <section class="band" id="test"><div class="wrap">
 <div class="sec-head"><h2>İlk test</h2><p class="lead">Tekerler havadayken başla. Bir adım tutmazsa dur, sebebini bul.</p></div>
 <div class="box"><ol class="steps">{test}</ol></div>
 <p>Sonra yazılımı kur: <code>test_donanim.py</code> programı kamera, buton, LED, direksiyon ve motorları tek tek dener.</p>
 <nav class="pager"><a href="montaj.html"><small>← Önceki</small>Montaj</a><a class="next" href="yazilim.html"><small>Sıradaki →</small>Yazılımı kur</a></nav>
-</div></section>""".format(akis=akis_h, a12=anim("", "adim_12", "Kablolama animasyonu"), pin=pin, test=test)
+</div></section>""".format(akis=akis_h, a12=anim("", "adim_12", "Kablolama animasyonu"), pin=pin, test=test, bts=bts_h)
     sayfa("baglanti.html", "Kablolama ve ilk test", "Güç hattı, Pico pin planı ve ilk çalıştırma kontrol listesi.", govde, "baglanti.html")
 
 
@@ -323,6 +343,7 @@ def yazilim():
     h = markdown.markdown(md, extensions=["tables", "fenced_code"])
     h = re.sub(r"<pre><code[^>]*>(.*?)</code></pre>", lambda m: '<div class="term"><pre>%s</pre></div>' % m.group(1), h, flags=re.S)
     h = h.replace('href="pico/main.py"', 'href="kod.html#pico-main-py"')
+    h = h.replace("<table>", "<div class=\"scroll\"><table class=\"tbl\">").replace("</table>", "</table></div>")
     govde = hero("Yazılımı kur: arabayı hazır hale getir", "Jetson'a ve Pico'ya programı yükle, donanımı dene, kamerayı ayarla. Komutların yanındaki <b>Kopyala</b> düğmesine bas, terminale yapıştır.", "4. adım")
     govde += """<section class="band"><div class="wrap"><div class="md">%s</div>
 <div class="btns"><a class="btn btn-acc" href="kod.zip" download>Kodları indir (ZIP)</a><a class="btn" href="kod.html">Kodları oku</a><a class="btn" href="gorevler.html">Görevler →</a></div>
@@ -385,7 +406,7 @@ def kodlar():
     akis = [("Kamera", "640 × 480 · 30 kare/sn", "kamera.py"), ("Kuşbakışı", "yer düzlemi, 1 cm = 4 px", "kusbakisi.py"),
             ("Algılama", "şerit · ışık · geçit · tümsek · araç · park · tabela", "serit.py · nesneler.py · tabela.py"),
             ("Görev yöneticisi", "durum makinesi: hız + direksiyon", "gorev.py"), ("Pico", "USB: S hız direksiyon", "pico/main.py"),
-            ("Motor + servo", "VNH5019 · LD-1501MG", "")]
+            ("Motor + servo", "Pololu VNH5019 ya da BTS7960 · LD-1501MG", "")]
     ark = '<span class="ar">→</span>'.join('<div class="node"><b>%s</b><small>%s</small><br><code>%s</code></div>' % (e(a), e(b), e(c)) if c else
                                            '<div class="node"><b>%s</b><small>%s</small></div>' % (e(a), e(b)) for a, b, c in akis)
     fsm = ('<span>BEKLE_BUTON</span><i>→</i><span>BEKLE_ISIK</span><i>→</i><span>SERIT</span><i>⇄</i>'
@@ -570,7 +591,7 @@ def urunler():
         "motor": ("—", "pico/main.py: motor(), sur(); ters dönerse SOL_MOTOR_TERS / SAG_MOTOR_TERS"),
         "servo": ("—", "pico/main.py: servo_us(); ortası SERVO_ORTA_US"),
         "pico": ("MicroPython (.uf2), Thonny", "pico/main.py (Pico'ya main.py adıyla kaydedilir)"),
-        "vnh": ("—", "pico/main.py: GP2–GP8 pinleri, 20 kHz PWM"),
+        "vnh": ("—", "pico/main.py: SURUCU = VNH5019 / BTS7960; GP2–GP8, 20 kHz PWM"),
         "batarya": ("—", "—"),
         "ubec": ("—", "—"),
         "guvenlik": ("—", "pico/main.py: 200 ms komut gelmezse motorları durdurur"),
@@ -580,7 +601,7 @@ def urunler():
     }
     pt = "".join("<tr><td><a href='parca/%s.html' style='display:flex;gap:10px;align-items:center;font-weight:700'><img src='site/img/%s.jpg' alt='' loading='lazy' style='width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none'>%s</a></td><td>%s</td><td>%s</td><td>%s</td><td><code>%s</code></td></tr>" % (
         p["id"], p["img"], e(p["t"]), e(p["adet"]), e(p["adim"]), e(kodmap.get(p["id"], ("—", "—"))[0]), e(kodmap.get(p["id"], ("—", "—"))[1])) for p in PARCA)
-    govde = hero("Malzeme listesi", "Aracın 14 parçası, her parçada hangi yazılım ve kod çalışıyor, alınan ürünler ve fiyatlar. <b>Tek eksik: 5 A bıçak sigorta ×4.</b> Siparişler ≈106.400 TL, iadeler düşülünce ≈102.500 TL, şasi dahil ≈138.500 TL.", "Malzeme")
+    govde = hero("Malzeme listesi", "Aracın 14 parçası, her parçada hangi yazılım ve kod çalışıyor, alınan ürünler ve fiyatlar. <b>Zorunlu eksik yok.</b> 1. araçta Pololu VNH5019, 2. araçta iki BTS7960 var. Bilinen kalemler ≈104.100 TL, şasi dahil ≈140.100 TL.", "Malzeme")
     govde += """<section class="band"><div class="wrap">
 <h2>Parçalar, montaj adımı ve kodu</h2><p class="lead">Parça adına basınca nasıl takıldığını görürsün.</p>
 <div class="scroll"><table class="tbl"><thead><tr><th>Parça</th><th>Adet</th><th>Montaj</th><th>Yazılım</th><th>Kod</th></tr></thead><tbody>{pt}</tbody></table></div>
@@ -588,10 +609,10 @@ def urunler():
 <div class="scroll"><table class="tbl"><thead><tr><th>Ürün</th><th>Adet</th><th>Satıcı</th><th>Ne işe yarar</th></tr></thead><tbody>{al}</tbody></table></div>
 <div class="grid g2" style="margin-top:28px">
 <div><h3>Takımda olanlar</h3><table class="tbl"><thead><tr><th>Ürün</th><th>Adet</th><th>Not</th></tr></thead><tbody>{tk}</tbody></table></div>
-<div><h3>İade edilecekler</h3><table class="tbl"><thead><tr><th>Ürün</th><th>Adet</th><th>Neden</th></tr></thead><tbody>{ia}</tbody></table></div></div>
+<div><h3>İptal / iade edilecekler</h3><table class="tbl"><thead><tr><th>Ürün</th><th>Adet</th><th>Neden</th></tr></thead><tbody>{ia}</tbody></table></div></div>
 <div class="grid g2" style="margin-top:28px">
 <div><h3>Tahmini tutar</h3><table class="tbl"><thead><tr><th>Kalem</th><th>TL</th></tr></thead><tbody>{tu}</tbody></table>
-<p class="small" style="margin-top:8px">Jetson ve batarya fiyatları satıcı sayfalarından; diğerleri tahmini (±%10). Kargo hariç.</p></div>
+<p class="small" style="margin-top:8px">Jetson ve batarya fiyatları satıcı sayfalarından; diğerleri tahmini (±%10). "Faturadan" yazanlar toplama dahil değil. Kargo hariç.</p></div>
 <div><h3>İsteğe bağlı</h3><table class="tbl"><tbody>{ist}</tbody></table></div></div>
 <p style="margin-top:20px"><a href="belgeler/linkler.html">Ürün linkleri ve sipariş durumu →</a></p>
 <div class="btns"><a class="btn btn-acc" href="Otonom_Arac_Malzeme_Listesi.docx" download>Malzeme listesi (Word)</a><a class="btn" href="Alinan_Urunler_Son_Hali.docx" download>Alınan ürünler (Word)</a><a class="btn" href="belgeler/malzeme.html">Malzeme listesi (sayfa)</a></div>

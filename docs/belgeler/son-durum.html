@@ -7,8 +7,8 @@
 </head><body>
 <header><a href="../index.html">← Otonom Araç sitesi</a><a href="../asistan.html">Asistana sor</a></header>
 <main>
-<h1 id="son-durum-alınanlar-kablolama-montaj-10122026">Son Durum:
-Alınanlar, Kablolama, Montaj (10.12.2026)</h1>
+<h1 id="son-durum-alınanlar-kablolama-montaj-25122026">Son Durum:
+Alınanlar, Kablolama, Montaj (25.12.2026)</h1>
 <p>Takım: Rize Borsa İstanbul MTAL, Bilişim Teknolojileri. Hedef: MEB
 Robot Yarışması Otonom Araç kategorisinde birincilik, birebir aynı 2
 araç, toplam bütçe 220.000 TL.</p>
@@ -33,7 +33,7 @@ araç, toplam bütçe 220.000 TL.</p>
 <td>2</td>
 </tr>
 <tr class="odd">
-<td>WD Blue SN580 500 GB NVMe (M.2 2280)</td>
+<td>500 GB NVMe SSD, M.2 2280 (WD SN580)</td>
 <td>İşletim sistemi ve modeller; Jetson'un altına takılır</td>
 <td>2</td>
 </tr>
@@ -55,18 +55,28 @@ araç, toplam bütçe 220.000 TL.</p>
 <tr class="odd">
 <td>Pololu Dual VNH5019 (5,5–24 V, kanal başına 12 A sürekli, 3,3 V
 sinyal uyumlu)</td>
-<td>İki arka motoru sürer</td>
-<td>2</td>
+<td>1. aracın iki arka motorunu sürer</td>
+<td>1</td>
 </tr>
 <tr class="even">
+<td>BTS7960B 43 A tek kanal motor sürücü (5 V sinyal)</td>
+<td>2. araçta her motora 1 kart</td>
+<td>3 (2 + 1 yedek)</td>
+</tr>
+<tr class="odd">
 <td>Raspberry Pi Pico (pin başlıksız, kablosuz modül yok)</td>
 <td>Motor ve servo PWM sinyali, buton, LED</td>
 <td>3 (2 + 1 yedek); pin header lehimlenecek</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>ProFuse 11,1 V 3S 2200 mAh 40C Li-Po, XT60</td>
-<td>Aracın tüm enerjisi</td>
-<td>2 (2 tane daha önerilir)</td>
+<td>Yarış bataryası</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Tinylab 11,1 V 3S 4200 mAh 40C Li-Po</td>
+<td>Deneme: 2200 ile karşılaştırma</td>
+<td>2</td>
 </tr>
 <tr class="even">
 <td>Hobbywing UBEC 5A V2-Air (5,0 / 6,0 / 7,4 V seçilir)</td>
@@ -84,9 +94,20 @@ sinyal uyumlu)</td>
 <td>6 + 6</td>
 </tr>
 <tr class="odd">
-<td>5 A bıçak sigorta</td>
+<td>4 A bıçak sigorta</td>
 <td>Jetson hattı koruması</td>
-<td><strong>4 adet alınacak (tek eksik)</strong></td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Lehim seti, Tassol 63/37 1 mm lehim teli, RMA-223 flux, LiPo
+çantası</td>
+<td>Atölye ve güvenlik</td>
+<td>1'er</td>
+</tr>
+<tr class="odd">
+<td>FlySky FS-i6X + iA6B</td>
+<td>Yalnız geliştirme; yarışta araçta olmaz</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <td>XT60 1→2 Y kablo</td>
@@ -106,8 +127,8 @@ seti ×2</td>
 </tr>
 <tr class="odd">
 <td>4 kanal seviye dönüştürücü (3,3 ↔︎ 5 V)</td>
-<td>Gerekirse sinyal için</td>
-<td>5</td>
+<td>2. araçta Pico → BTS7960 sinyalleri</td>
+<td>5 (2 takılı + 3 yedek)</td>
 </tr>
 <tr class="even">
 <td>WD16H-P0 16 mm anlık buton + yeşil LED + 330 Ω</td>
@@ -124,13 +145,10 @@ seti ×2</td>
 <p>Takımda zaten var: Li-Po balanslı şarj cihazı, 128 GB microSD,
 DisplayPort kablosu/adaptör (Jetson'da HDMI yok, DisplayPort var), micro
 USB kablo ×3, 1×40 pin header ×3, jumper kablolar, LED'ler.</p>
-<p>İade edilecekler: MG995 servo ×4 (şasinin LD-1501MG servosu
-kullanılacak), 12 V 107 RPM motor ×4 (yavaş), TB6612FNG ×4 (akımı
-yetersiz, VNH5019 alındı).</p>
-<p>Maliyet: siparişler ≈106.400 TL, iadeler düşülünce ≈102.500 TL, şasi
-dahil ≈138.500 TL. Bütçe 220.000 TL.</p>
-<p>Tahmini tutar dökümü (Jetson ve batarya fiyatları satıcı
-sayfalarından, diğerleri tahmini ±%10, kargo hariç):</p>
+<p>İptal / iade: MG995 servo ×4, 12 V 107 RPM motor ×6, TB6612FNG ×4, 65
+× 27 tekerlek ×2, polarize film.</p>
+<p>Tahmini tutar ("faturadan" yazanlar toplama dahil değil, kargo
+hariç):</p>
 <table>
 <thead>
 <tr class="header">
@@ -144,20 +162,28 @@ sayfalarından, diğerleri tahmini ±%10, kargo hariç):</p>
 <td>62.275</td>
 </tr>
 <tr class="even">
-<td>Pololu Dual VNH5019 ×2 (≈6.628 TL/adet)</td>
-<td>≈13.256</td>
-</tr>
-<tr class="odd">
 <td>Arducam ×2</td>
 <td>≈8.180</td>
 </tr>
+<tr class="odd">
+<td>Pololu Dual VNH5019 ×1</td>
+<td>≈6.628</td>
+</tr>
 <tr class="even">
+<td>BTS7960B ×3</td>
+<td>faturadan</td>
+</tr>
+<tr class="odd">
 <td>WD SN580 SSD ×2</td>
 <td>≈5.000</td>
 </tr>
+<tr class="even">
+<td>ProFuse 2200 mAh ×3 (2.448 TL/adet)</td>
+<td>7.344</td>
+</tr>
 <tr class="odd">
-<td>ProFuse batarya ×2 (2.448 TL/adet)</td>
-<td>4.896</td>
+<td>Tinylab 4200 mAh ×2 (2.910 TL/adet)</td>
+<td>5.820</td>
 </tr>
 <tr class="even">
 <td>JGB37-520 motor ×6</td>
@@ -165,7 +191,7 @@ sayfalarından, diğerleri tahmini ±%10, kargo hariç):</p>
 </tr>
 <tr class="odd">
 <td>Pico ×3 ve küçük parçalar (kablo, konnektör, şalter, sigorta,
-vida)</td>
+vida…)</td>
 <td>≈4.750</td>
 </tr>
 <tr class="even">
@@ -173,32 +199,26 @@ vida)</td>
 <td>≈1.600</td>
 </tr>
 <tr class="odd">
-<td>İade edilecekler (MG995, 107 RPM motor, TB6612)</td>
-<td>≈3.950</td>
+<td>Lehim seti, tel, flux, LiPo çantası, 4 A sigorta, FlySky</td>
+<td>faturadan</td>
 </tr>
 <tr class="even">
-<td>Siparişlerin toplamı</td>
-<td>≈106.400</td>
+<td>Bilinen kalemlerin toplamı</td>
+<td>≈104.100</td>
 </tr>
 <tr class="odd">
-<td>İadeler düşülünce</td>
-<td>≈102.500</td>
-</tr>
-<tr class="even">
-<td>Şasi (36.000 TL) dahil genel toplam</td>
-<td>≈138.500</td>
+<td>Şasi (36.000 TL) dahil</td>
+<td>≈140.100</td>
 </tr>
 </tbody>
 </table>
-<p>Zorunlu eksik: 5 A bıçak sigorta ×4. Önerilen (isteğe bağlı): ProFuse
-2200 mAh ×2 (toplam 4 olur), Arducam ×1 yedek, Li-Po güvenlik (şarj)
-çantası, şasi ölçülünce aynı tip yedek teker seti, LD-1501MG yedek servo
-(Hiwonder'a sorulacak). Okulda kontrol edilecek: havya + lehim,
-multimetre, 330 Ω direnç, cırt cırt bant, kablo bağı, 3B yazıcı.</p>
+<p>Zorunlu eksik yok. Önerilen: Arducam ×1 yedek. Kontrol: JGB37'lerin
+12 V 320 RPM olduğu; M3 aralayıcıların Jetson deliklerine uyduğu
+(uymazsa M2.5).</p>
 <h2 id="2-jetsonun-gücü">2. Jetson'un gücü</h2>
 <p>Jetson için ayrı güç kaynağı gerekmez. Bataryadan doğrudan
 beslenir:</p>
-<p>batarya → 15 A sigorta → ana şalter (KCD1) → XT60 Y → <strong>5 A
+<p>batarya → 15 A sigorta → ana şalter (KCD1) → XT60 Y → <strong>4 A
 sigorta</strong> → 5,5 × 2,5 mm DC jak (iç uç +) → Jetson</p>
 <ul>
 <li>Jetson taşıyıcı kartının DC girişi 9–20 V kabul eder (en fazla 4,2
@@ -212,125 +232,188 @@ A). 3S batarya 10,5–12,6 V verir; doğrudan uygundur.</li>
 <ul>
 <li>Ana hat: batarya (3S, 11,1 V) → 15 A sigorta → ana şalter KCD1 →
 XT60 Y (3 kola ayrılır).</li>
-<li>Motor kolu: motor kesme şalteri KCD1 → VNH5019 VIN/GND → sol motor
-M1A/M1B, sağ motor M2A/M2B.</li>
-<li>Jetson kolu: 5 A sigorta → DC jak (5,5 × 2,5, iç uç +) → Jetson
+<li>Motor kolu: motor kesme şalteri KCD1 → motor sürücü (Pololu VIN/GND
+· BTS7960 B+/B−) → sol motor M1A/M1B, sağ motor M2A/M2B.</li>
+<li>Jetson kolu: 4 A sigorta → DC jak (5,5 × 2,5, iç uç +) → Jetson
 (9–20 V).</li>
 <li>Servo kolu: UBEC (6,0 V) → LD-1501MG servo.</li>
 <li>Bütün GND'ler ortak. Motor kesme şalteri yalnızca motorları
 durdurur, Jetson açık kalır.</li>
 <li>Kırmızı kablo = +, siyah kablo = −.</li>
 </ul>
-<h2 id="4-sinyal-yolu-ve-pico-pin-planı-öneri">4. Sinyal yolu ve Pico
-pin planı (öneri)</h2>
-<p>Kamera →USB→ Jetson →USB→ Pico →PWM→ VNH5019 + servo</p>
+<h2 id="4-sinyal-yolu-ve-pico-pin-planı">4. Sinyal yolu ve Pico pin
+planı</h2>
+<p>Kamera →USB→ Jetson →USB→ Pico →PWM→ motor sürücü + servo. Pinler iki
+araçta aynı.</p>
 <table>
 <thead>
 <tr class="header">
 <th>Pico pini</th>
-<th>Bağlantı</th>
+<th>1. araç · Pololu VNH5019</th>
+<th>2. araç · BTS7960 ×2</th>
 <th>Görev</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>GP2, GP3</td>
-<td>VNH5019 M1INA, M1INB</td>
-<td>Sol motor yönü</td>
+<td>GP2</td>
+<td>M1INA</td>
+<td>Sol kart RPWM</td>
+<td>Sol motor</td>
 </tr>
 <tr class="even">
-<td>GP4</td>
-<td>M1PWM</td>
-<td>Sol motor hızı</td>
+<td>GP3</td>
+<td>M1INB</td>
+<td>Sol kart LPWM</td>
+<td>Sol motor</td>
 </tr>
 <tr class="odd">
-<td>GP6, GP7</td>
-<td>M2INA, M2INB</td>
-<td>Sağ motor yönü</td>
+<td>GP4</td>
+<td>M1PWM</td>
+<td>Sol kart R_EN + L_EN (birleşik)</td>
+<td>Sol motor</td>
+</tr>
+<tr class="even">
+<td>GP6</td>
+<td>M2INA</td>
+<td>Sağ kart RPWM</td>
+<td>Sağ motor</td>
+</tr>
+<tr class="odd">
+<td>GP7</td>
+<td>M2INB</td>
+<td>Sağ kart LPWM</td>
+<td>Sağ motor</td>
 </tr>
 <tr class="even">
 <td>GP8</td>
 <td>M2PWM</td>
-<td>Sağ motor hızı</td>
+<td>Sağ kart R_EN + L_EN (birleşik)</td>
+<td>Sağ motor</td>
 </tr>
 <tr class="odd">
 <td>GP15</td>
-<td>Servo sinyal</td>
-<td>Direksiyon, 50 Hz</td>
+<td>Servo sinyal (turuncu/sarı)</td>
+<td>Servo sinyal (turuncu/sarı)</td>
+<td>Direksiyon · 50 Hz</td>
 </tr>
 <tr class="even">
 <td>GP16</td>
+<td>Başlat butonu → GND</td>
 <td>Başlat butonu → GND</td>
 <td>İç pull-up açık</td>
 </tr>
 <tr class="odd">
 <td>GP17</td>
 <td>330 Ω → LED → GND</td>
+<td>330 Ω → LED → GND</td>
 <td>Hazır ışığı</td>
 </tr>
 <tr class="even">
-<td>3V3(OUT)</td>
-<td>VNH5019 VDD</td>
-<td>Mantık beslemesi</td>
+<td>3V3(OUT) · pin 36</td>
+<td>Pololu VDD</td>
+<td>Seviye dönüştürücü LV</td>
+<td>3,3 V mantık</td>
 </tr>
 <tr class="odd">
+<td>VBUS · pin 40</td>
+<td>—</td>
+<td>Seviye dönüştürücü HV + iki kartın VCC'si</td>
+<td>5 V (USB'den)</td>
+</tr>
+<tr class="even">
 <td>GND</td>
+<td>Pololu GND</td>
+<td>Dönüştürücü GND + kartların GND'si</td>
 <td>Ortak GND</td>
-<td>Bütün toprak hatları</td>
+</tr>
+<tr class="odd">
+<td>main.py</td>
+<td>SURUCU = "VNH5019"</td>
+<td>SURUCU = "BTS7960"</td>
+<td>Thonny'de ayarla</td>
 </tr>
 </tbody>
 </table>
-<p>Kod (kod/pico/main.py) bu pin numaralarına göre yazıldı. Pico'ya pin
-başlıkları lehimlenir. Pico, Jetson'dan USB ile komut alır ve PWM'e
-çevirir. Jetson'dan 200 ms komut gelmezse Pico motorları durdurmalı.</p>
+<ol start="2" type="1">
+<li>araçta 6 motor sinyali 2 seviye dönüştürücüden geçer (LV ← 3V3, HV ←
+VBUS). Kartların R_EN ve L_EN'i birleştirilir; R_IS / L_IS boş.
+Jetson'dan 200 ms komut gelmezse Pico motorları durdurur.</li>
+</ol>
 <h2 id="5-montaj-adımları-12-adım">5. Montaj adımları (12 adım)</h2>
 <ol type="1">
-<li>Şasiyi aç, say, ölç: parçaları listeyle karşılaştır; teker dış
-yüzleri arası genişliği ölç; uzunluk ve yüksekliği not al. Genişlik 20
-cm'yi aşıyorsa montaja geçmeden çözüm bul.</li>
-<li>Arka motorları değiştir: enkoderli orijinal motorları sök, JGB37-520
-enkodersiz motorları aynı yuvaya tak, tekerleri D mile oturt, kabloları
-SOL/SAĞ diye etiketle. Kural: kameradan başka sensör yok.</li>
-<li>Bataryayı yerleştir: alt kata, ortaya; cırt cırt bantla; XT60 ucu
-kolay sökülecek yöne. Montaj boyunca batarya takılı olmasın.</li>
-<li>Motor sürücüyü bağla: VNH5019'u motorlara yakın sabitle; sol motor
-M1A/M1B, sağ motor M2A/M2B; VIN/GND motor kesme şalterinden. Motor ters
-dönerse iki ucunu değiştir ya da yazılımda düzelt.</li>
-<li>Güç dağıtımını kur: batarya → 15 A sigorta → ana şalter; XT60 Y ile
-üç kola ayır; Jetson koluna 5 A sigorta; UBEC'i 6,0 V'a ayarla. GND'ler
-ortak.</li>
-<li>Üst katı kapat: kabloları deliklerden geçir, üst plakayı ara
-direklere vidala, kabloları topla. Kablolar tekere ve servo koluna
-değmemeli.</li>
-<li>Jetson'u hazırla: Wi-Fi/BT kartını M.2 Key E yuvasından sök; SSD'yi
-M.2 Key M (2280) yuvasına tak; JetPack'i SSD'ye kur.</li>
-<li>Jetson'u yerleştir: üst kata, ortaya; fanın üstü açık; Jetson
-kolundaki DC jakı tak; masa başında 19 V adaptör. Takmadan önce DC jakın
-iç ucunun + olduğunu ölç.</li>
-<li>Pico ve seviye dönüştürücü: pin başlıklarını lehimle; Pico'yu USB
-ile Jetson'a bağla; sinyal kablolarını pin planına göre tak; seviye
-dönüştürücü yalnızca gerekirse.</li>
-<li>Kamera ve QR kod: kamerayı 3B baskı direğe öne bakacak şekilde tak;
-USB ile Jetson'a bağla; QR kodu sabit gövdede görünür yere
-yapıştır.</li>
-<li>Şalterler, buton, LED: iki şalteri kontrol paneline tak; başlat
-butonu GP16 ↔︎ GND; LED GP17 → 330 Ω → LED → GND. Buton kolay ulaşılır
-yerde olmalı.</li>
-<li>Kablolama ve son kontrol: kabloları topla, her bağlantıyı tek tek
-kontrol et, aracı 20 × 30 × 25 cm kutuya göre ölç. İkinci aracı aynı
-adımlarla kur.</li>
+<li>Şasiyi aç, say, ölç: Parçaları listeyle karşılaştır. Teker dış
+yüzleri arası genişliği ölç. Uzunluğu ve yüksekliği not al. Vidaları
+ayrı kutuya koy. Genişlik 20 cm'yi aşıyorsa montaja geçmeden çözüm
+bul.</li>
+<li>Arka motorları değiştir: Enkoderli orijinal motorları sök. JGB37-520
+enkodersiz motorları aynı yuvaya tak. Tekerleri D mile oturt, vidayı
+sık. Kabloları SOL / SAĞ diye etiketle. Kural: kameradan başka sensör
+yok. Enkoderli motor kullanılamaz.</li>
+<li>Bataryayı yerleştir: Bataryayı alt kata, ortaya koy. Cırt cırt
+bantla sabitle. XT60 ucu kolay sökülecek yöne baksın. Montaj boyunca
+batarya takılı olmasın.</li>
+<li>Motor sürücüyü bağla: 1. araç (Pololu Dual VNH5019): kartı alt kata,
+motorlara yakın sabitle. Sol motor → M1A / M1B, sağ motor → M2A / M2B.
+VIN / GND ← motor kesme şalteri. 2. araç (BTS7960 ×2): her motora bir
+kart. Sol motor → sol kartın M+ / M−, sağ motor → sağ kartın M+ / M−.
+BTS7960 gücü: motor kesme şalterinden gelen hattı XT60 Y ile ikiye böl →
+iki kartın B+ / B− vidalı girişi. BTS7960 kartları büyük (≈5 × 5 cm,
+soğutuculu): ikisini yan yana, soğutucuları açıkta kalacak şekilde
+vidala. Kırmızı = +, siyah = −. B+ / B−'yi ters bağlamak kartı yakar;
+bataryayı takmadan önce multimetreyle kontrol et.</li>
+<li>Güç dağıtımını kur: Batarya → 15 A sigorta → ana şalter (KCD1). XT60
+Y ile üç kola ayır: motor, Jetson, servo. Motor kolu: motor kesme
+şalteri (KCD1) → motor sürücü. Jetson kolu: 4 A sigorta → 5,5 × 2,5 DC
+jak (iç uç +). Servo kolu: UBEC, çıkışı 6,0 V'a ayarlı. Bütün GND'ler
+ortak. Jetson koluna 4 A sigorta (5 A değil).</li>
+<li>Üst katı kapat: Kabloları üst kattaki deliklerden geçir. Üst plakayı
+ara direklere vidala. Kabloları kablo bağıyla topla. Kablolar tekere ve
+servo koluna değmemeli.</li>
+<li>Jetson'u hazırla: Wi-Fi / BT kartını M.2 E yuvasından sök. SSD'yi
+M.2 M (2280) yuvasına tak. JetPack'i SSD'ye kur. Kural: Wi-Fi ve
+Bluetooth kapalı olmalı. Kartı sökmek en güvenli yol.</li>
+<li>Jetson'u yerleştir: Jetson'u üst kata, ortaya koy. Fanın üstü açık
+kalsın. Jetson kolundaki DC jakı tak. Masa başında kutudaki 19 V
+adaptörü kullan (batarya kolunu çıkar). Takmadan önce multimetreyle ölç:
+DC jakın iç ucu +.</li>
+<li>Pico ve seviye dönüştürücü: Pico'ya iki sıra pin başlığını lehimle
+(uzun uç aşağı, breadboard'a takılı lehimlersen düz olur). Pico'yu micro
+USB ile Jetson'a bağla. Pico'nun gücü bu kablodan gelir. 1. araç
+(Pololu): sinyalleri doğrudan bağla. Seviye dönüştürücü yok. Pico
+3V3(OUT) → Pololu VDD. 2. araç (BTS7960): 6 sinyal 2 seviye
+dönüştürücüden geçer. LV ← Pico 3V3(OUT), HV ← Pico VBUS (5 V), GND
+ortak. Pin planı Kablolama sayfasında. Thonny'de main.py içindeki SURUCU
+satırını araca göre ayarla. VBUS (pin 40) 5 V'tur; Pico'nun GP pinlerine
+asla 5 V verme.</li>
+<li>Kamera ve QR kod: Kamerayı 3B baskı direğe, öne bakacak şekilde tak.
+USB kablosunu Jetson'a bağla. QR kodu gövdede görünür yere yapıştır.
+Kamera açısını test sırasında ayarla.</li>
+<li>Şalterler, buton, LED: İki şalteri kontrol paneline tak. Başlat
+butonu: GP16 ↔︎ GND. LED: GP17 → 330 Ω → LED → GND. Başlat butonu 50
+puan. Kolay ulaşılan yerde olmalı.</li>
+<li>Kablolama ve son kontrol: Kabloları kablo bağıyla topla. Her
+bağlantıyı tek tek kontrol et. Aracı 20 × 30 × 25 cm kutuya göre ölç.
+İkinci aracı aynı adımlarla kur. İki araç birebir aynı olmalı.</li>
 </ol>
 <h2 id="6-i̇lk-test-sırası">6. İlk test sırası</h2>
 <ol type="1">
-<li>Batarya takılı değilken multimetreyle + ile − arasında kısa devre
-var mı bak.</li>
-<li>İki şalter kapalıyken bataryayı tak.</li>
-<li>Ana şalteri aç; UBEC çıkışı 6,0 V mu ölç.</li>
-<li>Jetson açılıyor mu, fan dönüyor mu bak.</li>
-<li>Tekerler havadayken motor kesme şalterini aç, motorları dene.</li>
-<li>Servo orta konumda tekerler düz duruyor mu bak.</li>
-<li>Buton ve LED'i dene. Batarya 10,5 V'a (hücre başına 3,5 V) inince
-şarja al. Hepsi tamamsa yerel pistte ilk sürüş.</li>
+<li>Batarya takılı değilken multimetreyle (bip modu) + ile − arasında
+kısa devre var mı bak. Bip ötüyorsa dur.</li>
+<li>İki şalter kapalıyken bataryayı tak. Batarya voltajını ölç:
+11,1–12,6 V.</li>
+<li>Ana şalteri aç. UBEC çıkışı 6,0 V mu ölç. DC jakın iç ucu + mı
+ölç.</li>
+<li>Jetson açılıyor mu? Fan dönüyor mu?</li>
+<li>Pico'yu Jetson'a tak. Thonny ya da test_donanim.py ile '?' gönder:
+DURUM satırında doğru sürücü adı (VNH5019 / BTS7960) görünmeli.</li>
+<li>Tekerler havadayken motor kesme şalterini aç, test_donanim.py ile
+motorları dene. Ters dönen varsa SOL_MOTOR_TERS / SAG_MOTOR_TERS =
+True.</li>
+<li>Servo orta konumda tekerler düz duruyor mu? Değilse SERVO_ORTA_US
+ayarla.</li>
+<li>Buton ve LED'i dene. Batarya 10,5 V'a inince şarja al.</li>
+<li>Hepsi tamamsa yerel pistte ilk sürüş.</li>
 </ol>
 <h2 id="7-ölçü-durumu-şasi-fotoğrafından-tahmin">7. Ölçü durumu (şasi
 fotoğrafından tahmin)</h2>
@@ -376,11 +459,13 @@ teker veya kısa kaplin, 3) 3B baskı yeni motor braketi.</p>
 <h2 id="8-sıradaki-işler">8. Sıradaki işler</h2>
 <ol type="1">
 <li>Şasi gelince genişliği ölç.</li>
-<li>5 A bıçak sigorta ×4 al.</li>
+<li>MG995, 107 RPM motor, TB6612 ve 65 × 27 tekerleği iptal / iade
+et.</li>
 <li>Kamera direği ve kontrol panelini 3B yazıcıda bas.</li>
-<li>MG995, 107 RPM motor ve TB6612'yi iade et.</li>
-<li>Hiwonder'a LD-1501MG yedeğini sor; ölçünce yedek teker al.</li>
-<li>JetPack'i kur, kamerayı test et.</li>
+<li>JetPack'i kur, Pico'lara main.py yükle (1. araç VNH5019, 2. araç
+BTS7960).</li>
+<li>Bataryaları karşılaştır: sığma, ağırlık, tur süresi, bir şarjla
+sürüş süresi.</li>
 <li>Yerel test pisti kur, sürüş denemesi yap.</li>
 </ol>
 <h2 id="9-yazılım-kurulum-notları">9. Yazılım kurulum notları</h2>
@@ -426,13 +511,13 @@ bilgisayarı. 67 TOPS yapay zekâ gücü, 8 GB bellek.</li>
 modülün altındaysa önce modülü çıkar). 2) SSD'yi M.2 Key M (2280)
 yuvasına tak. 3) Üst kata, ortaya M3 aralayıcılarla vidala; fanın üstü
 açık kalsın. 4) Jetson kolundaki DC jakı tak.</li>
-<li>Bağlantı: Güç: 5 A sigorta → DC jak 5,5 × 2,5 (iç uç +) → giriş 9–20
+<li>Bağlantı: Güç: 4 A sigorta → DC jak 5,5 × 2,5 (iç uç +) → giriş 9–20
 V. Kamera ve Pico USB ile bağlanır.</li>
 <li>Dikkat: DC jakı takmadan önce multimetreyle ölç: iç uç + olmalı.
 Ekran için DisplayPort kullan (HDMI yok).</li>
 </ul>
-<h3 id="3-wd-blue-sn580-500-gb-ssd-adım-7-2-adet">3. WD Blue SN580 500
-GB SSD (Adım 7, 2 adet)</h3>
+<h3 id="3-500-gb-nvme-ssd-wd-sn580-adım-7-2-adet">3. 500 GB NVMe SSD (WD
+SN580) (Adım 7, 2 adet)</h3>
 <ul>
 <li>Nedir: NVMe M.2 2280 hızlı depolama.</li>
 <li>Ne işe yarar: İşletim sistemi (JetPack), yazılım ve yapay zekâ
@@ -499,42 +584,58 @@ seviyesi.</li>
 servoya PWM sinyali üretir, butonu okur, LED'i yakar.</li>
 <li>Nasıl takılır: 1) Pin başlıklarını lehimle. 2) Üst kata aralayıcıyla
 ya da çift taraflı bantla sabitle. 3) Micro USB kablosuyla Jetson'a
-bağla. 4) Sinyal kablolarını pin planına göre tak.</li>
+bağla. 4) Sinyal kablolarını pin planına göre tak; main.py içindeki
+SURUCU satırını araca göre ayarla.</li>
 <li>Bağlantı: GP2 · GP3 · GP4 → sol motor; GP6 · GP7 · GP8 → sağ motor;
-GP15 → servo; GP16 → buton; GP17 → LED; 3V3(OUT) → VNH5019 VDD; GND
-ortak.</li>
+GP15 → servo; GP16 → buton; GP17 → LED; 3V3(OUT) → Pololu VDD ya da
+seviye dönüştürücü LV; VBUS → seviye dönüştürücü HV (yalnız BTS7960'lı
+araç); GND ortak.</li>
 <li>Dikkat: Jetson'dan 200 ms komut gelmezse Pico motorları durdurmalı
 (yazılımda).</li>
 </ul>
-<h3 id="8-pololu-dual-vnh5019-adım-4-2-adet">8. Pololu Dual VNH5019
-(Adım 4, 2 adet)</h3>
+<h3
+id="8-motor-sürücü-pololu-vnh5019--bts7960-adım-4-ve-9-pololu-1-1-araç--bts7960-3-2-araç-2--1-yedek">8.
+Motor sürücü: Pololu VNH5019 / BTS7960 (Adım 4 ve 9, Pololu ×1 (1. araç)
+· BTS7960 ×3 (2. araç 2 + 1 yedek))</h3>
 <ul>
-<li>Nedir: Çift kanallı motor sürücü: kanal başına 12 A sürekli, besleme
-5,5–24 V.</li>
-<li>Ne işe yarar: Pico'nun zayıf sinyalini motorların çektiği yüksek
-akıma çevirir. Hızı ve yönü ayarlar.</li>
-<li>Nasıl takılır: 1) Alt kata, motorlara yakın sabitle. 2) Sol motoru
-M1A / M1B'ye, sağ motoru M2A / M2B'ye bağla. 3) VIN / GND'yi motor kesme
-şalterinden gelen kola bağla. 4) Sinyal pinlerini Pico'ya pin planına
-göre bağla.</li>
-<li>Bağlantı: Güç: motor kesme şalteri → VIN / GND. Sinyal: Pico (INA,
-INB, PWM). VDD ← Pico 3V3.</li>
+<li>Nedir: Pico'nun zayıf sinyalini motorların çektiği yüksek akıma
+çeviren kart. 1. araçta Pololu Dual VNH5019 (tek kartta 2 motor, kanal
+başına 12 A). 2. araçta iki BTS7960 (her kart 1 motor, 43 A).</li>
+<li>Ne işe yarar: Arka iki motorun hızını ve yönünü ayarlar. Kod iki
+kartı da sürer: main.py'de SURUCU = "VNH5019" ya da "BTS7960".</li>
+<li>Nasıl takılır: 1) Pololu (1. araç): alt kata, motorlara yakın
+sabitle. Sol motor → M1A / M1B, sağ motor → M2A / M2B. VIN / GND ← motor
+kesme şalteri. 2) Pololu sinyal: GP2 → M1INA, GP3 → M1INB, GP4 → M1PWM,
+GP6 → M2INA, GP7 → M2INB, GP8 → M2PWM, Pico 3V3 → VDD, GND → GND. Seviye
+dönüştürücü yok. 3) BTS7960 (2. araç): iki kartı yan yana vidala. Motor
+kesme şalterinden gelen hattı XT60 Y ile böl → iki kartın B+ / B−. Motor
+→ M+ / M−. 4) BTS7960 sinyal (seviye dönüştürücüden): GP2 → sol RPWM,
+GP3 → sol LPWM, GP4 → sol R_EN + L_EN; GP6 / GP7 / GP8 → sağ kart
+aynısı. VCC ← Pico VBUS (5 V), GND ortak. R_IS, L_IS boş.</li>
+<li>Bağlantı: Güç: motor kesme şalteri → sürücü (Pololu VIN / GND ·
+BTS7960 B+ / B−). Sinyal: Pico GP2–GP8. Pololu doğrudan 3,3 V; BTS7960
+seviye dönüştürücüden 5 V.</li>
 <li>Dikkat: Motor kesme şalteri yalnızca motorları durdurur; Jetson açık
-kalır.</li>
+kalır. Pico'ya yüklenen main.py'deki SURUCU, araçtaki karta uymazsa
+motorlar dönmez.</li>
 </ul>
-<h3 id="9-profuse-3s-li-po-batarya-adım-3-2-adet-2-daha-önerilir">9.
-ProFuse 3S Li-Po batarya (Adım 3, 2 adet (2 daha önerilir))</h3>
+<h3
+id="9-3s-li-po-batarya-2200--4200-mah-adım-3-2200-mah-3--tinylab-4200-mah-2-deneme">9.
+3S Li-Po batarya (2200 / 4200 mAh) (Adım 3, 2200 mAh ×3 · Tinylab 4200
+mAh ×2 (deneme))</h3>
 <ul>
-<li>Nedir: 3 hücreli Li-Po: 11,1 V (dolu 12,6 V), 2200 mAh, 40C, XT60
-fiş.</li>
+<li>Nedir: 3 hücreli Li-Po: 11,1 V (dolu 12,6 V). ProFuse 2200 mAh 40C
+(≈190 g, XT60) yarış için. Tinylab 4200 mAh 40C (daha ağır) deneme
+için.</li>
 <li>Ne işe yarar: Aracın bütün enerjisi: motorlar, Jetson ve servo (UBEC
-üzerinden).</li>
-<li>Nasıl takılır: 1) Alt kata, ortaya koy. 2) Cırt cırt bantla sabitle.
-3) XT60 ucu kolay sökülecek yöne baksın. 4) Montaj bitene kadar fişi
-takma.</li>
+üzerinden). İki tipi pistte karşılaştır: sığma, ağırlık, hız, süre.</li>
+<li>Nasıl takılır: 1) Alt kata, ortaya koy; cırt cırt bantla sabitle. 2)
+XT60 ucu kolay sökülecek yöne baksın. 3) Tinylab'ın fişi XT60 değilse
+XT60 erkek lehimle (52'li setten), kırmızı = +. 4) Montaj bitene kadar
+fişi takma.</li>
 <li>Bağlantı: XT60 → 15 A sigorta → ana şalter → XT60 Y.</li>
 <li>Dikkat: Hücre başına 3,5 V'a (toplam 10,5 V) inince şarja al.
-Balanslı şarj cihazıyla, güvenlik çantasında şarj et.</li>
+Balanslı şarj cihazıyla, LiPo çantasında şarj et ve sakla.</li>
 </ul>
 <h3 id="10-hobbywing-ubec-5a-adım-5-2-adet">10. Hobbywing UBEC 5A (Adım
 5, 2 adet)</h3>
@@ -554,18 +655,20 @@ olmalı.</li>
 id="11-şalter-ve-sigorta-adım-5-ve-11-araç-başına-2-şalter--sigortalar">11.
 Şalter ve sigorta (Adım 5 ve 11, Araç başına 2 şalter + sigortalar)</h3>
 <ul>
-<li>Nedir: İki KCD1 şalter ve bıçak sigorta yuvası: 15 A ana sigorta, 5
+<li>Nedir: İki KCD1 şalter ve bıçak sigorta yuvası: 15 A ana sigorta, 4
 A Jetson sigortası.</li>
 <li>Ne işe yarar: Sigorta kısa devrede hattı keser, yangını önler. Ana
 şalter aracı açıp kapatır; motor kesme şalteri yalnızca motorları
 durdurur.</li>
 <li>Nasıl takılır: 1) 15 A sigortayı bataryadan hemen sonra ana hatta
 bağla. 2) Ana şalteri sigortadan sonra bağla. 3) Motor kesme şalterini
-motor kolunda, VNH5019'dan önce bağla. 4) Jetson koluna 5 A sigorta koy.
-5) İki şalteri kolay ulaşılan kontrol paneline tak.</li>
+motor kolunda, motor sürücüden önce bağla. 4) Jetson koluna 4 A sigorta
+koy. 5) İki şalteri kolay ulaşılan kontrol paneline tak.</li>
 <li>Bağlantı: Batarya → 15 A sigorta → ana şalter → XT60 Y → motor kesme
-→ VNH5019; ayrıca 5 A sigorta → Jetson.</li>
-<li>Dikkat: 5 A sigorta ×4 henüz alınmadı (tek eksik).</li>
+→ motor sürücü; ayrıca 4 A sigorta → Jetson.</li>
+<li>Dikkat: KCD1 şalter yüksek akımda ısınabilir; motor kolunda ısınırsa
+daha güçlü bir şalterle değiştir. Sigorta yanarsa önce kısa devreyi
+bul.</li>
 </ul>
 <h3 id="12-başlat-butonu-ve-led-adım-11-4-buton">12. Başlat butonu ve
 LED (Adım 11, 4 buton)</h3>
@@ -581,19 +684,22 @@ GP16 ↔︎ GND (Pico iç pull-up açık). 3) LED: GP17 → 330 Ω → LED uzun 
 bağlanır.</li>
 <li>Dikkat: Buton kolay ulaşılan yerde olmalı.</li>
 </ul>
-<h3 id="13-seviye-dönüştürücü-adım-9-5-adet--2-takılı--3-yedek">13.
-Seviye dönüştürücü (Adım 9, 5 adet · 2 takılı + 3 yedek)</h3>
+<h3
+id="13-seviye-dönüştürücü-adım-9-5-adet--2-araçta-2-takılı--3-yedek">13.
+Seviye dönüştürücü (Adım 9, 5 adet · 2. araçta 2 takılı + 3 yedek)</h3>
 <ul>
 <li>Nedir: 4 kanallı, çift yönlü dönüştürücü: 3,3 V ↔︎ 5 V.</li>
-<li>Ne işe yarar: Pico 3,3 V ile çalışır. 5 V isteyen bir sinyal olursa
-güvenle çevirir, Pico pinlerini korur.</li>
-<li>Nasıl takılır: 1) Pin başlıklarını lehimle. 2) LV → 3,3 V, HV → 5 V,
-GND → ortak GND. 3) Pico pinini LV tarafına, 5 V cihazı HV tarafına
-bağla.</li>
-<li>Bağlantı: Yalnızca 5 V sinyal isteyen bir cihaz varsa, Pico ile o
-cihaz arasına.</li>
-<li>Dikkat: VNH5019 3,3 V sinyalle doğrudan çalışır; dönüştürücü
-yalnızca gerekirse.</li>
+<li>Ne işe yarar: Pico 3,3 V ile çalışır. BTS7960 kartı 5 V sinyal
+ister. Dönüştürücü 6 sinyali 5 V'a çevirir, Pico'yu korur.</li>
+<li>Nasıl takılır: 1) Pin başlıklarını lehimle. 2) LV ← Pico 3V3(OUT),
+HV ← Pico VBUS (5 V), iki taraftaki GND ← ortak GND. 3) 1. dönüştürücü:
+LV1–LV3 ← GP2, GP3, GP4; HV1–HV3 → sol kart RPWM, LPWM, EN. 4) 2.
+dönüştürücü: LV1–LV3 ← GP6, GP7, GP8; HV1–HV3 → sağ kart RPWM, LPWM,
+EN.</li>
+<li>Bağlantı: Yalnız BTS7960'lı araçta: Pico (LV tarafı) ↔︎ BTS7960 (HV
+tarafı).</li>
+<li>Dikkat: Pololu'lu araçta gerekmez; Pololu 3,3 V sinyalle doğrudan
+çalışır.</li>
 </ul>
 <h3
 id="14-kablolar-adım-5-ve-12-6-y-kablo--16-awg-kırmızı-4-siyah-2">14.

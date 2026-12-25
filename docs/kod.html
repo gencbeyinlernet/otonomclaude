@@ -102,12 +102,12 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 .hl .il { color: #A5D6FF } /* Literal.Number.Integer.Long */.hl{background:transparent}.hl pre{margin:0}</style>
 <section class="band"><div class="wrap">
 <div class="sec-head"><h2>Araba nasıl düşünüyor?</h2><p class="lead">Her karede (saniyede 30 kez) aynı sıra çalışır:</p></div>
-<div class="arch"><div class="node"><b>Kamera</b><small>640 × 480 · 30 kare/sn</small><br><code>kamera.py</code></div><span class="ar">→</span><div class="node"><b>Kuşbakışı</b><small>yer düzlemi, 1 cm = 4 px</small><br><code>kusbakisi.py</code></div><span class="ar">→</span><div class="node"><b>Algılama</b><small>şerit · ışık · geçit · tümsek · araç · park · tabela</small><br><code>serit.py · nesneler.py · tabela.py</code></div><span class="ar">→</span><div class="node"><b>Görev yöneticisi</b><small>durum makinesi: hız + direksiyon</small><br><code>gorev.py</code></div><span class="ar">→</span><div class="node"><b>Pico</b><small>USB: S hız direksiyon</small><br><code>pico/main.py</code></div><span class="ar">→</span><div class="node"><b>Motor + servo</b><small>VNH5019 · LD-1501MG</small></div></div>
+<div class="arch"><div class="node"><b>Kamera</b><small>640 × 480 · 30 kare/sn</small><br><code>kamera.py</code></div><span class="ar">→</span><div class="node"><b>Kuşbakışı</b><small>yer düzlemi, 1 cm = 4 px</small><br><code>kusbakisi.py</code></div><span class="ar">→</span><div class="node"><b>Algılama</b><small>şerit · ışık · geçit · tümsek · araç · park · tabela</small><br><code>serit.py · nesneler.py · tabela.py</code></div><span class="ar">→</span><div class="node"><b>Görev yöneticisi</b><small>durum makinesi: hız + direksiyon</small><br><code>gorev.py</code></div><span class="ar">→</span><div class="node"><b>Pico</b><small>USB: S hız direksiyon</small><br><code>pico/main.py</code></div><span class="ar">→</span><div class="node"><b>Motor + servo</b><small>Pololu VNH5019 ya da BTS7960 · LD-1501MG</small></div></div>
 <div class="box" style="margin-top:22px"><h3><span class="ic">◎</span>Durum makinesi</h3><div class="fsm"><span>BEKLE_BUTON</span><i>→</i><span>BEKLE_ISIK</span><i>→</i><span>SERIT</span><i>⇄</i><span class="t">DUR_GECIT</span><span class="t">TUMSEK</span><span class="t">SOLLAMA</span><span class="t">KAVSAK_SAG</span><span class="t">KAYIP</span><i>→</i><span class="t">PARK</span><i>→</i><span>BITTI</span></div>
 <p class="small" style="margin-top:10px">Turuncu kutular görev durumları. Görev bitince araç yine SERIT (şerit takibi) durumuna döner. <a href="simulasyon.html">Simülasyonda canlı izle →</a></p></div>
-<div class="btns"><a class="btn btn-acc" href="kod.zip" download>Bütün kodları indir (ZIP, 28 KB)</a><a class="btn" href="https://github.com/gencbeyinlernet/otonomclaude/tree/claude/quirky-keller-atwspp/kod">GitHub'da kod klasörü</a><a class="btn" href="yazilim.html">Kurulum adımları</a></div>
+<div class="btns"><a class="btn btn-acc" href="kod.zip" download>Bütün kodları indir (ZIP, 30 KB)</a><a class="btn" href="https://github.com/gencbeyinlernet/otonomclaude/tree/claude/quirky-keller-atwspp/kod">GitHub'da kod klasörü</a><a class="btn" href="yazilim.html">Kurulum adımları</a></div>
 </div></section>
-<section class="band white"><div class="wrap"><div class="sec-head"><h2>Dosyalar</h2><p class="lead">Dosya adına basınca kod açılır.</p></div><details class="file" id="pico-main-py"><summary><b>pico/main.py</b><span>Pico: motorlar, direksiyon, buton, LED · 142 satır</span></summary>
+<section class="band white"><div class="wrap"><div class="sec-head"><h2>Dosyalar</h2><p class="lead">Dosya adına basınca kod açılır.</p></div><details class="file" id="pico-main-py"><summary><b>pico/main.py</b><span>Pico: motorlar, direksiyon, buton, LED · 184 satır</span></summary>
 <div class="codewrap"><p>Jetson&#x27;dan gelen hız ve direksiyon komutunu uygular. 0,2 sn komut gelmezse motorları durdurur. <a href="kod/pico/main.py" download>İndir</a> · <a href="https://github.com/gencbeyinlernet/otonomclaude/blob/claude/quirky-keller-atwspp/kod/pico/main.py">GitHub'da aç</a></p>
 <div class="code"><div class="hl"><pre><span></span><span class="c1"># Raspberry Pi Pico (MicroPython) - motor, direksiyon, buton ve LED kontrolu</span>
 <span class="c1"># Bu dosya Pico'ya "main.py" adiyla kopyalanir; Pico her acilista bunu calistirir.</span>
@@ -120,9 +120,18 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <span class="c1"># Pico, butona basilinca Jetson'a "BUTON" satiri yollar.</span>
 <span class="c1"># Guvenlik: 200 ms boyunca S komutu gelmezse motorlar durur.</span>
 <span class="c1">#</span>
-<span class="c1"># Pin plani (sitedeki pin tablosuyla ayni):</span>
-<span class="c1">#   GP2, GP3 -&gt; VNH5019 M1INA, M1INB (sol motor yonu)   GP4 -&gt; M1PWM (sol motor hizi)</span>
-<span class="c1">#   GP6, GP7 -&gt; VNH5019 M2INA, M2INB (sag motor yonu)   GP8 -&gt; M2PWM (sag motor hizi)</span>
+<span class="c1"># Motor surucu secimi: asagidaki SURUCU ayari.</span>
+<span class="c1">#   "VNH5019" -&gt; Pololu Dual VNH5019 (tek kart, iki motor)</span>
+<span class="c1">#   "BTS7960" -&gt; iki adet BTS7960B / IBT-2 karti (her motora bir kart)</span>
+<span class="c1">#</span>
+<span class="c1"># Pin plani - VNH5019 (sitedeki pin tablosuyla ayni):</span>
+<span class="c1">#   GP2, GP3 -&gt; M1INA, M1INB (sol motor yonu)   GP4 -&gt; M1PWM (sol motor hizi)</span>
+<span class="c1">#   GP6, GP7 -&gt; M2INA, M2INB (sag motor yonu)   GP8 -&gt; M2PWM (sag motor hizi)</span>
+<span class="c1"># Pin plani - BTS7960 (ayni pinler; sinyaller seviye donusturucuden 5 V'a cikar):</span>
+<span class="c1">#   GP2 -&gt; sol kart RPWM   GP3 -&gt; sol kart LPWM   GP4 -&gt; sol kart R_EN + L_EN (ikisi birlestirilir)</span>
+<span class="c1">#   GP6 -&gt; sag kart RPWM   GP7 -&gt; sag kart LPWM   GP8 -&gt; sag kart R_EN + L_EN</span>
+<span class="c1">#   Kartlarin VCC'si 5 V (Pico VBUS, pin 40), GND'si Pico GND. R_IS / L_IS bos kalir.</span>
+<span class="c1"># Ortak:</span>
 <span class="c1">#   GP15 -&gt; servo sinyal   GP16 -&gt; baslat butonu (diger ucu GND)   GP17 -&gt; 330 ohm -&gt; LED -&gt; GND</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -131,6 +140,7 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">PWM</span>
 
 <span class="c1"># ---- Ayarlar (ilk testte kalibre edin) ----</span>
+<span class="n">SURUCU</span> <span class="o">=</span> <span class="s2">"VNH5019"</span>        <span class="c1"># bu aracta hangi kart var: "VNH5019" veya "BTS7960"</span>
 <span class="n">SERVO_ORTA_US</span> <span class="o">=</span> <span class="mi">1500</span>      <span class="c1"># tekerler duz iken servo darbesi (P komutuyla bulun)</span>
 <span class="n">SERVO_ARALIK_US</span> <span class="o">=</span> <span class="mi">350</span>     <span class="c1"># orta noktadan saga/sola en fazla sapma (mekanik siniri asmayin)</span>
 <span class="n">SERVO_TERS</span> <span class="o">=</span> <span class="kc">False</span>        <span class="c1"># direksiyon ters calisiyorsa True yapin</span>
@@ -138,14 +148,56 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <span class="n">SAG_MOTOR_TERS</span> <span class="o">=</span> <span class="kc">False</span>    <span class="c1"># sag teker geri donuyorsa True yapin</span>
 <span class="n">DIFERANSIYEL</span> <span class="o">=</span> <span class="mf">0.25</span>       <span class="c1"># viraj icindeki tekeri yavaslatma orani (0 = kapali)</span>
 <span class="n">ZAMAN_ASIMI_MS</span> <span class="o">=</span> <span class="mi">200</span>      <span class="c1"># bu kadar sure komut gelmezse motorlar durur</span>
-<span class="n">PWM_FREKANS</span> <span class="o">=</span> <span class="mi">20000</span>       <span class="c1"># VNH5019 icin 20 kHz (motordan ses gelmez)</span>
+<span class="n">PWM_FREKANS</span> <span class="o">=</span> <span class="mi">20000</span>       <span class="c1"># 20 kHz: iki kart da destekler, motordan ses gelmez</span>
+
+<span class="n">TAM</span> <span class="o">=</span> <span class="mi">65535</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">VNH5019Kanal</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Bir motor: INA, INB yon pinleri + PWM hiz pini."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pin_a</span><span class="p">,</span> <span class="n">pin_b</span><span class="p">,</span> <span class="n">pin_pwm</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="n">pin_a</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">),</span> <span class="n">Pin</span><span class="p">(</span><span class="n">pin_b</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span> <span class="o">=</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="n">pin_pwm</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="n">PWM_FREKANS</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">ayarla</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">deger</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""deger -100..100. INA=1,INB=0 ileri; INA=0,INB=1 geri; ikisi 0 + PWM tam = fren."""</span>
+        <span class="k">if</span> <span class="n">deger</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">deger</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="n">TAM</span> <span class="k">if</span> <span class="n">deger</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">deger</span><span class="p">)</span> <span class="o">*</span> <span class="n">TAM</span> <span class="o">/</span> <span class="mi">100</span><span class="p">))</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BTS7960Kanal</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Bir motor = bir BTS7960 karti: RPWM, LPWM ve birlestirilmis R_EN/L_EN."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pin_r</span><span class="p">,</span> <span class="n">pin_l</span><span class="p">,</span> <span class="n">pin_en</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">=</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="n">pin_r</span><span class="p">)),</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="n">pin_l</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="n">PWM_FREKANS</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">l</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="n">PWM_FREKANS</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">en</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="n">pin_en</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">en</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">ayarla</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">deger</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""deger -100..100. RPWM ileri, LPWM geri; ikisi 0 = fren (iki uc da GND'de)."""</span>
+        <span class="n">duty</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">deger</span><span class="p">)</span> <span class="o">*</span> <span class="n">TAM</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">deger</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">l</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="n">duty</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">deger</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="bp">self</span><span class="o">.</span><span class="n">l</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="n">duty</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="bp">self</span><span class="o">.</span><span class="n">l</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
 
 <span class="c1"># ---- Pinler ----</span>
-<span class="n">m1a</span><span class="p">,</span> <span class="n">m1b</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">),</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>
-<span class="n">m2a</span><span class="p">,</span> <span class="n">m2b</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">),</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>
-<span class="n">m1pwm</span><span class="p">,</span> <span class="n">m2pwm</span> <span class="o">=</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
-<span class="n">m1pwm</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="n">PWM_FREKANS</span><span class="p">)</span>
-<span class="n">m2pwm</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="n">PWM_FREKANS</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">SURUCU</span> <span class="o">==</span> <span class="s2">"BTS7960"</span><span class="p">:</span>
+    <span class="n">sol_motor</span><span class="p">,</span> <span class="n">sag_motor</span> <span class="o">=</span> <span class="n">BTS7960Kanal</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">BTS7960Kanal</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">sol_motor</span><span class="p">,</span> <span class="n">sag_motor</span> <span class="o">=</span> <span class="n">VNH5019Kanal</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">VNH5019Kanal</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
 <span class="n">servo</span> <span class="o">=</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="mi">15</span><span class="p">))</span>
 <span class="n">servo</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
 <span class="n">buton</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">PULL_UP</span><span class="p">)</span>
@@ -159,26 +211,16 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
     <span class="n">servo</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">us</span> <span class="o">*</span> <span class="mi">65535</span> <span class="o">/</span> <span class="mi">20000</span><span class="p">))</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">motor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">pwm</span><span class="p">,</span> <span class="n">deger</span><span class="p">,</span> <span class="n">ters</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""deger: -100..100. VNH5019: INA=1, INB=0 ileri; INA=0, INB=1 geri; ikisi 0 = fren."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">motor</span><span class="p">(</span><span class="n">kanal</span><span class="p">,</span> <span class="n">deger</span><span class="p">,</span> <span class="n">ters</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""deger: -100..100 (0 = fren). Secilen surucu karti icin dogru sinyali uretir."""</span>
     <span class="k">if</span> <span class="n">ters</span><span class="p">:</span>
         <span class="n">deger</span> <span class="o">=</span> <span class="o">-</span><span class="n">deger</span>
-    <span class="n">deger</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">deger</span><span class="p">))</span>
-    <span class="k">if</span> <span class="n">deger</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">a</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="n">b</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">deger</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">a</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="n">b</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">a</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="n">b</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># fren (motor uclari GND'ye kisa devre)</span>
-    <span class="k">if</span> <span class="n">deger</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">pwm</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">65535</span><span class="p">)</span>     <span class="c1"># tam fren</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">pwm</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">deger</span><span class="p">)</span> <span class="o">*</span> <span class="mi">65535</span> <span class="o">/</span> <span class="mi">100</span><span class="p">))</span>
+    <span class="n">kanal</span><span class="o">.</span><span class="n">ayarla</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">deger</span><span class="p">)))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">dur</span><span class="p">():</span>
-    <span class="n">motor</span><span class="p">(</span><span class="n">m1a</span><span class="p">,</span> <span class="n">m1b</span><span class="p">,</span> <span class="n">m1pwm</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">SOL_MOTOR_TERS</span><span class="p">)</span>
-    <span class="n">motor</span><span class="p">(</span><span class="n">m2a</span><span class="p">,</span> <span class="n">m2b</span><span class="p">,</span> <span class="n">m2pwm</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">SAG_MOTOR_TERS</span><span class="p">)</span>
+    <span class="n">motor</span><span class="p">(</span><span class="n">sol_motor</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">SOL_MOTOR_TERS</span><span class="p">)</span>
+    <span class="n">motor</span><span class="p">(</span><span class="n">sag_motor</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">SAG_MOTOR_TERS</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">sur</span><span class="p">(</span><span class="n">hiz</span><span class="p">,</span> <span class="n">direksiyon</span><span class="p">):</span>
@@ -188,8 +230,8 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
     <span class="n">d</span> <span class="o">=</span> <span class="n">direksiyon</span> <span class="o">/</span> <span class="mi">100</span>
     <span class="n">sol</span> <span class="o">=</span> <span class="n">hiz</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">DIFERANSIYEL</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>   <span class="c1"># saga donuste sol (dis) teker hizlanir</span>
     <span class="n">sag</span> <span class="o">=</span> <span class="n">hiz</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">DIFERANSIYEL</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>   <span class="c1"># saga donuste sag (ic) teker yavaslar</span>
-    <span class="n">motor</span><span class="p">(</span><span class="n">m1a</span><span class="p">,</span> <span class="n">m1b</span><span class="p">,</span> <span class="n">m1pwm</span><span class="p">,</span> <span class="n">sol</span><span class="p">,</span> <span class="n">SOL_MOTOR_TERS</span><span class="p">)</span>
-    <span class="n">motor</span><span class="p">(</span><span class="n">m2a</span><span class="p">,</span> <span class="n">m2b</span><span class="p">,</span> <span class="n">m2pwm</span><span class="p">,</span> <span class="n">sag</span><span class="p">,</span> <span class="n">SAG_MOTOR_TERS</span><span class="p">)</span>
+    <span class="n">motor</span><span class="p">(</span><span class="n">sol_motor</span><span class="p">,</span> <span class="n">sol</span><span class="p">,</span> <span class="n">SOL_MOTOR_TERS</span><span class="p">)</span>
+    <span class="n">motor</span><span class="p">(</span><span class="n">sag_motor</span><span class="p">,</span> <span class="n">sag</span><span class="p">,</span> <span class="n">SAG_MOTOR_TERS</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">SERVO_TERS</span><span class="p">:</span>
         <span class="n">d</span> <span class="o">=</span> <span class="o">-</span><span class="n">d</span>
     <span class="n">servo_us</span><span class="p">(</span><span class="n">SERVO_ORTA_US</span> <span class="o">+</span> <span class="n">d</span> <span class="o">*</span> <span class="n">SERVO_ARALIK_US</span><span class="p">)</span>
@@ -229,7 +271,7 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
                     <span class="n">servo_us</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">parca</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">"SERVO"</span><span class="p">,</span> <span class="n">parca</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="k">elif</span> <span class="n">parca</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"?"</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">"DURUM hiz=</span><span class="si">%d</span><span class="s2"> dir=</span><span class="si">%d</span><span class="s2"> buton=</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">buton</span><span class="o">.</span><span class="n">value</span><span class="p">()))</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"DURUM surucu=</span><span class="si">%s</span><span class="s2"> hiz=</span><span class="si">%d</span><span class="s2"> dir=</span><span class="si">%d</span><span class="s2"> buton=</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">SURUCU</span><span class="p">,</span> <span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">buton</span><span class="o">.</span><span class="n">value</span><span class="p">()))</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">"HATA"</span><span class="p">,</span> <span class="n">parca</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>

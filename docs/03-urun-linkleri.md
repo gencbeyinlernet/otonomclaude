@@ -1,5 +1,7 @@
 # Ürün Linkleri (10.12.2026)
 
+> **İlk plan.** Güncel alınanlar listesi sitedeki Malzeme sayfasında.
+>
 > Linkler arama sonuçlarından alındı. Fiyat ve stok sipariş anında sayfadan kontrol edilmeli.
 
 **1. Hiwonder Ackermann Steering Chassis (ALINDI)** — 2 adet  
@@ -110,7 +112,7 @@ Tahmini tutar ≈ 105.000 TL (kargo hariç; Jetson 31.137,60 TL/adet OpenZeka, V
 
 **Sonradan sipariş edildi:** Hobbywing UBEC 5A ×2, 16 AWG siyah kablo ×2. **Takımda var:** microSD 128 GB, DP kablosu/adaptör, micro USB kablo ×3, pin header ×3.
 
-**Tek eksik:** 5 A bıçak sigorta ×4 (Jetson hattı, 2 takılı + 2 yedek). Jetson ayrı güç kaynağı istemez: bataryadan doğrudan, 15 A sigorta → ana şalter → XT60 Y → 5 A sigorta → 5,5 × 2,5 mm DC jak (giriş 9–20 V, en fazla 4,2 A; 3S 10,5–12,6 V aralıkta).
+**Güncel (25.12.2026):** 4 A bıçak sigorta alındı (Jetson hattı). Jetson ayrı güç kaynağı istemez: bataryadan doğrudan, 15 A sigorta → ana şalter → XT60 Y → 4 A sigorta → 5,5 × 2,5 mm DC jak (giriş 9–20 V, en fazla 4,2 A; 3S 10,5–12,6 V aralıkta).
 
 **Önerilen:** ProFuse 2200 ×2 (toplam 4) · Arducam ×1 yedek.
 

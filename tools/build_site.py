@@ -98,7 +98,7 @@ def main():
     with open(os.path.join(DOCS, 'site', 'bilgi.js'), 'w', encoding='utf-8') as f:
         f.write('window.BILGI=' + json.dumps(bilgi, ensure_ascii=False).replace('</', '<\\/') + ';\n')
 
-    PARCA = ['Şasi', 'Jetson Orin Nano', 'SSD', 'Kamera', 'Motor', 'Servo', 'Pico', 'VNH5019 motor sürücü', 'Batarya',
+    PARCA = ['Şasi', 'Jetson Orin Nano', 'SSD', 'Kamera', 'Motor', 'Servo', 'Pico', 'Motor sürücü', 'Batarya',
              'UBEC', 'Şalter ve sigorta', 'Başlat butonu ve LED', 'Seviye dönüştürücü', 'Kablolar']
     ADIM = ['Şasiyi aç, say, ölç', 'Arka motorları değiştir', 'Bataryayı yerleştir', 'Motor sürücüyü bağla',
             'Güç dağıtımını kur', 'Üst katı kapat', "Jetson'u hazırla", "Jetson'u yerleştir", 'Pico ve seviye dönüştürücü',

@@ -16,7 +16,7 @@
    "yeniden basliyor",
    "step-up"
   ],
-  "c": "<p><b>Ayrı güç kaynağı gerekmez.</b> Jetson bataryadan doğrudan beslenir:</p><p>batarya → 15 A sigorta → ana şalter → XT60 Y → <b>5 A sigorta</b> → 5,5 × 2,5 mm DC jak (iç uç +) → Jetson</p><ul><li>Jetson DC girişi 9–20 V kabul eder (en fazla 4,2 A). 3S batarya 10,5–12,6 V verir.</li><li>Masa başında kutudan çıkan 19 V adaptörü kullan.</li><li>Testte Jetson kendi kendine yeniden başlarsa 12→19 V step-up eklenir; şimdiden alma.</li></ul>",
+  "c": "<p><b>Ayrı güç kaynağı gerekmez.</b> Jetson bataryadan doğrudan beslenir:</p><p>batarya → 15 A sigorta → ana şalter → XT60 Y → <b>4 A sigorta</b> → 5,5 × 2,5 mm DC jak (iç uç +) → Jetson</p><ul><li>Jetson DC girişi 9–20 V kabul eder (en fazla 4,2 A). 3S batarya 10,5–12,6 V verir.</li><li>Masa başında kutudan çıkan 19 V adaptörü kullan.</li><li>Testte Jetson kendi kendine yeniden başlarsa 12→19 V step-up eklenir; şimdiden alma.</li></ul>",
   "b": "guc"
  },
  {
@@ -31,7 +31,7 @@
    "kalan",
    "almali"
   ],
-  "c": "<p><b>Tek zorunlu eksik: 5 A bıçak sigorta ×4</b> (Jetson hattı; 2 takılı + 2 yedek).</p><ul><li>Önerilen: ProFuse 2200 mAh batarya ×2, Arducam ×1 yedek.</li><li>Şasi gelip ölçülünce aynı tip yedek teker.</li><li>LD-1501MG yedek servo için Hiwonder'a sorulacak.</li></ul>",
+  "c": "<p><b>Zorunlu eksik yok.</b> 4 A sigorta, BTS7960 ×3, ek bataryalar, lehim malzemeleri ve LiPo çantası alındı.</p><ul><li>Önerilen: Arducam ×1 yedek (tek sensör).</li><li>Şasi gelip ölçülünce aynı tip yedek teker.</li><li>LD-1501MG yedek servo için Hiwonder'a sorulacak.</li></ul>",
   "b": "urunler"
  },
  {
@@ -73,7 +73,7 @@
    "rp2040",
    "bacak"
   ],
-  "c": "<p>Öneri:</p><ul><li>GP2, GP3 → M1INA, M1INB (sol motor yönü)</li><li>GP4 → M1PWM (sol motor hızı)</li><li>GP6, GP7 → M2INA, M2INB (sağ motor yönü)</li><li>GP8 → M2PWM (sağ motor hızı)</li><li>GP15 → servo sinyali (50 Hz)</li><li>GP16 → başlat butonu → GND (iç pull-up)</li><li>GP17 → 330 Ω → LED → GND</li><li>3V3(OUT) → VNH5019 VDD; GND ortak</li></ul>",
+  "c": "<p>Öneri:</p><ul><li>GP2, GP3 → M1INA, M1INB (sol motor yönü)</li><li>GP4 → M1PWM (sol motor hızı)</li><li>GP6, GP7 → M2INA, M2INB (sağ motor yönü)</li><li>GP8 → M2PWM (sağ motor hızı)</li><li>GP15 → servo sinyali (50 Hz)</li><li>GP16 → başlat butonu → GND (iç pull-up)</li><li>GP17 → 330 Ω → LED → GND</li><li>3V3(OUT) → Pololu VDD; GND ortak</li><li>2. araç (BTS7960): aynı pinler, seviye dönüştürücüden: GP2 → sol RPWM, GP3 → sol LPWM, GP4 → sol R_EN+L_EN; GP6/7/8 sağ kart. Kart VCC ← VBUS 5 V. main.py: SURUCU = \"BTS7960\"</li></ul>",
   "b": "pin"
  },
  {
@@ -255,7 +255,7 @@
    "5a",
    "korum"
   ],
-  "c": "<ul><li><b>15 A</b>: ana hatta, bataryadan hemen sonra.</li><li><b>5 A</b>: sadece Jetson kolunda (4 adet alınacak).</li><li>Sigorta yanarsa önce kısa devreyi bul, sonra yenisini tak.</li></ul>",
+  "c": "<ul><li><b>15 A</b>: ana hatta, bataryadan hemen sonra.</li><li><b>4 A</b>: sadece Jetson kolunda (5 adet alındı).</li><li>Sigorta yanarsa önce kısa devreyi bul, sonra yenisini tak.</li></ul>",
   "b": "guc"
  },
  {
@@ -308,7 +308,7 @@
    "nvme",
    "flash"
   ],
-  "c": "<ul><li>WD SN580'i Jetson altındaki <b>M.2 Key M (2280)</b> yuvasına tak.</li><li>Sistemi SSD'ye kurmak için NVIDIA SDK Manager (Ubuntu bilgisayar) kullanılır. İlk deneme için 128 GB microSD var.</li><li>\"Super\" mod için JetPack 6.2 veya daha yenisi.</li><li>Ekran: Jetson'da HDMI yok, <b>DisplayPort</b> var.</li></ul>",
+  "c": "<ul><li>SSD'yi Jetson altındaki <b>M.2 Key M (2280)</b> yuvasına tak.</li><li>Sistemi SSD'ye kurmak için NVIDIA SDK Manager (Ubuntu bilgisayar) kullanılır. İlk deneme için 128 GB microSD var.</li><li>\"Super\" mod için JetPack 6.2 veya daha yenisi.</li><li>Ekran: Jetson'da HDMI yok, <b>DisplayPort</b> var.</li></ul>",
   "b": "montaj"
  },
  {
@@ -345,7 +345,7 @@
    "tb6612",
    "107"
   ],
-  "c": "<ul><li>MG995 servo ×4 (şasinin LD-1501MG servosu kullanılacak)</li><li>12 V 107 RPM motor ×4 (yavaş)</li><li>TB6612FNG ×4 (akımı yetersiz; VNH5019 alındı)</li></ul>",
+  "c": "<ul><li>MG995 servo ×4 (şasinin LD-1501MG servosu kullanılacak)</li><li>12 V 107 RPM motor ×4 (yavaş)</li><li>12 V 107 RPM motor toplam ×6</li><li>TB6612FNG ×4 (akımı yetersiz)</li><li>65 × 27 tekerlek ×2, polarize film</li></ul>",
   "b": "urunler"
  },
  {
@@ -372,7 +372,7 @@
    "5v",
    "lojik"
   ],
-  "c": "<ul><li>VNH5019 3,3 V sinyalle çalışır; ona gerek yok.</li><li>Servo genelde 3,3 V sinyalle çalışır. Çalışmazsa servo sinyali seviye dönüştürücüden geçirilir.</li></ul>",
+  "c": "<ul><li>1. araç (Pololu VNH5019): gerek yok, 3,3 V ile çalışır.</li><li>2. araç (BTS7960 ×2): gerekir. 2 dönüştürücü: LV ← Pico 3V3, HV ← Pico VBUS (5 V); GP2/3/4 → sol kart RPWM/LPWM/EN, GP6/7/8 → sağ kart.</li><li>Servo genelde 3,3 V sinyalle çalışır. Çalışmazsa servo sinyali seviye dönüştürücüden geçirilir.</li></ul>",
   "b": "pin"
  },
  {

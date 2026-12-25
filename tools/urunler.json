@@ -51,18 +51,34 @@
   {
    "ad": "Pololu Dual VNH5019 motor sürücü",
    "detay": "5,5–24 V · kanal başına 12 A sürekli, 30 A tepe · 3,3 V sinyal uyumlu",
-   "adet": "2",
+   "adet": "1",
    "satici": "Robomalzeme",
    "link": "https://robomalzeme.com/urun/66",
-   "gorev": "Arka iki motoru sürer. Klemens ve pinler lehimlenecek."
+   "gorev": "1. aracın iki arka motorunu sürer. Klemens ve pinler lehimlenecek."
+  },
+  {
+   "ad": "BTS7960B 43 A motor sürücü kartı",
+   "detay": "Tek kanal · 6–27 V · 5 V sinyal",
+   "adet": "3",
+   "satici": "Robolink",
+   "link": "https://www.robolinkmarket.com/bts7960b-43a-motor-surucu-karti",
+   "gorev": "2. araç: her motora 1 kart (2) + 1 yedek."
   },
   {
    "ad": "ProFuse 11,1 V 3S 2200 mAh 40C Li-Po",
    "detay": "XT60 fişli · 105 × 35 × 28 mm · 191 g",
-   "adet": "2",
+   "adet": "3",
    "satici": "Robolink",
    "link": "https://www.robolinkmarket.com/111v-3s-2200mah-40c-lipo-batarya",
-   "gorev": "Aracın tüm enerjisi. Araç başına 1."
+   "gorev": "Yarış bataryası. Araç başına 1 + 1 yedek."
+  },
+  {
+   "ad": "Tinylab 11,1 V 3S 4200 mAh 40C Li-Po",
+   "detay": "2.910 TL/adet · 2200'den ≈100 g ağır",
+   "adet": "2",
+   "satici": "Robotistan",
+   "link": "https://www.robotistan.com/tinylab-111v-3s-lipo-batarya-4200mah-40c",
+   "gorev": "Deneme: 2200 ile sığma, hız ve süre karşılaştırması."
   },
   {
    "ad": "Hobbywing UBEC 5A V2-Air",
@@ -105,6 +121,14 @@
    "gorev": "Ana hat sigortası. Yanınca yenisi takılır."
   },
   {
+   "ad": "4 A bıçak sigorta (5'li paket)",
+   "detay": "Standart boy",
+   "adet": "5",
+   "satici": "n11",
+   "link": "https://www.n11.com/urun/5-adet-4-amper-pembe-standart-bicak-sigorta-4a-mta-22252987?magaza=adamoto",
+   "gorev": "Jetson hattı sigortası. Araç başına 1 + 3 yedek."
+  },
+  {
    "ad": "52 parça XT60 / T-Plug / EC3 konnektör seti",
    "detay": "Silikon kablo ve makaron dahil",
    "adet": "2",
@@ -142,7 +166,7 @@
    "adet": "5",
    "satici": "Robolink",
    "link": "https://www.robolinkmarket.com/logic-level-converter-4-kanal",
-   "gorev": "Pico sinyalini gerekirse 5 V'a çevirir. 2 takılı + 3 yedek."
+   "gorev": "2. araçta Pico → BTS7960 sinyalleri (2 takılı + 3 yedek)."
   },
   {
    "ad": "WD16H-P0 16 mm metal anlık buton",
@@ -167,6 +191,46 @@
    "satici": "Robotistan",
    "link": "https://www.robotistan.com/900-piece-m3-screw-set",
    "gorev": "Genel montaj."
+  },
+  {
+   "ad": "Lehim seti",
+   "detay": "Havya ve aksesuar",
+   "adet": "1",
+   "satici": "Belirtilmedi",
+   "link": "",
+   "gorev": "Pico pin başlıkları, XT60, Pololu klemensleri."
+  },
+  {
+   "ad": "Tassol 1 mm 100 g 63/37 lehim teli",
+   "detay": "",
+   "adet": "1",
+   "satici": "Motorobit",
+   "link": "https://www.motorobit.com/tassol-1-mm-100gr-solder-wire-63-tin-37-lead",
+   "gorev": "Bütün lehimler. Kalın XT60 lehimi için de yeter."
+  },
+  {
+   "ad": "RMA-223 flux krem, 10 cc",
+   "detay": "",
+   "adet": "1",
+   "satici": "direnc.net",
+   "link": "https://www.direnc.net/rma-223-10cc-flux-krem",
+   "gorev": "Lehimin akmasını kolaylaştırır; iş bitince alkolle temizle."
+  },
+  {
+   "ad": "LiPo saklama çantası 24 × 6 × 19 cm",
+   "detay": "",
+   "adet": "1",
+   "satici": "Motorobit",
+   "link": "https://www.motorobit.com/lipo-saklama-cantasi-24x6x19cm",
+   "gorev": "Bataryalar bunun içinde şarj edilir ve taşınır."
+  },
+  {
+   "ad": "FlySky FS-i6X kumanda + iA6B alıcı",
+   "detay": "Yalnız geliştirme; yarışta araçta olmaz",
+   "adet": "1",
+   "satici": "Hobbytime",
+   "link": "https://www.hobbytime.com.tr/en/flysky-fsi6x-24ghz-10-kanal-dijital-kumanda-ve-ia6b-alici-seti-7103",
+   "gorev": "Atölyede elle sürüş. Yarıştan önce alıcı sökülür (kablosuz yasak)."
   }
  ],
  "takimda": [
@@ -204,6 +268,11 @@
    "ad": "LED'ler",
    "adet": "—",
    "not": "Hazır LED'i (330 Ω dirençle)."
+  },
+  {
+   "ad": "Multimetre",
+   "adet": "1",
+   "not": "Okulda var. Kısa devre, voltaj ve kutup ölçümü."
   }
  ],
  "iade": [
@@ -216,7 +285,7 @@
   },
   {
    "ad": "12 V 37 mm 107 RPM redüktörlü DC motor",
-   "adet": "4",
+   "adet": "6",
    "satici": "Robotistan",
    "link": "https://www.robotistan.com/12v-37mm-107-rpm-reduktorlu-dc-motor",
    "not": "Yavaş; 320 RPM motor alındı."
@@ -226,33 +295,39 @@
    "adet": "4",
    "satici": "Robotistan",
    "link": "https://www.robotistan.com/tb6612fng-step-motor-surucu-dc-motor-sucuru",
-   "not": "Akımı yetersiz (1 A); VNH5019 alındı."
+   "not": "Akımı yetersiz (1 A)."
+  },
+  {
+   "ad": "65 × 27 mm tekerlek",
+   "adet": "2",
+   "satici": "—",
+   "link": "",
+   "not": "Şasinin kendi tekerleri kullanılacak."
+  },
+  {
+   "ad": "Polarize film",
+   "adet": "—",
+   "satici": "—",
+   "link": "",
+   "not": "Gerek yok."
   }
  ],
  "istege": [
   [
-   "ProFuse 2200 mAh batarya ×2",
-   "Toplam 4 olur; biri şarjdayken test sürer."
-  ],
-  [
    "Arducam ×1 yedek",
-   "Kamera arızalanırsa araç tamamen durur."
-  ],
-  [
-   "Li-Po güvenlik (şarj) çantası",
-   "Şarj sırasında yangına karşı."
-  ],
-  [
-   "Yedek teker seti",
-   "Şasi ölçüldükten sonra, aynı tip."
+   "Önerilir. Kamera arızalanırsa araç tamamen durur; tek sensör."
   ],
   [
    "LD-1501MG yedek servo",
    "Hiwonder'a sorulacak."
   ],
   [
+   "Yedek teker seti",
+   "Şasi ölçüldükten sonra, aynı tip."
+  ],
+  [
    "Okulda kontrol et",
-   "Havya + lehim, multimetre, 330 Ω direnç, cırt cırt bant, kablo bağı, 3B yazıcı (kamera direği ve kontrol paneli)."
+   "Multimetre (var), 330 Ω direnç, cırt cırt bant, kablo bağı, makaron, 3B yazıcı (kamera direği ve kontrol paneli)."
   ]
  ],
  "tutar": [
@@ -261,20 +336,28 @@
    "62.275"
   ],
   [
-   "Pololu Dual VNH5019 ×2 (≈6.628 TL/adet)",
-   "≈13.256"
-  ],
-  [
    "Arducam ×2",
    "≈8.180"
+  ],
+  [
+   "Pololu Dual VNH5019 ×1",
+   "≈6.628"
+  ],
+  [
+   "BTS7960B ×3",
+   "faturadan"
   ],
   [
    "WD SN580 SSD ×2",
    "≈5.000"
   ],
   [
-   "ProFuse batarya ×2 (2.448 TL/adet)",
-   "4.896"
+   "ProFuse 2200 mAh ×3 (2.448 TL/adet)",
+   "7.344"
+  ],
+  [
+   "Tinylab 4200 mAh ×2 (2.910 TL/adet)",
+   "5.820"
   ],
   [
    "JGB37-520 motor ×6",
@@ -289,22 +372,18 @@
    "≈1.600"
   ],
   [
-   "İade edilecekler (MG995, 107 RPM motor, TB6612)",
-   "≈3.950"
+   "Lehim seti, tel, flux, LiPo çantası, 4 A sigorta, FlySky",
+   "faturadan"
   ]
  ],
  "toplam": [
   [
-   "Siparişlerin toplamı",
-   "≈106.400"
+   "Bilinen kalemlerin toplamı",
+   "≈104.100"
   ],
   [
-   "İadeler düşülünce",
-   "≈102.500"
-  ],
-  [
-   "Şasi (36.000 TL) dahil genel toplam",
-   "≈138.500"
+   "Şasi (36.000 TL) dahil",
+   "≈140.100"
   ]
  ]
 }

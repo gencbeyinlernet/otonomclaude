@@ -93,24 +93,25 @@
    "Motor sürücüyü bağla",
    "adim04.jpg",
    [
-    "VNH5019'u motorlara yakın sabitle.",
-    "Sol motor → M1A / M1B.",
-    "Sağ motor → M2A / M2B.",
-    "VIN / GND: motor kesme şalterinden."
+    "1. araç (Pololu Dual VNH5019): kartı alt kata, motorlara yakın sabitle. Sol motor → M1A / M1B, sağ motor → M2A / M2B. VIN / GND ← motor kesme şalteri.",
+    "2. araç (BTS7960 ×2): her motora bir kart. Sol motor → sol kartın M+ / M−, sağ motor → sağ kartın M+ / M−.",
+    "BTS7960 gücü: motor kesme şalterinden gelen hattı XT60 Y ile ikiye böl → iki kartın B+ / B− vidalı girişi.",
+    "BTS7960 kartları büyük (≈5 × 5 cm, soğutuculu): ikisini yan yana, soğutucuları açıkta kalacak şekilde vidala."
    ],
-   "Motor ters dönerse iki ucunu yer değiştir ya da yazılımda düzelt.",
+   "Kırmızı = +, siyah = −. B+ / B−'yi ters bağlamak kartı yakar; bataryayı takmadan önce multimetreyle kontrol et.",
    0
   ],
   [
    "Güç dağıtımını kur",
    "adim05.jpg",
    [
-    "Batarya → 15 A sigorta → ana şalter.",
-    "XT60 Y ile üç kola ayır.",
-    "Jetson koluna 5 A sigorta koy.",
-    "UBEC'i 6,0 V'a ayarla."
+    "Batarya → 15 A sigorta → ana şalter (KCD1).",
+    "XT60 Y ile üç kola ayır: motor, Jetson, servo.",
+    "Motor kolu: motor kesme şalteri (KCD1) → motor sürücü.",
+    "Jetson kolu: 4 A sigorta → 5,5 × 2,5 DC jak (iç uç +).",
+    "Servo kolu: UBEC, çıkışı 6,0 V'a ayarlı."
    ],
-   "Bütün GND'ler ortak olmalı.",
+   "Bütün GND'ler ortak. Jetson koluna 4 A sigorta (5 A değil).",
    0
   ],
   [
@@ -142,7 +143,7 @@
     "Jetson'u üst kata, ortaya koy.",
     "Fanın üstü açık kalsın.",
     "Jetson kolundaki DC jakı tak.",
-    "Masa başında 19 V adaptörü kullan."
+    "Masa başında kutudaki 19 V adaptörü kullan (batarya kolunu çıkar)."
    ],
    "Takmadan önce multimetreyle ölç: DC jakın iç ucu +.",
    1
@@ -151,12 +152,13 @@
    "Pico ve seviye dönüştürücü",
    "adim09.jpg",
    [
-    "Pico'ya pin başlıklarını lehimle.",
-    "Pico'yu USB ile Jetson'a bağla.",
-    "Sinyal kablolarını pin planına göre tak.",
-    "Seviye dönüştürücü yalnızca gerekirse."
+    "Pico'ya iki sıra pin başlığını lehimle (uzun uç aşağı, breadboard'a takılı lehimlersen düz olur).",
+    "Pico'yu micro USB ile Jetson'a bağla. Pico'nun gücü bu kablodan gelir.",
+    "1. araç (Pololu): sinyalleri doğrudan bağla. Seviye dönüştürücü yok. Pico 3V3(OUT) → Pololu VDD.",
+    "2. araç (BTS7960): 6 sinyal 2 seviye dönüştürücüden geçer. LV ← Pico 3V3(OUT), HV ← Pico VBUS (5 V), GND ortak.",
+    "Pin planı Kablolama sayfasında. Thonny'de main.py içindeki SURUCU satırını araca göre ayarla."
    ],
-   "Pico, Jetson'dan gelen komutu PWM sinyaline çevirir.",
+   "VBUS (pin 40) 5 V'tur; Pico'nun GP pinlerine asla 5 V verme.",
    0
   ],
   [
@@ -194,12 +196,13 @@
   ]
  ],
  "tests": [
-  "Batarya takılı değilken multimetreyle + ile − arasında kısa devre var mı bak.",
-  "İki şalter kapalıyken bataryayı tak.",
-  "Ana şalteri aç. UBEC çıkışı 6,0 V mu ölç.",
+  "Batarya takılı değilken multimetreyle (bip modu) + ile − arasında kısa devre var mı bak. Bip ötüyorsa dur.",
+  "İki şalter kapalıyken bataryayı tak. Batarya voltajını ölç: 11,1–12,6 V.",
+  "Ana şalteri aç. UBEC çıkışı 6,0 V mu ölç. DC jakın iç ucu + mı ölç.",
   "Jetson açılıyor mu? Fan dönüyor mu?",
-  "Tekerler havadayken motor kesme şalterini aç, motorları dene.",
-  "Servo orta konumda tekerler düz duruyor mu?",
+  "Pico'yu Jetson'a tak. Thonny ya da test_donanim.py ile '?' gönder: DURUM satırında doğru sürücü adı (VNH5019 / BTS7960) görünmeli.",
+  "Tekerler havadayken motor kesme şalterini aç, test_donanim.py ile motorları dene. Ters dönen varsa SOL_MOTOR_TERS / SAG_MOTOR_TERS = True.",
+  "Servo orta konumda tekerler düz duruyor mu? Değilse SERVO_ORTA_US ayarla.",
   "Buton ve LED'i dene. Batarya 10,5 V'a inince şarja al.",
   "Hepsi tamamsa yerel pistte ilk sürüş."
  ],
@@ -237,14 +240,14 @@
     "Üst kata, ortaya M3 aralayıcılarla vidala; fanın üstü açık kalsın.",
     "Jetson kolundaki DC jakı tak."
    ],
-   "bag": "Güç: 5 A sigorta → DC jak 5,5 × 2,5 (iç uç +) → giriş 9–20 V. Kamera ve Pico USB ile bağlanır.",
+   "bag": "Güç: 4 A sigorta → DC jak 5,5 × 2,5 (iç uç +) → giriş 9–20 V. Kamera ve Pico USB ile bağlanır.",
    "dikkat": "DC jakı takmadan önce multimetreyle ölç: iç uç + olmalı. Ekran için DisplayPort kullan (HDMI yok)."
   },
   {
    "id": "ssd",
    "f": "03_ssd",
    "img": "p_ssd",
-   "t": "WD Blue SN580 500 GB SSD",
+   "t": "500 GB NVMe SSD (WD SN580)",
    "adim": "Adım 7",
    "adet": "2 adet",
    "nedir": "NVMe M.2 2280 hızlı depolama.",
@@ -324,46 +327,46 @@
     "Pin başlıklarını lehimle.",
     "Üst kata aralayıcıyla ya da çift taraflı bantla sabitle.",
     "Micro USB kablosuyla Jetson'a bağla.",
-    "Sinyal kablolarını pin planına göre tak."
+    "Sinyal kablolarını pin planına göre tak; main.py içindeki SURUCU satırını araca göre ayarla."
    ],
-   "bag": "GP2 · GP3 · GP4 → sol motor; GP6 · GP7 · GP8 → sağ motor; GP15 → servo; GP16 → buton; GP17 → LED; 3V3(OUT) → VNH5019 VDD; GND ortak.",
+   "bag": "GP2 · GP3 · GP4 → sol motor; GP6 · GP7 · GP8 → sağ motor; GP15 → servo; GP16 → buton; GP17 → LED; 3V3(OUT) → Pololu VDD ya da seviye dönüştürücü LV; VBUS → seviye dönüştürücü HV (yalnız BTS7960'lı araç); GND ortak.",
    "dikkat": "Jetson'dan 200 ms komut gelmezse Pico motorları durdurmalı (yazılımda)."
   },
   {
    "id": "vnh",
    "f": "08_vnh5019",
    "img": "p_vnh5019",
-   "t": "Pololu Dual VNH5019",
-   "adim": "Adım 4",
-   "adet": "2 adet",
-   "nedir": "Çift kanallı motor sürücü: kanal başına 12 A sürekli, besleme 5,5–24 V.",
-   "isi": "Pico'nun zayıf sinyalini motorların çektiği yüksek akıma çevirir. Hızı ve yönü ayarlar.",
+   "t": "Motor sürücü: Pololu VNH5019 / BTS7960",
+   "adim": "Adım 4 ve 9",
+   "adet": "Pololu ×1 (1. araç) · BTS7960 ×3 (2. araç 2 + 1 yedek)",
+   "nedir": "Pico'nun zayıf sinyalini motorların çektiği yüksek akıma çeviren kart. 1. araçta Pololu Dual VNH5019 (tek kartta 2 motor, kanal başına 12 A). 2. araçta iki BTS7960 (her kart 1 motor, 43 A).",
+   "isi": "Arka iki motorun hızını ve yönünü ayarlar. Kod iki kartı da sürer: main.py'de SURUCU = \"VNH5019\" ya da \"BTS7960\".",
    "tak": [
-    "Alt kata, motorlara yakın sabitle.",
-    "Sol motoru M1A / M1B'ye, sağ motoru M2A / M2B'ye bağla.",
-    "VIN / GND'yi motor kesme şalterinden gelen kola bağla.",
-    "Sinyal pinlerini Pico'ya pin planına göre bağla."
+    "Pololu (1. araç): alt kata, motorlara yakın sabitle. Sol motor → M1A / M1B, sağ motor → M2A / M2B. VIN / GND ← motor kesme şalteri.",
+    "Pololu sinyal: GP2 → M1INA, GP3 → M1INB, GP4 → M1PWM, GP6 → M2INA, GP7 → M2INB, GP8 → M2PWM, Pico 3V3 → VDD, GND → GND. Seviye dönüştürücü yok.",
+    "BTS7960 (2. araç): iki kartı yan yana vidala. Motor kesme şalterinden gelen hattı XT60 Y ile böl → iki kartın B+ / B−. Motor → M+ / M−.",
+    "BTS7960 sinyal (seviye dönüştürücüden): GP2 → sol RPWM, GP3 → sol LPWM, GP4 → sol R_EN + L_EN; GP6 / GP7 / GP8 → sağ kart aynısı. VCC ← Pico VBUS (5 V), GND ortak. R_IS, L_IS boş."
    ],
-   "bag": "Güç: motor kesme şalteri → VIN / GND. Sinyal: Pico (INA, INB, PWM). VDD ← Pico 3V3.",
-   "dikkat": "Motor kesme şalteri yalnızca motorları durdurur; Jetson açık kalır."
+   "bag": "Güç: motor kesme şalteri → sürücü (Pololu VIN / GND · BTS7960 B+ / B−). Sinyal: Pico GP2–GP8. Pololu doğrudan 3,3 V; BTS7960 seviye dönüştürücüden 5 V.",
+   "dikkat": "Motor kesme şalteri yalnızca motorları durdurur; Jetson açık kalır. Pico'ya yüklenen main.py'deki SURUCU, araçtaki karta uymazsa motorlar dönmez."
   },
   {
    "id": "batarya",
    "f": "09_batarya",
    "img": "p_batarya",
-   "t": "ProFuse 3S Li-Po batarya",
+   "t": "3S Li-Po batarya (2200 / 4200 mAh)",
    "adim": "Adım 3",
-   "adet": "2 adet (2 daha önerilir)",
-   "nedir": "3 hücreli Li-Po: 11,1 V (dolu 12,6 V), 2200 mAh, 40C, XT60 fiş.",
-   "isi": "Aracın bütün enerjisi: motorlar, Jetson ve servo (UBEC üzerinden).",
+   "adet": "2200 mAh ×3 · Tinylab 4200 mAh ×2 (deneme)",
+   "nedir": "3 hücreli Li-Po: 11,1 V (dolu 12,6 V). ProFuse 2200 mAh 40C (≈190 g, XT60) yarış için. Tinylab 4200 mAh 40C (daha ağır) deneme için.",
+   "isi": "Aracın bütün enerjisi: motorlar, Jetson ve servo (UBEC üzerinden). İki tipi pistte karşılaştır: sığma, ağırlık, hız, süre.",
    "tak": [
-    "Alt kata, ortaya koy.",
-    "Cırt cırt bantla sabitle.",
+    "Alt kata, ortaya koy; cırt cırt bantla sabitle.",
     "XT60 ucu kolay sökülecek yöne baksın.",
+    "Tinylab'ın fişi XT60 değilse XT60 erkek lehimle (52'li setten), kırmızı = +.",
     "Montaj bitene kadar fişi takma."
    ],
    "bag": "XT60 → 15 A sigorta → ana şalter → XT60 Y.",
-   "dikkat": "Hücre başına 3,5 V'a (toplam 10,5 V) inince şarja al. Balanslı şarj cihazıyla, güvenlik çantasında şarj et."
+   "dikkat": "Hücre başına 3,5 V'a (toplam 10,5 V) inince şarja al. Balanslı şarj cihazıyla, LiPo çantasında şarj et ve sakla."
   },
   {
    "id": "ubec",
@@ -390,17 +393,17 @@
    "t": "Şalter ve sigorta",
    "adim": "Adım 5 ve 11",
    "adet": "Araç başına 2 şalter + sigortalar",
-   "nedir": "İki KCD1 şalter ve bıçak sigorta yuvası: 15 A ana sigorta, 5 A Jetson sigortası.",
+   "nedir": "İki KCD1 şalter ve bıçak sigorta yuvası: 15 A ana sigorta, 4 A Jetson sigortası.",
    "isi": "Sigorta kısa devrede hattı keser, yangını önler. Ana şalter aracı açıp kapatır; motor kesme şalteri yalnızca motorları durdurur.",
    "tak": [
     "15 A sigortayı bataryadan hemen sonra ana hatta bağla.",
     "Ana şalteri sigortadan sonra bağla.",
-    "Motor kesme şalterini motor kolunda, VNH5019'dan önce bağla.",
-    "Jetson koluna 5 A sigorta koy.",
+    "Motor kesme şalterini motor kolunda, motor sürücüden önce bağla.",
+    "Jetson koluna 4 A sigorta koy.",
     "İki şalteri kolay ulaşılan kontrol paneline tak."
    ],
-   "bag": "Batarya → 15 A sigorta → ana şalter → XT60 Y → motor kesme → VNH5019; ayrıca 5 A sigorta → Jetson.",
-   "dikkat": "5 A sigorta ×4 henüz alınmadı (tek eksik)."
+   "bag": "Batarya → 15 A sigorta → ana şalter → XT60 Y → motor kesme → motor sürücü; ayrıca 4 A sigorta → Jetson.",
+   "dikkat": "KCD1 şalter yüksek akımda ısınabilir; motor kolunda ısınırsa daha güçlü bir şalterle değiştir. Sigorta yanarsa önce kısa devreyi bul."
   },
   {
    "id": "baslat",
@@ -425,16 +428,17 @@
    "img": "p_seviye",
    "t": "Seviye dönüştürücü",
    "adim": "Adım 9",
-   "adet": "5 adet · 2 takılı + 3 yedek",
+   "adet": "5 adet · 2. araçta 2 takılı + 3 yedek",
    "nedir": "4 kanallı, çift yönlü dönüştürücü: 3,3 V ↔ 5 V.",
-   "isi": "Pico 3,3 V ile çalışır. 5 V isteyen bir sinyal olursa güvenle çevirir, Pico pinlerini korur.",
+   "isi": "Pico 3,3 V ile çalışır. BTS7960 kartı 5 V sinyal ister. Dönüştürücü 6 sinyali 5 V'a çevirir, Pico'yu korur.",
    "tak": [
     "Pin başlıklarını lehimle.",
-    "LV → 3,3 V, HV → 5 V, GND → ortak GND.",
-    "Pico pinini LV tarafına, 5 V cihazı HV tarafına bağla."
+    "LV ← Pico 3V3(OUT), HV ← Pico VBUS (5 V), iki taraftaki GND ← ortak GND.",
+    "1. dönüştürücü: LV1–LV3 ← GP2, GP3, GP4; HV1–HV3 → sol kart RPWM, LPWM, EN.",
+    "2. dönüştürücü: LV1–LV3 ← GP6, GP7, GP8; HV1–HV3 → sağ kart RPWM, LPWM, EN."
    ],
-   "bag": "Yalnızca 5 V sinyal isteyen bir cihaz varsa, Pico ile o cihaz arasına.",
-   "dikkat": "VNH5019 3,3 V sinyalle doğrudan çalışır; dönüştürücü yalnızca gerekirse."
+   "bag": "Yalnız BTS7960'lı araçta: Pico (LV tarafı) ↔ BTS7960 (HV tarafı).",
+   "dikkat": "Pololu'lu araçta gerekmez; Pololu 3,3 V sinyalle doğrudan çalışır."
   },
   {
    "id": "kablolar",
@@ -457,49 +461,82 @@
  ],
  "pins": [
   [
-   "GP2 · GP3",
-   "M1INA · M1INB",
-   "Sol motor yönü"
+   "GP2",
+   "M1INA",
+   "Sol kart RPWM",
+   "Sol motor"
+  ],
+  [
+   "GP3",
+   "M1INB",
+   "Sol kart LPWM",
+   "Sol motor"
   ],
   [
    "GP4",
    "M1PWM",
-   "Sol motor hızı"
+   "Sol kart R_EN + L_EN (birleşik)",
+   "Sol motor"
   ],
   [
-   "GP6 · GP7",
-   "M2INA · M2INB",
-   "Sağ motor yönü"
+   "GP6",
+   "M2INA",
+   "Sağ kart RPWM",
+   "Sağ motor"
+  ],
+  [
+   "GP7",
+   "M2INB",
+   "Sağ kart LPWM",
+   "Sağ motor"
   ],
   [
    "GP8",
    "M2PWM",
-   "Sağ motor hızı"
+   "Sağ kart R_EN + L_EN (birleşik)",
+   "Sağ motor"
   ],
   [
    "GP15",
-   "Servo sinyal",
+   "Servo sinyal (turuncu/sarı)",
+   "Servo sinyal (turuncu/sarı)",
    "Direksiyon · 50 Hz"
   ],
   [
    "GP16",
+   "Başlat butonu → GND",
    "Başlat butonu → GND",
    "İç pull-up açık"
   ],
   [
    "GP17",
    "330 Ω → LED → GND",
+   "330 Ω → LED → GND",
    "Hazır ışığı"
   ],
   [
-   "3V3(OUT)",
-   "VNH5019 VDD",
-   "Mantık beslemesi"
+   "3V3(OUT) · pin 36",
+   "Pololu VDD",
+   "Seviye dönüştürücü LV",
+   "3,3 V mantık"
+  ],
+  [
+   "VBUS · pin 40",
+   "—",
+   "Seviye dönüştürücü HV + iki kartın VCC'si",
+   "5 V (USB'den)"
   ],
   [
    "GND",
-   "Ortak GND",
-   "Bütün toprak hatları"
+   "Pololu GND",
+   "Dönüştürücü GND + kartların GND'si",
+   "Ortak GND"
+  ],
+  [
+   "main.py",
+   "SURUCU = \"VNH5019\"",
+   "SURUCU = \"BTS7960\"",
+   "Thonny'de ayarla"
   ]
  ],
  "kartlar": [

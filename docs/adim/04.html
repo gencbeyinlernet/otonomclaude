@@ -18,9 +18,9 @@
 <div class="stage"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../site/klip/adim_04.jpg"><img class="anim" src="../site/anim/adim_04.webp" alt="Motor sürücüyü bağla animasyonu" loading="eager" width="480" height="270"></picture><p class="cap">Hareketli anlatım. <a href="../site/klip/adim_04.mp4">Videoyu tam ekran aç</a></p>
 <img src="../site/img/adim04.jpg" alt="Motor sürücüyü bağla resmi" loading="lazy" style="border-radius:18px;margin-top:16px;box-shadow:var(--sh)"></div>
 <div>
- <div class="box"><h3><span class="ic">🔧</span>Yapılacaklar</h3><ol class="steps"><li>VNH5019&#x27;u motorlara yakın sabitle.</li><li>Sol motor → M1A / M1B.</li><li>Sağ motor → M2A / M2B.</li><li>VIN / GND: motor kesme şalterinden.</li></ol></div>
- <div class="box "><h3><span class="ic">!</span>Not</h3><p>Motor ters dönerse iki ucunu yer değiştir ya da yazılımda düzelt.</p></div>
- <div class="box"><h3><span class="ic">▣</span>Bu adımın parçaları</h3><div class="chips"><a href="../parca/vnh.html"><img src="../site/img/p_vnh5019.jpg" alt="">Pololu Dual VNH5019</a></div></div>
+ <div class="box"><h3><span class="ic">🔧</span>Yapılacaklar</h3><ol class="steps"><li>1. araç (Pololu Dual VNH5019): kartı alt kata, motorlara yakın sabitle. Sol motor → M1A / M1B, sağ motor → M2A / M2B. VIN / GND ← motor kesme şalteri.</li><li>2. araç (BTS7960 ×2): her motora bir kart. Sol motor → sol kartın M+ / M−, sağ motor → sağ kartın M+ / M−.</li><li>BTS7960 gücü: motor kesme şalterinden gelen hattı XT60 Y ile ikiye böl → iki kartın B+ / B− vidalı girişi.</li><li>BTS7960 kartları büyük (≈5 × 5 cm, soğutuculu): ikisini yan yana, soğutucuları açıkta kalacak şekilde vidala.</li></ol></div>
+ <div class="box "><h3><span class="ic">!</span>Not</h3><p>Kırmızı = +, siyah = −. B+ / B−&#x27;yi ters bağlamak kartı yakar; bataryayı takmadan önce multimetreyle kontrol et.</p></div>
+ <div class="box"><h3><span class="ic">▣</span>Bu adımın parçaları</h3><div class="chips"><a href="../parca/vnh.html"><img src="../site/img/p_vnh5019.jpg" alt="">Motor sürücü: Pololu VNH5019 / BTS7960</a></div></div>
 </div></div>
 <div class="wrap"><nav class="pager"><a href="03.html"><small>← Adım 3</small>Bataryayı yerleştir</a><a class="next" href="05.html"><small>Adım 5 →</small>Güç dağıtımını kur</a></nav></div></section>
 </main>
