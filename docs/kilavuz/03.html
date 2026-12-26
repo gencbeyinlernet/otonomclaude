@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kılavuz 3: Jetson kurulumu (masa başında) · Otonom Araç</title>
+<meta name="description" content="Wi-Fi kartını çıkar, SSD&#x27;yi tak, işletim sistemini (JetPack 6.2) kur.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="../site/giris.js"></script>
+<link rel="stylesheet" href="../site/tasarim.css">
+<link rel="stylesheet" href="../site/kilavuz.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
+<section class="page-hero"><div class="wrap"><div class="crumb"><a href="../kilavuz.html">← Kılavuz</a></div><span class="eyebrow">Bölüm 3 / 14</span><h1>Jetson kurulumu (masa başında)</h1><p>Wi-Fi kartını çıkar, SSD&#x27;yi tak, işletim sistemini (JetPack 6.2) kur. <b>Süre: 2–3 saat (indirme dahil)</b></p></div></section><section class="band"><div class="wrap ka">
+<aside class="ka-yan"><div class="box"><h3><span class="ic">≡</span>Bu bölümde</h3><nav class="ka-ic"><a href="#a1">3.1 Wi-Fi kartını çıkar</a><a href="#a2">3.2 SSD&#x27;yi tak</a><a href="#a3">3.3 Yol A (önerilen): SDK Manager ile SSD&#x27;ye kur</a><a href="#a4">3.4 Yol B (yalnız Windows varsa): microSD kart ile kur</a><a href="#a5">3.5 İlk açılış</a><a href="#a6">3.6 Gerekli programları kur</a><a href="#a7">3.7 Hızı en yükseğe al</a></nav></div>
+<div class="box"><h3><span class="ic">🔧</span>Aletler</h3><ul class="ka-alet"><li>Küçük yıldız tornavida</li><li>DisplayPort ekran (ya da DP–HDMI adaptör)</li><li>USB klavye ve fare</li><li>Ethernet kablosu</li><li>USB-C kablo (veri destekli)</li><li>Ubuntu 22.04 yüklü bir bilgisayar (Yol A) ya da 128 GB microSD + Windows bilgisayar (Yol B)</li></ul></div></aside>
+<div class="ka-ana">
+<div class="box"><h3><span class="ic">▣</span>Bu bölümde gerekenler</h3><div class="pkler"><div class="pk"><img src="../site/img/p_jetson.jpg" alt="Jetson Orin Nano Super geliştirme kiti" loading="lazy"><div><b>Jetson Orin Nano Super geliştirme kiti</b><span class="et">3B çizim</span><p>Büyük siyah soğutuculu, fanlı kart. Kutusunda 19 V adaptör var. Arkada USB, Ethernet, DisplayPort ve yuvarlak güç girişi.</p><a href="https://openzeka.com/urun/nvidia-jetson-orin-nano-developer-kit/" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_ssd.jpg" alt="500 GB NVMe SSD" loading="lazy"><div><b>500 GB NVMe SSD</b><span class="et">3B çizim</span><p>Sakız boyunda (22 × 80 mm) ince kart. Bir ucunda altın renkli bağlantı dişleri, diğer ucunda vida yarığı.</p><a href="https://www.trendyol.com/wd/blue-sn580-wds500g3b0e-500gb-4000-3600mb-s-m-2-2280-pcie-4-0-nvme-ssd-p-764861298" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div></div></div>
+<section class="ka-adim" id="a1"><h2><span class="an">3.1</span>Wi-Fi kartını çıkar</h2><ol class='steps'><li>Jetson&#x27;un fişi takılı olmasın. Statik elektrik için önce metal bir yüzeye dokun.</li><li>Jetson modülü (soğutuculu kart) taşıyıcı karta iki vidayla tutturulmuştur. Bu iki vidayı sök. Modül eğik şekilde hafifçe kalkar; dışarı doğru kaydırarak çıkar.</li><li>Altında M.2 Key E yuvasında Wi-Fi kartı vardır. Üzerindeki iki ince anten kablosunu tırnağınla dikkatle yukarı çekerek çıkar, vidasını sök, kartı çıkar.</li><li>Anten kablolarını bantla kenara sabitle. Wi-Fi kartını zarfa koy; yarışta hakem sorarsa gösterirsin.</li><li>Modülü aynı eğikle yuvasına sok, aşağı bastır, iki vidasını tak.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Kural: araçta kablosuz bağlantı olmayacak. Kartı şimdi çıkarırsan unutmazsın. İnternet için Ethernet kablosu kullan.</p></div></section><section class="ka-adim" id="a2"><h2><span class="an">3.2</span>SSD&#x27;yi tak</h2><ol class='steps'><li>Taşıyıcı kartı çevir. Altta uzun M.2 Key M yuvasını bul (2280 boy, karşısında vida direği var).</li><li>SSD&#x27;yi yaklaşık 30° eğikle yuvaya sok, düz bastır, vidayla sabitle.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Kısa yuva Wi-Fi içindir; SSD oraya girmez. Zorlamadan girmiyorsa yanlış yuvadasın.</p></div></section><section class="ka-adim" id="a3"><h2><span class="an">3.3</span>Yol A (önerilen): SDK Manager ile SSD&#x27;ye kur</h2><ol class='steps'><li>Ubuntu 22.04 bilgisayara NVIDIA SDK Manager&#x27;ı kur (developer.nvidia.com/sdk-manager). Ücretsiz NVIDIA hesabı gerekir.</li><li>Jetson&#x27;u kurtarma moduna al: güç kapalıyken J14 başlığındaki FC REC ile GND pinlerini bir jumper ile birleştir. Jetson&#x27;un USB-C portunu Ubuntu bilgisayara bağla. 19 V adaptörü tak.</li><li>SDK Manager&#x27;ı aç. Hedef: Jetson Orin Nano (8 GB) Developer Kit. JetPack 6.2 seç.</li><li>Yükleme ekranında depolama olarak NVMe&#x27;yi seç. Kullanıcı adı: otonom. Şifreyi bir yere yaz.</li><li>Yükleme bitince gücü kes, jumper&#x27;ı çıkar.</li></ol><figure class="semakap"><svg class="sema" viewBox="0 0 980 600" role="img" aria-label="Jetson bağlantı noktaları" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<path d="M220.0 60.0 L326.7 60.0 L326.7 150.0" stroke="#dc2626" class="iz"/>
+<path d="M220.0 60.0 L326.7 60.0 L326.7 150.0" stroke="#dc2626" class="k" pathLength="1" style="animation-delay:0.30s"/>
+<path d="M480.0 150.0 L474.0 55.0 L760.0 55.0" stroke="#2563eb" class="iz"/>
+<path d="M480.0 150.0 L474.0 55.0 L760.0 55.0" stroke="#2563eb" class="k" pathLength="1" style="animation-delay:0.75s"/>
+<path d="M480.0 150.0 L486.0 120.0 L730.0 120.0 L730.0 195.0 L760.0 195.0" stroke="#16a34a" class="iz"/>
+<path d="M480.0 150.0 L486.0 120.0 L730.0 120.0 L730.0 195.0 L760.0 195.0" stroke="#16a34a" class="k" pathLength="1" style="animation-delay:1.20s"/>
+<path d="M633.3 150.0 L633.3 135.0 L745.0 135.0 L745.0 345.0 L760.0 345.0" stroke="#64748b" class="iz"/>
+<path d="M633.3 150.0 L633.3 135.0 L745.0 135.0 L745.0 345.0 L760.0 345.0" stroke="#64748b" class="k" pathLength="1" style="animation-delay:1.65s"/>
+<rect x="250" y="150" width="460" height="300" rx="10" fill="#fff" stroke="#14532d" stroke-width="2.5"/>
+<rect x="250" y="150" width="460" height="26" rx="10" fill="#14532d"/><rect x="250" y="164" width="460" height="12" fill="#14532d"/>
+<text x="480.0" y="168" class="kb">Jetson Orin Nano geliştirme kiti</text>
+<text x="480.0" y="442" class="ka">şematik çizim · yerleşim için kartın üzerindeki yazılara bak</text>
+<rect x="20" y="20" width="200" height="80" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+<rect x="20" y="20" width="200" height="26" rx="10" fill="#2563eb"/><rect x="20" y="34" width="200" height="12" fill="#2563eb"/>
+<text x="120.0" y="38" class="kb">Batarya kolu</text>
+<text x="120.0" y="92" class="ka">4 A sigorta → DC fiş</text>
+<rect x="760" y="20" width="200" height="70" rx="10" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+<rect x="760" y="20" width="200" height="26" rx="10" fill="#334155"/><rect x="760" y="34" width="200" height="12" fill="#334155"/>
+<text x="860.0" y="38" class="kb">Arducam</text>
+<text x="860.0" y="82" class="ka">USB kablo</text>
+<rect x="760" y="160" width="200" height="70" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+<rect x="760" y="160" width="200" height="26" rx="10" fill="#15803d"/><rect x="760" y="174" width="200" height="12" fill="#15803d"/>
+<text x="860.0" y="178" class="kb">Pico</text>
+<text x="860.0" y="222" class="ka">micro USB kablo</text>
+<rect x="760" y="300" width="200" height="90" rx="10" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+<rect x="760" y="300" width="200" height="26" rx="10" fill="#475569"/><rect x="760" y="314" width="200" height="12" fill="#475569"/>
+<text x="860.0" y="318" class="kb">Dizüstü (geliştirme)</text>
+<text x="860.0" y="382" class="ka">SSH · 192.168.55.1</text>
+<circle cx="326.7" cy="150.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="326.7" y="168.0" class="pe" text-anchor="middle"></text>
+<circle cx="403.3" cy="150.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="403.3" y="168.0" class="pe" text-anchor="middle"></text>
+<circle cx="480.0" cy="150.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="480.0" y="168.0" class="pe" text-anchor="middle"></text>
+<circle cx="556.7" cy="150.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="556.7" y="168.0" class="pe" text-anchor="middle"></text>
+<circle cx="633.3" cy="150.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="633.3" y="168.0" class="pe" text-anchor="middle"></text>
+<circle cx="403.3" cy="450.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="403.3" y="441.0" class="pe" text-anchor="middle"></text>
+<circle cx="556.7" cy="450.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="556.7" y="441.0" class="pe" text-anchor="middle"></text>
+<circle cx="220.0" cy="60.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="211.0" y="64.0" class="pe" text-anchor="end">5,5 × 2,5 · iç uç +</text>
+<circle cx="760.0" cy="55.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="769.0" y="59.0" class="pe" text-anchor="start">USB</text>
+<circle cx="760.0" cy="195.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="769.0" y="199.0" class="pe" text-anchor="start">USB</text>
+<circle cx="760.0" cy="345.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="769.0" y="349.0" class="pe" text-anchor="start">USB-C kablo</text>
+<g class="no" style="animation-delay:0.30s"><circle cx="273.3" cy="60.0" r="11" fill="#dc2626"/><text x="273.3" y="64.5">1</text></g>
+<g class="no" style="animation-delay:0.75s"><circle cx="617.0" cy="55.0" r="11" fill="#2563eb"/><text x="617.0" y="59.5">2</text></g>
+<g class="no" style="animation-delay:1.20s"><circle cx="608.0" cy="120.0" r="11" fill="#16a34a"/><text x="608.0" y="124.5">3</text></g>
+<g class="no" style="animation-delay:1.65s"><circle cx="745.0" cy="240.0" r="11" fill="#64748b"/><text x="745.0" y="244.5">4</text></g>
+<text x="326" y="196" fill="#14532d" font-size="12" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">DC IN</text>
+<text x="403" y="196" fill="#14532d" font-size="12" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">DisplayPort</text>
+<text x="480" y="196" fill="#14532d" font-size="12" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">USB-A ×4</text>
+<text x="556" y="196" fill="#14532d" font-size="12" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">Ethernet</text>
+<text x="633" y="196" fill="#14532d" font-size="12" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">USB-C</text>
+<text x="403" y="414" fill="#14532d" font-size="12" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">J14: FC REC · GND</text>
+<text x="556" y="414" fill="#14532d" font-size="12" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">Altta: M.2 SSD yuvası</text>
+<text x="480" y="270" fill="#64748b" font-size="14" font-family="Inter,sans-serif" text-anchor="middle">Modül + soğutucu + fan</text>
+<text x="480" y="292" fill="#64748b" font-size="12" font-family="Inter,sans-serif" text-anchor="middle">Wi-Fi kartı modülün altında (M.2 Key E)</text>
+<text x="480" y="312" fill="#64748b" font-size="12" font-family="Inter,sans-serif" text-anchor="middle">microSD yuvası modülün altında</text>
+<text x="20" y="500" fill="#dc2626" font-size="13" font-family="Inter,sans-serif" font-weight="700">Masa başında: DC girişine kutudaki 19 V adaptör. Araçta: batarya kolu. İkisi aynı anda takılmaz.</text>
+<text x="20" y="522" fill="#64748b" font-size="13" font-family="Inter,sans-serif">J14 başlığındaki FC REC ile GND kısa devre edilip güç verilirse Jetson kurtarma moduna girer (SDK Manager için).</text>
+<text x="20" y="544" fill="#64748b" font-size="13" font-family="Inter,sans-serif">USB-C kablosu dizüstüne takılınca Jetson&#x27;a 192.168.55.1 adresiyle bağlanılır (kablosuz değil, kurallara uygun).</text>
+<text x="20" y="566" fill="#64748b" font-size="13" font-family="Inter,sans-serif">Ethernet yalnız internet için (güncelleme, kod indirme). Yarışta Ethernet ve Wi-Fi takılı olmaz.</text>
+</svg><figcaption><button type="button" class="btn ghost tekrar">▶ Kabloları yeniden çiz</button> Şema ölçekli değildir; pin adlarını kartın üzerindeki yazıdan oku.</figcaption></figure></section><section class="ka-adim" id="a4"><h2><span class="an">3.4</span>Yol B (yalnız Windows varsa): microSD kart ile kur</h2><ol class='steps'><li>Jetson&#x27;u microSD&#x27;siz 19 V adaptörle aç, ekrana bak. Açılışta NVIDIA logosu ve donanım yazılımı (firmware) sürümü görünür.</li><li>Sürüm 36 ile başlıyorsa: NVIDIA&#x27;nın Jetson Orin Nano Developer Kit için JetPack 6.2 &#x27;SD Card Image&#x27; dosyasını indir, Balena Etcher ile 128 GB microSD&#x27;ye yaz, kartı Jetson&#x27;un modülünün altındaki yuvaya tak, aç.</li><li>Sürüm 35 ile başlıyorsa: önce donanım yazılımını güncellemek gerekir. NVIDIA&#x27;nın Jetson Orin Nano &#x27;Initial Setup&#x27; rehberindeki güncelleme adımlarını uygula ya da Yol A&#x27;yı kullan.</li><li>Bu yolda sistem microSD&#x27;den çalışır; SSD boş kalır. Yarıştan önce Yol A ile SSD&#x27;ye geçmek daha hızlıdır.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Menü ve dosya adları NVIDIA&#x27;nın sayfasındaki güncel adlarla aynı olmalı; sayfadaki sürüm numarasına dikkat et (JetPack 6.2, Orin Nano Developer Kit).</p></div></section><section class="ka-adim" id="a5"><h2><span class="an">3.5</span>İlk açılış</h2><ol class='steps'><li>Ekranı DisplayPort&#x27;tan (ya da DP–HDMI adaptörle), klavye ve fareyi USB&#x27;den tak. 19 V adaptörle aç.</li><li>Kurulum ekranında dil, saat dilimi (İstanbul), kullanıcı adı otonom ve şifreni gir. Yol A&#x27;da bu bilgileri SDK Manager sorduysa bu ekran gelmez.</li><li>Ethernet kablosunu okulun ağına tak.</li></ol></section><section class="ka-adim" id="a6"><h2><span class="an">3.6</span>Gerekli programları kur</h2><ol class='steps'><li>Terminali aç: Ctrl + Alt + T. Aşağıdaki satırları sırayla kopyala, yapıştır, Enter&#x27;a bas. Şifre sorarsa yaz (yazarken görünmez).</li></ol><div class="term"><pre>sudo apt update
+sudo apt install -y python3-serial python3-numpy v4l-utils git python3-pip
+python3 -c &quot;import cv2; print(cv2.__version__)&quot;
+sudo usermod -aG dialout,video otonom
+sudo systemctl disable --now ModemManager
+cd ~ &amp;&amp; git clone https://github.com/gencbeyinlernet/otonomclaude.git</pre></div><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>3. satır bir sürüm numarası yazmalı (ör. 4.x). Hata verirse: sudo apt install -y python3-opencv. 4. satırdan sonra oturumu kapatıp yeniden aç.</p></div></section><section class="ka-adim" id="a7"><h2><span class="an">3.7</span>Hızı en yükseğe al</h2><ol class='steps'><li>Ekranın sağ üstündeki güç menüsünden MAXN SUPER modunu seç.</li><li>Terminalde: sudo jetson_clocks</li></ol></section>
+<div class="box ok"><h3><span class="ic">✓</span>Bölüm bitti mi? Kontrol listesi</h3><ul class="ka-kontrol"><li><label><input type="checkbox" data-k="k3-0"> Wi-Fi kartı çıkarıldı, zarfta.</label></li><li><label><input type="checkbox" data-k="k3-1"> SSD takılı ve vidalı.</label></li><li><label><input type="checkbox" data-k="k3-2"> Jetson açılıyor, masaüstü geliyor.</label></li><li><label><input type="checkbox" data-k="k3-3"> python3 -c &quot;import cv2, serial, numpy&quot; hata vermiyor.</label></li><li><label><input type="checkbox" data-k="k3-4"> ~/otonomclaude/kod/jetson klasörü var.</label></li><li><label><input type="checkbox" data-k="k3-5"> MAXN SUPER modu seçili.</label></li></ul>
+<p class="small">İşaretler bu tarayıcıda saklanır. Hepsi işaretli değilse sonraki bölüme geçme.</p></div>
+<nav class="pager"><a href="02.html"><small>← Bölüm 2</small>Lehim işleri (masa başında)</a><a class="next" href="04.html"><small>Bölüm 4 →</small>Uzaktan bağlantı ve kod yükleme</a></nav>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller çoğunlukla 3B çizimdir (Pico fotoğrafı: Raspberry Pi Ltd, CC BY-SA 4.0); ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="../kilavuz.html">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+<a class="btn btn-acc fab" href="../asistan.html">Soru sor</a>
+<script>
+(function(){
+ document.querySelectorAll('input[data-k]').forEach(function(c){var k='kv-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+  c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}});});
+ document.querySelectorAll('.ilerleme').forEach(function(s){var b=s.dataset.b,n=+s.dataset.n,t=0;for(var i=0;i<n;i++){try{if(localStorage.getItem('kv-k'+b+'-'+i)==='1')t++}catch(e){}}
+  s.textContent=t===n?'✓ Tamamlandı':(t+' / '+n+' kontrol');if(t===n)s.classList.add('tam');});
+ document.querySelectorAll('.tekrar').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('figure'),s=f.querySelector('svg'),y=s.cloneNode(true);s.replaceWith(y);});});
+})();
+</script>
+</body></html>

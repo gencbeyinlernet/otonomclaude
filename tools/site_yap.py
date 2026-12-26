@@ -26,7 +26,7 @@ e = html.escape
 REPO = "https://github.com/gencbeyinlernet/otonomclaude"
 DAL = "claude/quirky-keller-atwspp"
 
-NAV = [("urunler.html", "Malzeme"), ("parcalar.html", "Parçalar"), ("montaj.html", "Montaj"), ("baglanti.html", "Kablolama"),
+NAV = [("kilavuz.html", "Kılavuz"), ("urunler.html", "Malzeme"), ("parcalar.html", "Parçalar"), ("montaj.html", "Montaj"), ("baglanti.html", "Kablolama"),
        ("yazilim.html", "Kurulum"), ("kod.html", "Kodlar"), ("gorevler.html", "Görevler"),
        ("simulasyon.html", "Simülasyon"), ("sunum.html", "Sunum"), ("gorseller.html", "Resimler"),
        ("videolar.html", "Videolar"), ("indir.html", "İndir"), ("asistan.html", "Asistan")]
@@ -47,7 +47,9 @@ def sayfa(yol, baslik, aciklama, govde, aktif=None, betik=""):
 <meta name="description" content="{d}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="{R}site/giris.js"></script>
 <link rel="stylesheet" href="{R}site/tasarim.css">
+<link rel="stylesheet" href="{R}site/kilavuz.css">
 </head><body>
 <a class="skip" href="#ana">İçeriğe geç</a>
 <header class="top"><div class="wrap">
@@ -59,15 +61,15 @@ def sayfa(yol, baslik, aciklama, govde, aktif=None, betik=""):
 {govde}
 </main>
 <footer class="foot"><div class="wrap">
-<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller 3B çizimdir; ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller çoğunlukla 3B çizimdir (Pico fotoğrafı: Raspberry Pi Ltd, CC BY-SA 4.0); ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
 <div><b>Sırayla</b>{alt1}</div><div><b>Diğer</b>{alt2}<a href="{repo}">GitHub deposu</a></div>
 </div></footer>
 {fab}
 {betik}
 </body></html>
 """.format(t=e(baslik + (" · Otonom Araç" if yol != "index.html" else "")), d=e(aciklama), R=R, nav=nav, govde=govde,
-           alt1="".join('<a href="%s%s">%s</a>' % (R, h, e(t)) for h, t in NAV[:8]),
-           alt2="".join('<a href="%s%s">%s</a>' % (R, h, e(t)) for h, t in NAV[8:]), repo=REPO, fab=fab, betik=betik)
+           alt1="".join('<a href="%s%s">%s</a>' % (R, h, e(t)) for h, t in NAV[:9]),
+           alt2="".join('<a href="%s%s">%s</a>' % (R, h, e(t)) for h, t in NAV[9:]), repo=REPO, fab=fab, betik=betik)
     del alt
     hedef = os.path.join(DOCS, yol)
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
@@ -146,7 +148,7 @@ def ana_sayfa():
   <span class="eyebrow">MEB Robot Yarışması · Otonom Araç</span>
   <h1>Sıfırdan yarışmaya: <em>kendi kendine giden</em> araç</h1>
   <p>Hiç bilmeyen biri bile bu sitedeki 6 adımı sırayla izleyerek aracı kurar, programlar ve pistte çalıştırır.</p>
-  <div class="btns"><a class="btn btn-acc" href="parcalar.html">1. adımdan başla →</a><a class="btn btn-ghost" href="simulasyon.html">Simülasyonu izle</a><a class="btn btn-ghost" href="sunum.html">Sunum</a></div>
+  <div class="btns"><a class="btn btn-acc" href="kilavuz.html">Kurulum kılavuzuyla başla →</a><a class="btn btn-ghost" href="parcalar.html">Parçalar</a><a class="btn btn-ghost" href="simulasyon.html">Simülasyonu izle</a><a class="btn btn-ghost" href="sunum.html">Sunum</a></div>
   <div class="stats"><div class="stat"><b>600</b><span>görev puanı</span></div><div class="stat"><b>240 sn</b><span>süre sınırı</span></div><div class="stat"><b>14</b><span>parça</span></div><div class="stat"><b>12</b><span>montaj adımı</span></div></div>
  </div>
  <img class="hero-img" src="site/img/f_front.jpg" alt="Bitmiş otonom araç, önden 3B çizim" width="960" height="540">
@@ -237,6 +239,7 @@ def montaj():
         % (i + 1, anim("", "adim_%02d" % (i + 1), s[0] + " animasyonu"), i + 1, e(s[0]), e(s[2][0])) for i, s in enumerate(ADIM))
     bolum = "".join('<li><button data-t="%d"><time>%d:%02d</time>%s</button></li>' % (s, s // 60, s % 60, e(n)) for s, n in D["chapters"])
     govde = hero("Aracı monte et", "Önce ölç, sonra kur. Montaj boyunca batarya takılı olmasın. İkinci araç aynı adımlarla kurulur.", "2. adım")
+    govde += '<section class="band"><div class="wrap"><div class="box warn"><h3><span class="ic">→</span>Parçalar geldiyse buradan başla</h3><p>Bu sayfa montajın 3B animasyonlu özetidir. Gerçek kurulumu, lehimden Jetson kurulumuna ve kumandaya kadar sırayla <a href="kilavuz.html"><b>Kurulum kılavuzu</b></a> anlatır.</p></div></div></section>'
     govde += """<section class="band dark"><div class="wrap">
 <div class="sec-head"><h2>Bütün montaj tek videoda</h2><p class="lead">Bölüm adına basınca video oraya atlar.</p></div>
 <div class="player"><video id="vid" controls playsinline preload="metadata" poster="site/img/poster.jpg"><source src="site/montaj_720p.mp4" type="video/mp4"></video></div>
@@ -675,6 +678,9 @@ def asistan():
 
 
 def main():
+    import kilavuz
+    open(os.path.join(DOCS, "site", "kilavuz.css"), "w", encoding="utf-8").write(kilavuz.CSS)
+    kilavuz.yap(sayfa, hero, DOCS)
     ana_sayfa()
     parcalar()
     montaj()

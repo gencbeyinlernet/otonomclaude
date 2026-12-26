@@ -5,13 +5,15 @@
 <meta name="description" content="Otonom aracın Jetson ve Pico kodları, açıklamalı.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="site/giris.js"></script>
 <link rel="stylesheet" href="site/tasarim.css">
+<link rel="stylesheet" href="site/kilavuz.css">
 </head><body>
 <a class="skip" href="#ana">İçeriğe geç</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html"><i>▲</i>Otonom Araç</a>
-<nav class="nav" aria-label="Ana menü"><a href="urunler.html">Malzeme</a><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Kurulum</a><a href="kod.html" aria-current="page">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Resimler</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav>
-<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="urunler.html">Malzeme</a><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Kurulum</a><a href="kod.html" aria-current="page">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Resimler</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav></details>
+<nav class="nav" aria-label="Ana menü"><a href="kilavuz.html">Kılavuz</a><a href="urunler.html">Malzeme</a><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Kurulum</a><a href="kod.html" aria-current="page">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Resimler</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="kilavuz.html">Kılavuz</a><a href="urunler.html">Malzeme</a><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Kurulum</a><a href="kod.html" aria-current="page">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a><a href="sunum.html">Sunum</a><a href="gorseller.html">Resimler</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a></nav></details>
 </div></header>
 <main id="ana">
 <section class="page-hero"><div class="wrap"><span class="eyebrow">4. adım · Kodlar</span><h1>Arabanın kodları</h1><p>Bütün kod Türkçe açıklamalı. Pistteki bütün görevler hazır. Bilgisayarda kamera olmadan denemek için <code>sentetik_test.py</code> var: 28 testin hepsi geçiyor.</p></div></section><style>pre { line-height: 125%; }
@@ -105,9 +107,9 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <div class="arch"><div class="node"><b>Kamera</b><small>640 × 480 · 30 kare/sn</small><br><code>kamera.py</code></div><span class="ar">→</span><div class="node"><b>Kuşbakışı</b><small>yer düzlemi, 1 cm = 4 px</small><br><code>kusbakisi.py</code></div><span class="ar">→</span><div class="node"><b>Algılama</b><small>şerit · ışık · geçit · tümsek · araç · park · tabela</small><br><code>serit.py · nesneler.py · tabela.py</code></div><span class="ar">→</span><div class="node"><b>Görev yöneticisi</b><small>durum makinesi: hız + direksiyon</small><br><code>gorev.py</code></div><span class="ar">→</span><div class="node"><b>Pico</b><small>USB: S hız direksiyon</small><br><code>pico/main.py</code></div><span class="ar">→</span><div class="node"><b>Motor + servo</b><small>Pololu VNH5019 ya da BTS7960 · LD-1501MG</small></div></div>
 <div class="box" style="margin-top:22px"><h3><span class="ic">◎</span>Durum makinesi</h3><div class="fsm"><span>BEKLE_BUTON</span><i>→</i><span>BEKLE_ISIK</span><i>→</i><span>SERIT</span><i>⇄</i><span class="t">DUR_GECIT</span><span class="t">TUMSEK</span><span class="t">SOLLAMA</span><span class="t">KAVSAK_SAG</span><span class="t">KAYIP</span><i>→</i><span class="t">PARK</span><i>→</i><span>BITTI</span></div>
 <p class="small" style="margin-top:10px">Turuncu kutular görev durumları. Görev bitince araç yine SERIT (şerit takibi) durumuna döner. <a href="simulasyon.html">Simülasyonda canlı izle →</a></p></div>
-<div class="btns"><a class="btn btn-acc" href="kod.zip" download>Bütün kodları indir (ZIP, 30 KB)</a><a class="btn" href="https://github.com/gencbeyinlernet/otonomclaude/tree/claude/quirky-keller-atwspp/kod">GitHub'da kod klasörü</a><a class="btn" href="yazilim.html">Kurulum adımları</a></div>
+<div class="btns"><a class="btn btn-acc" href="kod.zip" download>Bütün kodları indir (ZIP, 31 KB)</a><a class="btn" href="https://github.com/gencbeyinlernet/otonomclaude/tree/claude/quirky-keller-atwspp/kod">GitHub'da kod klasörü</a><a class="btn" href="yazilim.html">Kurulum adımları</a></div>
 </div></section>
-<section class="band white"><div class="wrap"><div class="sec-head"><h2>Dosyalar</h2><p class="lead">Dosya adına basınca kod açılır.</p></div><details class="file" id="pico-main-py"><summary><b>pico/main.py</b><span>Pico: motorlar, direksiyon, buton, LED · 184 satır</span></summary>
+<section class="band white"><div class="wrap"><div class="sec-head"><h2>Dosyalar</h2><p class="lead">Dosya adına basınca kod açılır.</p></div><details class="file" id="pico-main-py"><summary><b>pico/main.py</b><span>Pico: motorlar, direksiyon, buton, LED · 260 satır</span></summary>
 <div class="codewrap"><p>Jetson&#x27;dan gelen hız ve direksiyon komutunu uygular. 0,2 sn komut gelmezse motorları durdurur. <a href="kod/pico/main.py" download>İndir</a> · <a href="https://github.com/gencbeyinlernet/otonomclaude/blob/claude/quirky-keller-atwspp/kod/pico/main.py">GitHub'da aç</a></p>
 <div class="code"><div class="hl"><pre><span></span><span class="c1"># Raspberry Pi Pico (MicroPython) - motor, direksiyon, buton ve LED kontrolu</span>
 <span class="c1"># Bu dosya Pico'ya "main.py" adiyla kopyalanir; Pico her acilista bunu calistirir.</span>
@@ -116,7 +118,7 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <span class="c1">#   S &lt;hiz&gt; &lt;direksiyon&gt;   hiz: -100..100 (%), direksiyon: -100 (tam sol) .. 100 (tam sag)</span>
 <span class="c1">#   L 1 / L 0              hazir LED'ini yak / sondur</span>
 <span class="c1">#   P &lt;mikrosaniye&gt;        servoya ham darbe gonder (kalibrasyon icin, ornek: P 1500)</span>
-<span class="c1">#   ?                      durum yaz</span>
+<span class="c1">#   ?                      durum yaz (surucu, hiz, direksiyon, buton, kumanda)</span>
 <span class="c1"># Pico, butona basilinca Jetson'a "BUTON" satiri yollar.</span>
 <span class="c1"># Guvenlik: 200 ms boyunca S komutu gelmezse motorlar durur.</span>
 <span class="c1">#</span>
@@ -133,11 +135,16 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <span class="c1">#   Kartlarin VCC'si 5 V (Pico VBUS, pin 40), GND'si Pico GND. R_IS / L_IS bos kalir.</span>
 <span class="c1"># Ortak:</span>
 <span class="c1">#   GP15 -&gt; servo sinyal   GP16 -&gt; baslat butonu (diger ucu GND)   GP17 -&gt; 330 ohm -&gt; LED -&gt; GND</span>
+<span class="c1">#   GP1  -&gt; FlySky iA6B alicinin iBUS SERVO cikisi (seviye donusturucu uzerinden) - YALNIZ GELISTIRME</span>
+<span class="c1">#</span>
+<span class="c1"># Kumanda (FlySky FS-i6X + iA6B, iBUS): CH5 anahtari (SwA) asagida iken arac kumandayla surulur,</span>
+<span class="c1"># Jetson komutlari yok sayilir. Sag cubuk: ileri-geri = CH2, sag-sol = CH1.</span>
+<span class="c1"># Alici takili degilse kod normal calisir. Yarismada alici sokulur (kablosuz yasak).</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">select</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">PWM</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">PWM</span><span class="p">,</span> <span class="n">UART</span>
 
 <span class="c1"># ---- Ayarlar (ilk testte kalibre edin) ----</span>
 <span class="n">SURUCU</span> <span class="o">=</span> <span class="s2">"VNH5019"</span>        <span class="c1"># bu aracta hangi kart var: "VNH5019" veya "BTS7960"</span>
@@ -149,6 +156,9 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <span class="n">DIFERANSIYEL</span> <span class="o">=</span> <span class="mf">0.25</span>       <span class="c1"># viraj icindeki tekeri yavaslatma orani (0 = kapali)</span>
 <span class="n">ZAMAN_ASIMI_MS</span> <span class="o">=</span> <span class="mi">200</span>      <span class="c1"># bu kadar sure komut gelmezse motorlar durur</span>
 <span class="n">PWM_FREKANS</span> <span class="o">=</span> <span class="mi">20000</span>       <span class="c1"># 20 kHz: iki kart da destekler, motordan ses gelmez</span>
+<span class="n">KUMANDA_MAKS_HIZ</span> <span class="o">=</span> <span class="mi">50</span>     <span class="c1"># kumandayla en yuksek hiz (%); ilk denemede dusuk tut</span>
+<span class="n">KUMANDA_ESIK</span> <span class="o">=</span> <span class="mi">1700</span>       <span class="c1"># CH5 bu degerin ustundeyse kumanda modu acik</span>
+<span class="n">KUMANDA_KAYIP_MS</span> <span class="o">=</span> <span class="mi">100</span>    <span class="c1"># bu kadar sure iBUS paketi gelmezse kumanda modu kapanir, arac durur</span>
 
 <span class="n">TAM</span> <span class="o">=</span> <span class="mi">65535</span>
 
@@ -203,6 +213,7 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <span class="n">buton</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">PULL_UP</span><span class="p">)</span>
 <span class="n">led</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>
 <span class="n">dahili_led</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>  <span class="c1"># Pico uzerindeki LED: komut geldikce yanip soner</span>
+<span class="n">ibus</span> <span class="o">=</span> <span class="n">UART</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">baudrate</span><span class="o">=</span><span class="mi">115200</span><span class="p">,</span> <span class="n">tx</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">rx</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># GP1 = iBUS girisi (GP0 bos kalir)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">servo_us</span><span class="p">(</span><span class="n">us</span><span class="p">):</span>
@@ -237,6 +248,54 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
     <span class="n">servo_us</span><span class="p">(</span><span class="n">SERVO_ORTA_US</span> <span class="o">+</span> <span class="n">d</span> <span class="o">*</span> <span class="n">SERVO_ARALIK_US</span><span class="p">)</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">IBus</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""FlySky iBUS: 115200 baud, 32 baytlik paket: 0x20 0x40, 14 kanal (2'ser bayt), 2 bayt saglama."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uart</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">uart</span> <span class="o">=</span> <span class="n">uart</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kanal</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1500</span><span class="p">]</span> <span class="o">*</span> <span class="mi">14</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">son_ms</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># son gecerli paketin zamani</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">oku</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Gelen baytlari isle. Yeni gecerli paket geldiyse True."""</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">uart</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">uart</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+        <span class="n">yeni</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tampon</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">32</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mh">0x20</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mh">0x40</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>  <span class="c1"># paket basini ara</span>
+                <span class="k">continue</span>
+            <span class="n">paket</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span><span class="p">[:</span><span class="mi">32</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span><span class="p">[</span><span class="mi">32</span><span class="p">:]</span>
+            <span class="n">toplam</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">paket</span><span class="p">[:</span><span class="mi">30</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xFFFF</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">paket</span><span class="p">[</span><span class="mi">30</span><span class="p">]</span> <span class="o">|</span> <span class="p">(</span><span class="n">paket</span><span class="p">[</span><span class="mi">31</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">8</span><span class="p">))</span> <span class="o">!=</span> <span class="p">(</span><span class="mh">0xFFFF</span> <span class="o">-</span> <span class="n">toplam</span><span class="p">):</span>
+                <span class="k">continue</span>  <span class="c1"># bozuk paket</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">14</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">kanal</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">paket</span><span class="p">[</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">i</span><span class="p">]</span> <span class="o">|</span> <span class="p">(</span><span class="n">paket</span><span class="p">[</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">i</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">8</span><span class="p">))</span> <span class="o">&amp;</span> <span class="mh">0x0FFF</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">son_ms</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
+            <span class="n">yeni</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tampon</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">128</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tampon</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">yeni</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">canli</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">son_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">son_ms</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">KUMANDA_KAYIP_MS</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">kumanda_degeri</span><span class="p">(</span><span class="n">us</span><span class="p">,</span> <span class="n">olcek</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""1000..2000 us -&gt; -olcek..olcek; ortada +-30 us olu bolge."""</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">us</span> <span class="o">-</span> <span class="mi">1500</span>
+    <span class="k">if</span> <span class="o">-</span><span class="mi">30</span> <span class="o">&lt;</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="n">olcek</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">olcek</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">d</span> <span class="o">*</span> <span class="n">olcek</span> <span class="o">/</span> <span class="mi">500</span><span class="p">)))</span>
+
+
+<span class="n">kumanda</span> <span class="o">=</span> <span class="n">IBus</span><span class="p">(</span><span class="n">ibus</span><span class="p">)</span>
+<span class="n">kumanda_modu</span> <span class="o">=</span> <span class="kc">False</span>
+
 <span class="c1"># ---- Baslangic: her sey guvenli konumda ----</span>
 <span class="n">dur</span><span class="p">()</span>
 <span class="n">servo_us</span><span class="p">(</span><span class="n">SERVO_ORTA_US</span><span class="p">)</span>
@@ -261,17 +320,20 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
                 <span class="k">continue</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">parca</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"S"</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">parca</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-                    <span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">parca</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span> <span class="nb">int</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">parca</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
-                    <span class="n">sur</span><span class="p">(</span><span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span><span class="p">)</span>
-                    <span class="n">son_komut</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
-                    <span class="n">dahili_led</span><span class="o">.</span><span class="n">toggle</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">kumanda_modu</span><span class="p">:</span>  <span class="c1"># kumanda acikken Jetson'u dinleme</span>
+                        <span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">parca</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span> <span class="nb">int</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">parca</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+                        <span class="n">sur</span><span class="p">(</span><span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span><span class="p">)</span>
+                        <span class="n">son_komut</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
+                        <span class="n">dahili_led</span><span class="o">.</span><span class="n">toggle</span><span class="p">()</span>
                 <span class="k">elif</span> <span class="n">parca</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"L"</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">parca</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
                     <span class="n">led</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">parca</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"1"</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">parca</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"P"</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">parca</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
                     <span class="n">servo_us</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">parca</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">"SERVO"</span><span class="p">,</span> <span class="n">parca</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="k">elif</span> <span class="n">parca</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"?"</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">"DURUM surucu=</span><span class="si">%s</span><span class="s2"> hiz=</span><span class="si">%d</span><span class="s2"> dir=</span><span class="si">%d</span><span class="s2"> buton=</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">SURUCU</span><span class="p">,</span> <span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">buton</span><span class="o">.</span><span class="n">value</span><span class="p">()))</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"DURUM surucu=</span><span class="si">%s</span><span class="s2"> hiz=</span><span class="si">%d</span><span class="s2"> dir=</span><span class="si">%d</span><span class="s2"> buton=</span><span class="si">%d</span><span class="s2"> kumanda=</span><span class="si">%s</span><span class="s2"> mod=</span><span class="si">%d</span><span class="s2"> CH1=</span><span class="si">%d</span><span class="s2"> CH2=</span><span class="si">%d</span><span class="s2"> CH5=</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span>
+                        <span class="n">SURUCU</span><span class="p">,</span> <span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">buton</span><span class="o">.</span><span class="n">value</span><span class="p">(),</span> <span class="s2">"var"</span> <span class="k">if</span> <span class="n">kumanda</span><span class="o">.</span><span class="n">canli</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"yok"</span><span class="p">,</span>
+                        <span class="n">kumanda_modu</span><span class="p">,</span> <span class="n">kumanda</span><span class="o">.</span><span class="n">kanal</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">kumanda</span><span class="o">.</span><span class="n">kanal</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">kumanda</span><span class="o">.</span><span class="n">kanal</span><span class="p">[</span><span class="mi">4</span><span class="p">]))</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">"HATA"</span><span class="p">,</span> <span class="n">parca</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -279,13 +341,29 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">satir</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">40</span><span class="p">:</span>  <span class="c1"># bozuk veri: satiri at</span>
                 <span class="n">satir</span> <span class="o">=</span> <span class="s2">""</span>
 
-    <span class="c1"># 2) Zaman asimi: Jetson susarsa dur</span>
-    <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">(),</span> <span class="n">son_komut</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">ZAMAN_ASIMI_MS</span><span class="p">:</span>
+    <span class="c1"># 2) Kumanda (FlySky iBUS)</span>
+    <span class="n">yeni</span> <span class="o">=</span> <span class="n">kumanda</span><span class="o">.</span><span class="n">oku</span><span class="p">()</span>
+    <span class="n">istek</span> <span class="o">=</span> <span class="n">kumanda</span><span class="o">.</span><span class="n">canli</span><span class="p">()</span> <span class="ow">and</span> <span class="n">kumanda</span><span class="o">.</span><span class="n">kanal</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">KUMANDA_ESIK</span>
+    <span class="k">if</span> <span class="n">istek</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">yeni</span><span class="p">:</span>
+            <span class="n">son_hiz</span> <span class="o">=</span> <span class="n">kumanda_degeri</span><span class="p">(</span><span class="n">kumanda</span><span class="o">.</span><span class="n">kanal</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">KUMANDA_MAKS_HIZ</span><span class="p">)</span>
+            <span class="n">son_dir</span> <span class="o">=</span> <span class="n">kumanda_degeri</span><span class="p">(</span><span class="n">kumanda</span><span class="o">.</span><span class="n">kanal</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">100</span><span class="p">)</span>
+            <span class="n">sur</span><span class="p">(</span><span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span><span class="p">)</span>
+            <span class="n">son_komut</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
+        <span class="n">kumanda_modu</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">kumanda_modu</span><span class="p">:</span>  <span class="c1"># anahtar kapandi ya da sinyal kesildi: dur</span>
+        <span class="n">kumanda_modu</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">son_hiz</span><span class="p">,</span> <span class="n">son_dir</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+        <span class="n">dur</span><span class="p">()</span>
+        <span class="n">servo_us</span><span class="p">(</span><span class="n">SERVO_ORTA_US</span><span class="p">)</span>
+
+    <span class="c1"># 3) Zaman asimi: Jetson susarsa dur</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">kumanda_modu</span> <span class="ow">and</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">(),</span> <span class="n">son_komut</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">ZAMAN_ASIMI_MS</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">son_hiz</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">son_hiz</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="n">dur</span><span class="p">()</span>
 
-    <span class="c1"># 3) Buton (basinca 0 olur; 50 ms titresim filtresi)</span>
+    <span class="c1"># 4) Buton (basinca 0 olur; 50 ms titresim filtresi)</span>
     <span class="n">b</span> <span class="o">=</span> <span class="n">buton</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">buton_onceki</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">(),</span> <span class="n">buton_zaman</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"BUTON"</span><span class="p">)</span>
@@ -1796,8 +1874,8 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <nav class="pager"><a href="yazilim.html"><small>← Önceki</small>Yazılım kurulumu</a><a class="next" href="gorevler.html"><small>Sıradaki →</small>Görevler</a></nav></div></section>
 </main>
 <footer class="foot"><div class="wrap">
-<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller 3B çizimdir; ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
-<div><b>Sırayla</b><a href="urunler.html">Malzeme</a><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Kurulum</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="sunum.html">Sunum</a><a href="gorseller.html">Resimler</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller çoğunlukla 3B çizimdir (Pico fotoğrafı: Raspberry Pi Ltd, CC BY-SA 4.0); ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="kilavuz.html">Kılavuz</a><a href="urunler.html">Malzeme</a><a href="parcalar.html">Parçalar</a><a href="montaj.html">Montaj</a><a href="baglanti.html">Kablolama</a><a href="yazilim.html">Kurulum</a><a href="kod.html">Kodlar</a><a href="gorevler.html">Görevler</a><a href="simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="sunum.html">Sunum</a><a href="gorseller.html">Resimler</a><a href="videolar.html">Videolar</a><a href="indir.html">İndir</a><a href="asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
 </div></footer>
 <a class="btn btn-acc fab" href="asistan.html">Soru sor</a>
 

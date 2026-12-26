@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kılavuz 5: Pico&#x27;yu programla (okul bilgisayarında) · Otonom Araç</title>
+<meta name="description" content="MicroPython&#x27;u yükle, main.py&#x27;yi araca göre ayarla ve Pico&#x27;ya kaydet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="../site/giris.js"></script>
+<link rel="stylesheet" href="../site/tasarim.css">
+<link rel="stylesheet" href="../site/kilavuz.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
+<section class="page-hero"><div class="wrap"><div class="crumb"><a href="../kilavuz.html">← Kılavuz</a></div><span class="eyebrow">Bölüm 5 / 14</span><h1>Pico&#x27;yu programla (okul bilgisayarında)</h1><p>MicroPython&#x27;u yükle, main.py&#x27;yi araca göre ayarla ve Pico&#x27;ya kaydet. <b>Süre: 30 dk</b></p></div></section><section class="band"><div class="wrap ka">
+<aside class="ka-yan"><div class="box"><h3><span class="ic">≡</span>Bu bölümde</h3><nav class="ka-ic"><a href="#a1">5.1 MicroPython&#x27;u yükle</a><a href="#a2">5.2 main.py&#x27;yi aç ve ayarla</a><a href="#a3">5.3 Pico&#x27;ya kaydet ve dene</a></nav></div>
+<div class="box"><h3><span class="ic">🔧</span>Aletler</h3><ul class="ka-alet"><li>Windows bilgisayar</li><li>Thonny (thonny.org, ücretsiz)</li><li>Micro USB kablo (veri destekli)</li></ul></div></aside>
+<div class="ka-ana">
+<div class="box"><h3><span class="ic">▣</span>Bu bölümde gerekenler</h3><div class="pkler"><div class="pk"><img src="../site/foto/pico.jpg" alt="Raspberry Pi Pico" loading="lazy"><div><b>Raspberry Pi Pico</b><span class="et">Gerçek fotoğraf · Raspberry Pi Ltd · CC BY-SA 4.0</span><p>Yeşil, uzun ince kart. Bir ucunda micro USB, yanında beyaz BOOTSEL tuşu. Kenarlarda 20&#x27;şer lehim deliği.</p><a href="https://www.raspberrypi.com/products/raspberry-pi-pico/" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div></div></div>
+<section class="ka-adim" id="a1"><h2><span class="an">5.1</span>MicroPython&#x27;u yükle</h2><ol class='steps'><li>Pico&#x27;nun beyaz BOOTSEL tuşuna basılı tut, USB kablosunu bilgisayara tak, tuşu bırak. Bilgisayarda RPI-RP2 adlı bir disk açılır.</li><li>micropython.org/download/RPI_PICO adresinden en son .uf2 dosyasını indir (W olmayan Raspberry Pi Pico için).</li><li>Dosyayı RPI-RP2 diskine sürükle. Disk kendiliğinden kapanır; Pico hazır.</li><li>Aşağıda önce Raspberry Pi&#x27;nin resmi pin şeması, sonra aracın kullandığı pinler (renkli) var.</li></ol><figure class="foto"><img src="../site/foto/pico-pinout.svg" alt="Resmi Pico pin şeması. Raspberry Pi Ltd, CC BY-SA 4.0" loading="lazy"><figcaption>Resmi Pico pin şeması. Raspberry Pi Ltd, CC BY-SA 4.0</figcaption></figure><figure class="semakap"><svg class="sema" viewBox="0 0 760 640" role="img" aria-label="Pico pin plani" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<rect x="290" y="40" width="180" height="580" rx="14" fill="#15803d"/>
+<rect x="350" y="22" width="60" height="34" rx="6" fill="#cbd5e1" stroke="#64748b"/><text x="380" y="44" class="pe" text-anchor="middle">USB</text>
+<rect x="398" y="92" width="34" height="24" rx="4" fill="#f1f5f9"/><text x="380" y="134" font-size="11" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">BOOTSEL</text>
+<rect x="345" y="280" width="70" height="70" rx="6" fill="#111827"/><text x="380" y="320" font-size="12" fill="#fff" text-anchor="middle">RP2040</text>
+<circle cx="300" cy="72.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="76.0" font-size="11" fill="#fff" text-anchor="start">1</text>
+<text x="286" y="76.0" class="pe" text-anchor="end">GP0</text>
+<circle cx="460" cy="72.0" r="7" fill="#db2777" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="76.0" font-size="11" fill="#fff" text-anchor="end">40</text>
+<text x="474" y="76.0" class="pe" text-anchor="start" font-weight="800">VBUS</text>
+<text x="548" y="76.0" font-size="12.5" fill="#db2777" text-anchor="start" font-weight="700">5 V (USB)</text>
+<circle cx="300" cy="99.5" r="7" fill="#0f766e" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="103.5" font-size="11" fill="#fff" text-anchor="start">2</text>
+<text x="286" y="103.5" class="pe" text-anchor="end" font-weight="800">GP1</text>
+<text x="226" y="103.5" font-size="12.5" fill="#0f766e" text-anchor="end" font-weight="700">iBUS (kumanda)</text>
+<circle cx="460" cy="99.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="103.5" font-size="11" fill="#fff" text-anchor="end">39</text>
+<text x="474" y="103.5" class="pe" text-anchor="start">VSYS</text>
+<circle cx="300" cy="127.0" r="7" fill="#111827" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="131.0" font-size="11" fill="#fff" text-anchor="start">3</text>
+<text x="286" y="131.0" class="pe" text-anchor="end">GND</text>
+<circle cx="460" cy="127.0" r="7" fill="#1f2937" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="131.0" font-size="11" fill="#fff" text-anchor="end">38</text>
+<text x="474" y="131.0" class="pe" text-anchor="start" font-weight="800">GND</text>
+<text x="548" y="131.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700">GND</text>
+<circle cx="300" cy="154.5" r="7" fill="#f97316" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="158.5" font-size="11" fill="#fff" text-anchor="start">4</text>
+<text x="286" y="158.5" class="pe" text-anchor="end" font-weight="800">GP2</text>
+<text x="226" y="158.5" font-size="12.5" fill="#f97316" text-anchor="end" font-weight="700">sol motor</text>
+<circle cx="460" cy="154.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="158.5" font-size="11" fill="#fff" text-anchor="end">37</text>
+<text x="474" y="158.5" class="pe" text-anchor="start">3V3_EN</text>
+<circle cx="300" cy="182.0" r="7" fill="#ca8a04" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="186.0" font-size="11" fill="#fff" text-anchor="start">5</text>
+<text x="286" y="186.0" class="pe" text-anchor="end" font-weight="800">GP3</text>
+<text x="226" y="186.0" font-size="12.5" fill="#ca8a04" text-anchor="end" font-weight="700">sol motor</text>
+<circle cx="460" cy="182.0" r="7" fill="#0891b2" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="186.0" font-size="11" fill="#fff" text-anchor="end">36</text>
+<text x="474" y="186.0" class="pe" text-anchor="start" font-weight="800">3V3(OUT)</text>
+<text x="548" y="186.0" font-size="12.5" fill="#0891b2" text-anchor="start" font-weight="700">3,3 V</text>
+<circle cx="300" cy="209.5" r="7" fill="#16a34a" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="213.5" font-size="11" fill="#fff" text-anchor="start">6</text>
+<text x="286" y="213.5" class="pe" text-anchor="end" font-weight="800">GP4</text>
+<text x="226" y="213.5" font-size="12.5" fill="#16a34a" text-anchor="end" font-weight="700">sol motor</text>
+<circle cx="460" cy="209.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="213.5" font-size="11" fill="#fff" text-anchor="end">35</text>
+<text x="474" y="213.5" class="pe" text-anchor="start">ADC_VREF</text>
+<circle cx="300" cy="237.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="241.0" font-size="11" fill="#fff" text-anchor="start">7</text>
+<text x="286" y="241.0" class="pe" text-anchor="end">GP5</text>
+<circle cx="460" cy="237.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="241.0" font-size="11" fill="#fff" text-anchor="end">34</text>
+<text x="474" y="241.0" class="pe" text-anchor="start">GP28</text>
+<circle cx="300" cy="264.5" r="7" fill="#111827" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="268.5" font-size="11" fill="#fff" text-anchor="start">8</text>
+<text x="286" y="268.5" class="pe" text-anchor="end">GND</text>
+<circle cx="460" cy="264.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="268.5" font-size="11" fill="#fff" text-anchor="end">33</text>
+<text x="474" y="268.5" class="pe" text-anchor="start">AGND</text>
+<circle cx="300" cy="292.0" r="7" fill="#f97316" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="296.0" font-size="11" fill="#fff" text-anchor="start">9</text>
+<text x="286" y="296.0" class="pe" text-anchor="end" font-weight="800">GP6</text>
+<text x="226" y="296.0" font-size="12.5" fill="#f97316" text-anchor="end" font-weight="700">sağ motor</text>
+<circle cx="460" cy="292.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="296.0" font-size="11" fill="#fff" text-anchor="end">32</text>
+<text x="474" y="296.0" class="pe" text-anchor="start">GP27</text>
+<circle cx="300" cy="319.5" r="7" fill="#ca8a04" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="323.5" font-size="11" fill="#fff" text-anchor="start">10</text>
+<text x="286" y="323.5" class="pe" text-anchor="end" font-weight="800">GP7</text>
+<text x="226" y="323.5" font-size="12.5" fill="#ca8a04" text-anchor="end" font-weight="700">sağ motor</text>
+<circle cx="460" cy="319.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="323.5" font-size="11" fill="#fff" text-anchor="end">31</text>
+<text x="474" y="323.5" class="pe" text-anchor="start">GP26</text>
+<circle cx="300" cy="347.0" r="7" fill="#16a34a" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="351.0" font-size="11" fill="#fff" text-anchor="start">11</text>
+<text x="286" y="351.0" class="pe" text-anchor="end" font-weight="800">GP8</text>
+<text x="226" y="351.0" font-size="12.5" fill="#16a34a" text-anchor="end" font-weight="700">sağ motor</text>
+<circle cx="460" cy="347.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="351.0" font-size="11" fill="#fff" text-anchor="end">30</text>
+<text x="474" y="351.0" class="pe" text-anchor="start">RUN</text>
+<circle cx="300" cy="374.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="378.5" font-size="11" fill="#fff" text-anchor="start">12</text>
+<text x="286" y="378.5" class="pe" text-anchor="end">GP9</text>
+<circle cx="460" cy="374.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="378.5" font-size="11" fill="#fff" text-anchor="end">29</text>
+<text x="474" y="378.5" class="pe" text-anchor="start">GP22</text>
+<circle cx="300" cy="402.0" r="7" fill="#111827" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="406.0" font-size="11" fill="#fff" text-anchor="start">13</text>
+<text x="286" y="406.0" class="pe" text-anchor="end">GND</text>
+<circle cx="460" cy="402.0" r="7" fill="#111827" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="406.0" font-size="11" fill="#fff" text-anchor="end">28</text>
+<text x="474" y="406.0" class="pe" text-anchor="start">GND</text>
+<circle cx="300" cy="429.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="433.5" font-size="11" fill="#fff" text-anchor="start">14</text>
+<text x="286" y="433.5" class="pe" text-anchor="end">GP10</text>
+<circle cx="460" cy="429.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="433.5" font-size="11" fill="#fff" text-anchor="end">27</text>
+<text x="474" y="433.5" class="pe" text-anchor="start">GP21</text>
+<circle cx="300" cy="457.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="461.0" font-size="11" fill="#fff" text-anchor="start">15</text>
+<text x="286" y="461.0" class="pe" text-anchor="end">GP11</text>
+<circle cx="460" cy="457.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="461.0" font-size="11" fill="#fff" text-anchor="end">26</text>
+<text x="474" y="461.0" class="pe" text-anchor="start">GP20</text>
+<circle cx="300" cy="484.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="488.5" font-size="11" fill="#fff" text-anchor="start">16</text>
+<text x="286" y="488.5" class="pe" text-anchor="end">GP12</text>
+<circle cx="460" cy="484.5" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="488.5" font-size="11" fill="#fff" text-anchor="end">25</text>
+<text x="474" y="488.5" class="pe" text-anchor="start">GP19</text>
+<circle cx="300" cy="512.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="516.0" font-size="11" fill="#fff" text-anchor="start">17</text>
+<text x="286" y="516.0" class="pe" text-anchor="end">GP13</text>
+<circle cx="460" cy="512.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="516.0" font-size="11" fill="#fff" text-anchor="end">24</text>
+<text x="474" y="516.0" class="pe" text-anchor="start">GP18</text>
+<circle cx="300" cy="539.5" r="7" fill="#1f2937" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="543.5" font-size="11" fill="#fff" text-anchor="start">18</text>
+<text x="286" y="543.5" class="pe" text-anchor="end" font-weight="800">GND</text>
+<text x="226" y="543.5" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="700">GND</text>
+<circle cx="460" cy="539.5" r="7" fill="#1f2937" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="543.5" font-size="11" fill="#fff" text-anchor="end">23</text>
+<text x="474" y="543.5" class="pe" text-anchor="start" font-weight="800">GND</text>
+<text x="548" y="543.5" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700">GND</text>
+<circle cx="300" cy="567.0" r="7" fill="#a16207" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="571.0" font-size="11" fill="#fff" text-anchor="start">19</text>
+<text x="286" y="571.0" class="pe" text-anchor="end">GP14</text>
+<circle cx="460" cy="567.0" r="7" fill="#16a34a" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="571.0" font-size="11" fill="#fff" text-anchor="end">22</text>
+<text x="474" y="571.0" class="pe" text-anchor="start" font-weight="800">GP17</text>
+<text x="548" y="571.0" font-size="12.5" fill="#16a34a" text-anchor="start" font-weight="700">LED</text>
+<circle cx="300" cy="594.5" r="7" fill="#f97316" stroke="#fde68a" stroke-width="2"/>
+<text x="312" y="598.5" font-size="11" fill="#fff" text-anchor="start">20</text>
+<text x="286" y="598.5" class="pe" text-anchor="end" font-weight="800">GP15</text>
+<text x="226" y="598.5" font-size="12.5" fill="#f97316" text-anchor="end" font-weight="700">servo</text>
+<circle cx="460" cy="594.5" r="7" fill="#f97316" stroke="#fde68a" stroke-width="2"/>
+<text x="448" y="598.5" font-size="11" fill="#fff" text-anchor="end">21</text>
+<text x="474" y="598.5" class="pe" text-anchor="start" font-weight="800">GP16</text>
+<text x="548" y="598.5" font-size="12.5" fill="#f97316" text-anchor="start" font-weight="700">buton</text>
+<text x="380" y="636" class="ka">Üstten bakış · USB yukarıda · 1. pin sol üst köşede (kartın altında kare lehim noktası)</text>
+</svg><figcaption><button type="button" class="btn ghost tekrar">▶ Kabloları yeniden çiz</button> Şema ölçekli değildir; pin adlarını kartın üzerindeki yazıdan oku.</figcaption></figure></section><section class="ka-adim" id="a2"><h2><span class="an">5.2</span>main.py&#x27;yi aç ve ayarla</h2><ol class='steps'><li>Siteden İndir → Kodları indir (ZIP). Klasöre çıkar.</li><li>Thonny&#x27;yi aç. Sağ alttaki yazıya tıkla → &#x27;MicroPython (Raspberry Pi Pico)&#x27;. Alttaki Shell&#x27;de &gt;&gt;&gt; görünmeli.</li><li>Dosya → Aç → Bu bilgisayar → kod/pico/main.py.</li><li>En üstteki ayar satırını araca göre değiştir:</li></ol><div class="scroll"><table class="tbl"><thead><tr><th>Araç</th><th>Yazılacak satır</th></tr></thead><tbody><tr><td>1. araç (Pololu)</td><td>SURUCU = &quot;VNH5019&quot;</td></tr><tr><td>2. araç (BTS7960)</td><td>SURUCU = &quot;BTS7960&quot;</td></tr></tbody></table></div></section><section class="ka-adim" id="a3"><h2><span class="an">5.3</span>Pico&#x27;ya kaydet ve dene</h2><ol class='steps'><li>Dosya → Farklı kaydet → Raspberry Pi Pico → adı tam olarak main.py → Tamam.</li><li>Yeşil Çalıştır düğmesine (F5) bas. Shell&#x27;e ? yaz, Enter.</li><li>DURUM surucu=VNH5019 ... (ya da BTS7960) satırı gelmeli. Kumanda takılı değilse kumanda=yok yazar; bu normal.</li><li>Thonny&#x27;yi kapat, kabloyu çıkar. Pico&#x27;yu etiketle: &#x27;1. araç&#x27; ya da &#x27;2. araç&#x27;.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Pico&#x27;yu araca takmadan önce bu testi yap. Sorun burada çıkarsa kablolama sorunu değildir.</p></div></section>
+<div class="box ok"><h3><span class="ic">✓</span>Bölüm bitti mi? Kontrol listesi</h3><ul class="ka-kontrol"><li><label><input type="checkbox" data-k="k5-0"> Thonny&#x27;de ? komutu DURUM satırı veriyor.</label></li><li><label><input type="checkbox" data-k="k5-1"> Pico&#x27;daki SURUCU araçtaki karta uygun.</label></li><li><label><input type="checkbox" data-k="k5-2"> Pico etiketlendi.</label></li></ul>
+<p class="small">İşaretler bu tarayıcıda saklanır. Hepsi işaretli değilse sonraki bölüme geçme.</p></div>
+<nav class="pager"><a href="04.html"><small>← Bölüm 4</small>Uzaktan bağlantı ve kod yükleme</a><a class="next" href="06.html"><small>Bölüm 6 →</small>Şasi: motorları değiştir</a></nav>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller çoğunlukla 3B çizimdir (Pico fotoğrafı: Raspberry Pi Ltd, CC BY-SA 4.0); ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="../kilavuz.html">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+<a class="btn btn-acc fab" href="../asistan.html">Soru sor</a>
+<script>
+(function(){
+ document.querySelectorAll('input[data-k]').forEach(function(c){var k='kv-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+  c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}});});
+ document.querySelectorAll('.ilerleme').forEach(function(s){var b=s.dataset.b,n=+s.dataset.n,t=0;for(var i=0;i<n;i++){try{if(localStorage.getItem('kv-k'+b+'-'+i)==='1')t++}catch(e){}}
+  s.textContent=t===n?'✓ Tamamlandı':(t+' / '+n+' kontrol');if(t===n)s.classList.add('tam');});
+ document.querySelectorAll('.tekrar').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('figure'),s=f.querySelector('svg'),y=s.cloneNode(true);s.replaceWith(y);});});
+})();
+</script>
+</body></html>

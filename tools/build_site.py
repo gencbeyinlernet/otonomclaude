@@ -15,6 +15,7 @@ BELGELER = [
     ('docs/03-urun-linkleri.md', 'linkler', 'Ürün linkleri ve sipariş durumu'),
     ('tools/kb/04-son-durum.md', 'son-durum', 'Son durum: alınanlar, kablolama, montaj'),
     ('tools/kb/05-yazilim-ve-gorevler.md', 'yazilim-gorevler', 'Yazılım, kodlar ve görevler'),
+    ('tools/kb/06-kilavuz.md', 'kilavuz', 'Adım adım kurulum kılavuzu'),
 ]
 
 TEMPLATE = '''<!DOCTYPE html>
@@ -22,6 +23,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Otonom Araç</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="../site/giris.js"></script>
 <link rel="stylesheet" href="../site/belge.css">
 </head><body>
 <header><a href="../index.html">← Otonom Araç sitesi</a><a href="../asistan.html">Asistana sor</a></header>

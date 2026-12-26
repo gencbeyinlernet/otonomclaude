@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kılavuz 13: Kumanda ile sürüş (yalnız geliştirme) · Otonom Araç</title>
+<meta name="description" content="FlySky alıcıyı eşle, Pico&#x27;ya bağla, aracı elle sür.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="../site/giris.js"></script>
+<link rel="stylesheet" href="../site/tasarim.css">
+<link rel="stylesheet" href="../site/kilavuz.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
+<section class="page-hero"><div class="wrap"><div class="crumb"><a href="../kilavuz.html">← Kılavuz</a></div><span class="eyebrow">Bölüm 13 / 14</span><h1>Kumanda ile sürüş (yalnız geliştirme)</h1><p>FlySky alıcıyı eşle, Pico&#x27;ya bağla, aracı elle sür. <b>Süre: 1 saat</b></p></div></section><section class="band"><div class="wrap ka">
+<aside class="ka-yan"><div class="box"><h3><span class="ic">≡</span>Bu bölümde</h3><nav class="ka-ic"><a href="#a1">13.1 Kumandayı hazırla</a><a href="#a2">13.2 Alıcıyı eşle (bind)</a><a href="#a3">13.3 Alıcıyı Pico&#x27;ya bağla</a><a href="#a4">13.4 Arıza güvenliğini (failsafe) ayarla</a><a href="#a5">13.5 Tekerler havadayken dene</a></nav></div>
+<div class="box"><h3><span class="ic">🔧</span>Aletler</h3><ul class="ka-alet"><li>4 kalem pil (AA, kumanda için)</li><li>Dişi-dişi jumper</li><li>Alıcıyla gelen bind kablosu</li></ul></div></aside>
+<div class="ka-ana">
+<div class="box"><h3><span class="ic">▣</span>Bu bölümde gerekenler</h3><div class="pkler"><div class="pk"><img src="../site/foto/yok.svg" alt="FlySky FS-i6X + iA6B" loading="lazy"><div><b>FlySky FS-i6X + iA6B</b><span class="et">resim yok</span><p>Kumanda (4 kalem pil ile çalışır) ve küçük alıcı kutusu. Alıcının yanında &#x27;B/VCC&#x27;, &#x27;CH1–CH6&#x27; ve iBUS &#x27;SERVO&#x27; yazan pinler var.</p><a href="https://www.hobbytime.com.tr/en/flysky-fsi6x-24ghz-10-kanal-dijital-kumanda-ve-ia6b-alici-seti-7103" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_seviye.jpg" alt="Seviye dönüştürücü (4 kanal)" loading="lazy"><div><b>Seviye dönüştürücü (4 kanal)</b><span class="et">3B çizim</span><p>Tırnak boyunda küçük kart. Bir yanda LV, LV1–LV4, GND; diğer yanda HV, HV1–HV4, GND yazar.</p><a href="https://www.robolinkmarket.com/logic-level-converter-4-kanal" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/foto/pico.jpg" alt="Raspberry Pi Pico" loading="lazy"><div><b>Raspberry Pi Pico</b><span class="et">Gerçek fotoğraf · Raspberry Pi Ltd · CC BY-SA 4.0</span><p>Yeşil, uzun ince kart. Bir ucunda micro USB, yanında beyaz BOOTSEL tuşu. Kenarlarda 20&#x27;şer lehim deliği.</p><a href="https://www.raspberrypi.com/products/raspberry-pi-pico/" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div></div></div>
+<section class="ka-adim" id="a1"><h2><span class="an">13.1</span>Kumandayı hazırla</h2><ol class='steps'><li>Kumandaya 4 kalem pil tak, aç.</li><li>Menüye girmek için OK tuşuna basılı tut. Menü adları kumandanın yazılım sürümüne göre biraz farklı olabilir.</li><li>System setup → RX setup → Output mode: Serial kısmını i-BUS yap. Kaydetmek için CANCEL tuşuna basılı tut.</li><li>Functions setup → Aux. channels: Channel 5 kaynağını SwA anahtarı yap. CANCEL&#x27;e basılı tutarak kaydet.</li></ol></section><section class="ka-adim" id="a2"><h2><span class="an">13.2</span>Alıcıyı eşle (bind)</h2><ol class='steps'><li>Bind kablosunu alıcının B/VCC pinine tak.</li><li>Alıcıya güç ver (bir sonraki adımdaki bağlantıyla, Pico USB&#x27;den beslenirken). Alıcının ışığı hızlı yanıp söner.</li><li>Kumanda kapalıyken BIND KEY tuşuna basılı tut ve kumandayı aç. Alıcının ışığı sürekli yanınca eşleşme tamam.</li><li>Bind kablosunu çıkar, alıcının ve kumandanın gücünü kapatıp aç.</li></ol></section><section class="ka-adim" id="a3"><h2><span class="an">13.3</span>Alıcıyı Pico&#x27;ya bağla</h2><ol class='steps'><li>Alıcının iBUS SERVO çıkışından 3 kablo: − (GND), + (5 V), S (sinyal).</li><li>Sinyal seviye dönüştürücüden geçer: S → HV1, LV1 → Pico GP1 (2). 2. araçta dönüştürücü 1&#x27;in boş 4. kanalını kullan.</li></ol><figure class="semakap"><svg class="sema" viewBox="0 0 980 430" role="img" aria-label="FlySky alıcı bağlantısı" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<path d="M250.0 217.5 L320.0 217.5 L320.0 125.0 L360.0 125.0" stroke="#ca8a04" class="iz"/>
+<path d="M250.0 217.5 L320.0 217.5 L320.0 125.0 L360.0 125.0" stroke="#ca8a04" class="k" pathLength="1" style="animation-delay:0.30s"/>
+<path d="M650.0 125.0 L700.0 125.0 L700.0 112.0 L740.0 112.0" stroke="#ca8a04" class="iz"/>
+<path d="M650.0 125.0 L700.0 125.0 L700.0 112.0 L740.0 112.0" stroke="#ca8a04" class="k" pathLength="1" style="animation-delay:0.75s"/>
+<path d="M740.0 164.0 L715.0 164.0 L715.0 180.0 L650.0 180.0" stroke="#0891b2" class="iz"/>
+<path d="M740.0 164.0 L715.0 164.0 L715.0 180.0 L650.0 180.0" stroke="#0891b2" class="k" pathLength="1" style="animation-delay:1.20s"/>
+<path d="M740.0 268.0 L700.0 268.0 L700.0 370.0 L330.0 370.0 L330.0 180.0 L360.0 180.0" stroke="#db2777" class="iz"/>
+<path d="M740.0 268.0 L700.0 268.0 L700.0 370.0 L330.0 370.0 L330.0 180.0 L360.0 180.0" stroke="#db2777" class="k" pathLength="1" style="animation-delay:1.65s"/>
+<path d="M250.0 175.0 L300.0 175.0 L300.0 180.0 L360.0 180.0" stroke="#db2777" class="iz"/>
+<path d="M250.0 175.0 L300.0 175.0 L300.0 180.0 L360.0 180.0" stroke="#db2777" class="k" pathLength="1" style="animation-delay:2.10s"/>
+<path d="M250.0 132.5 L280.0 132.5 L280.0 235.0 L360.0 235.0" stroke="#1f2937" class="iz"/>
+<path d="M250.0 132.5 L280.0 132.5 L280.0 235.0 L360.0 235.0" stroke="#1f2937" class="k" pathLength="1" style="animation-delay:2.55s"/>
+<path d="M740.0 216.0 L730.0 216.0 L730.0 235.0 L650.0 235.0" stroke="#1f2937" class="iz"/>
+<path d="M740.0 216.0 L730.0 216.0 L730.0 235.0 L650.0 235.0" stroke="#1f2937" class="k" pathLength="1" style="animation-delay:3.00s"/>
+<rect x="20" y="90" width="230" height="170" rx="10" fill="#fff" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="20" y="90" width="230" height="26" rx="10" fill="#0f766e"/><rect x="20" y="104" width="230" height="12" fill="#0f766e"/>
+<text x="135.0" y="108" class="kb">FlySky iA6B</text>
+<text x="135.0" y="252" class="ka">iBUS SERVO çıkışı</text>
+<rect x="360" y="70" width="290" height="220" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+<rect x="360" y="70" width="290" height="26" rx="10" fill="#7c3aed"/><rect x="360" y="84" width="290" height="12" fill="#7c3aed"/>
+<text x="505.0" y="88" class="kb">Seviye dönüştürücü</text>
+<text x="505.0" y="282" class="ka">boşta olan bir kanal</text>
+<rect x="740" y="60" width="220" height="260" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+<rect x="740" y="60" width="220" height="26" rx="10" fill="#15803d"/><rect x="740" y="74" width="220" height="12" fill="#15803d"/>
+<text x="850.0" y="78" class="kb">Pico</text>
+<circle cx="250.0" cy="132.5" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="241.0" y="136.5" class="pe" text-anchor="end">− (GND)</text>
+<circle cx="250.0" cy="175.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="241.0" y="179.0" class="pe" text-anchor="end">+ (5 V)</text>
+<circle cx="250.0" cy="217.5" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="241.0" y="221.5" class="pe" text-anchor="end">S (iBUS)</text>
+<circle cx="360.0" cy="125.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="369.0" y="129.0" class="pe" text-anchor="start">HV1 (ya da HV4)</text>
+<circle cx="360.0" cy="180.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="369.0" y="184.0" class="pe" text-anchor="start">HV</text>
+<circle cx="360.0" cy="235.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="369.0" y="239.0" class="pe" text-anchor="start">GND</text>
+<circle cx="650.0" cy="125.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="641.0" y="129.0" class="pe" text-anchor="end">LV1 (ya da LV4)</text>
+<circle cx="650.0" cy="180.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="641.0" y="184.0" class="pe" text-anchor="end">LV</text>
+<circle cx="650.0" cy="235.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="641.0" y="239.0" class="pe" text-anchor="end">GND</text>
+<circle cx="740.0" cy="112.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="749.0" y="116.0" class="pe" text-anchor="start">GP1 (2)</text>
+<circle cx="740.0" cy="164.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="749.0" y="168.0" class="pe" text-anchor="start">3V3(OUT) (36)</text>
+<circle cx="740.0" cy="216.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="749.0" y="220.0" class="pe" text-anchor="start">GND (38)</text>
+<circle cx="740.0" cy="268.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="749.0" y="272.0" class="pe" text-anchor="start">VBUS (40)</text>
+<g class="no" style="animation-delay:0.30s"><circle cx="320.0" cy="171.2" r="11" fill="#ca8a04"/><text x="320.0" y="175.8">1</text></g>
+<g class="no" style="animation-delay:0.75s"><circle cx="675.0" cy="125.0" r="11" fill="#ca8a04"/><text x="675.0" y="129.5">2</text></g>
+<g class="no" style="animation-delay:1.20s"><circle cx="682.5" cy="180.0" r="11" fill="#0891b2"/><text x="682.5" y="184.5">3</text></g>
+<g class="no" style="animation-delay:1.65s"><circle cx="515.0" cy="370.0" r="11" fill="#db2777"/><text x="515.0" y="374.5">4</text></g>
+<g class="no" style="animation-delay:2.10s"><circle cx="330.0" cy="180.0" r="11" fill="#db2777"/><text x="330.0" y="184.5">5</text></g>
+<g class="no" style="animation-delay:2.55s"><circle cx="280.0" cy="183.8" r="11" fill="#1f2937"/><text x="280.0" y="188.2">6</text></g>
+<g class="no" style="animation-delay:3.00s"><circle cx="690.0" cy="235.0" r="11" fill="#1f2937"/><text x="690.0" y="239.5">7</text></g>
+<text x="20" y="36" fill="#0c1a33" font-size="17" font-family="Inter,sans-serif" font-weight="700">Kumanda alıcısı (yalnız geliştirme, yarışta sökülür)</text>
+<text x="20" y="410" fill="#64748b" font-size="13" font-family="Inter,sans-serif">Alıcı 5 V ile Pico VBUS&#x27;tan beslenir. 2. araçta dönüştürücü 1&#x27;in boş 4. kanalını kullan (HV4 → LV4 → GP1).</text>
+</svg><figcaption><button type="button" class="btn ghost tekrar">▶ Kabloları yeniden çiz</button> Şema ölçekli değildir; pin adlarını kartın üzerindeki yazıdan oku.</figcaption></figure><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Alıcının sinyalini doğrudan Pico&#x27;ya bağlama; dönüştürücü Pico&#x27;yu korur.</p></div></section><section class="ka-adim" id="a4"><h2><span class="an">13.4</span>Arıza güvenliğini (failsafe) ayarla</h2><ol class='steps'><li>Functions setup → Failsafe: Channel 5&#x27;i aç, SwA anahtarını yukarı (kapalı) konuma getir, CANCEL&#x27;e basılı tutarak kaydet.</li><li>Böylece kumanda sinyali kesilirse alıcı &#x27;kumanda kapalı&#x27; gönderir. Pico ayrıca 0,1 sn sinyal gelmezse aracı durdurur.</li></ol></section><section class="ka-adim" id="a5"><h2><span class="an">13.5</span>Tekerler havadayken dene</h2><ol class='steps'><li>Thonny Shell&#x27;de ? yaz: kumanda=var ve CH1, CH2, CH5 sayıları görünmeli. Cubukları oynat: sayılar 1000–2000 arası değişmeli.</li><li>SwA anahtarını aşağı indir: kumanda modu açılır (mod=1). Sağ çubuk ileri-geri: hız; sağa-sola: direksiyon.</li><li>Kumandayı kapat: tekerler 0,1 sn içinde durmalı. Durmuyorsa aracı yere indirme; failsafe ayarını tekrar yap.</li><li>Hız sınırı main.py&#x27;de KUMANDA_MAKS_HIZ (başta 50). Yerde ilk sürüşü düşük hızla yap.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Kural: yarışta araçta kablosuz alıcı olmayacak. Yarıştan önce alıcıyı ve kablolarını sök. Kod alıcı yokken normal çalışır.</p></div></section>
+<div class="box ok"><h3><span class="ic">✓</span>Bölüm bitti mi? Kontrol listesi</h3><ul class="ka-kontrol"><li><label><input type="checkbox" data-k="k13-0"> ? komutunda kumanda=var.</label></li><li><label><input type="checkbox" data-k="k13-1"> SwA aşağıdayken araç kumandayla sürülüyor.</label></li><li><label><input type="checkbox" data-k="k13-2"> Kumanda kapanınca araç duruyor.</label></li></ul>
+<p class="small">İşaretler bu tarayıcıda saklanır. Hepsi işaretli değilse sonraki bölüme geçme.</p></div>
+<nav class="pager"><a href="12.html"><small>← Bölüm 12</small>İlk enerji ve donanım testi</a><a class="next" href="14.html"><small>Bölüm 14 →</small>Pist ve yazılım: aracı otonom çalıştır</a></nav>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller çoğunlukla 3B çizimdir (Pico fotoğrafı: Raspberry Pi Ltd, CC BY-SA 4.0); ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="../kilavuz.html">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+<a class="btn btn-acc fab" href="../asistan.html">Soru sor</a>
+<script>
+(function(){
+ document.querySelectorAll('input[data-k]').forEach(function(c){var k='kv-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+  c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}});});
+ document.querySelectorAll('.ilerleme').forEach(function(s){var b=s.dataset.b,n=+s.dataset.n,t=0;for(var i=0;i<n;i++){try{if(localStorage.getItem('kv-k'+b+'-'+i)==='1')t++}catch(e){}}
+  s.textContent=t===n?'✓ Tamamlandı':(t+' / '+n+' kontrol');if(t===n)s.classList.add('tam');});
+ document.querySelectorAll('.tekrar').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('figure'),s=f.querySelector('svg'),y=s.cloneNode(true);s.replaceWith(y);});});
+})();
+</script>
+</body></html>

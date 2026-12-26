@@ -1,0 +1,2 @@
+pico.jpg ve pico-pinout.svg: Raspberry Pi Ltd, Raspberry Pi Documentation (github.com/raspberrypi/documentation), CC BY-SA 4.0.
+pico.jpg beyaz arka plana yerlestirildi; baska degisiklik yok.

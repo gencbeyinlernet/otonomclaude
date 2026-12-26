@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kılavuz 2: Lehim işleri (masa başında) · Otonom Araç</title>
+<meta name="description" content="Pinleri, klemensleri ve güç kablolarını araç dışında, masada hazırla.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="../site/giris.js"></script>
+<link rel="stylesheet" href="../site/tasarim.css">
+<link rel="stylesheet" href="../site/kilavuz.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
+<section class="page-hero"><div class="wrap"><div class="crumb"><a href="../kilavuz.html">← Kılavuz</a></div><span class="eyebrow">Bölüm 2 / 14</span><h1>Lehim işleri (masa başında)</h1><p>Pinleri, klemensleri ve güç kablolarını araç dışında, masada hazırla. <b>Süre: 3–4 saat</b></p></div></section><section class="band"><div class="wrap ka">
+<aside class="ka-yan"><div class="box"><h3><span class="ic">≡</span>Bu bölümde</h3><nav class="ka-ic"><a href="#a1">2.1 Havyayı hazırla</a><a href="#a2">2.2 Pico&#x27;ya pin başlıkları (her Pico için)</a><a href="#a3">2.3 Pololu&#x27;yu hazırla (yalnız 1. araç)</a><a href="#a4">2.4 Seviye dönüştürücülere pin başlığı (3 tane)</a><a href="#a5">2.5 Ana güç kablosunu yap (her araç için 1)</a><a href="#a6">2.6 Kol kablolarını yap</a><a href="#a7">2.7 Buton, LED ve küçük kablolar</a><a href="#a8">2.8 Tinylab bataryanın fişine bak</a></nav></div>
+<div class="box"><h3><span class="ic">🔧</span>Aletler</h3><ul class="ka-alet"><li>Havya (lehim seti)</li><li>Tassol 63/37 1 mm lehim teli</li><li>RMA-223 flux</li><li>Makaron (52&#x27;li XT60 setinde var) + çakmak ya da sıcak hava</li><li>İzopropil alkol + kulak çubuğu (flux temizliği)</li><li>Breadboard (varsa, pin başlığını düz lehimlemek için)</li><li>Multimetre</li><li>Yan keski</li><li>Kablo soyucu</li></ul></div></aside>
+<div class="ka-ana">
+<div class="box"><h3><span class="ic">▣</span>Bu bölümde gerekenler</h3><div class="pkler"><div class="pk"><img src="../site/foto/pico.jpg" alt="Raspberry Pi Pico" loading="lazy"><div><b>Raspberry Pi Pico</b><span class="et">Gerçek fotoğraf · Raspberry Pi Ltd · CC BY-SA 4.0</span><p>Yeşil, uzun ince kart. Bir ucunda micro USB, yanında beyaz BOOTSEL tuşu. Kenarlarda 20&#x27;şer lehim deliği.</p><a href="https://www.raspberrypi.com/products/raspberry-pi-pico/" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_vnh5019.jpg" alt="Pololu Dual VNH5019 (1. araç)" loading="lazy"><div><b>Pololu Dual VNH5019 (1. araç)</b><span class="et">3B çizim</span><p>Mavi-mor kart, iki siyah sürücü yonga. Yanında vidalı klemensler ve pin başlıkları ayrı gelir (lehimlenecek).</p><a href="https://robomalzeme.com/urun/66" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_seviye.jpg" alt="Seviye dönüştürücü (4 kanal)" loading="lazy"><div><b>Seviye dönüştürücü (4 kanal)</b><span class="et">3B çizim</span><p>Tırnak boyunda küçük kart. Bir yanda LV, LV1–LV4, GND; diğer yanda HV, HV1–HV4, GND yazar.</p><a href="https://www.robolinkmarket.com/logic-level-converter-4-kanal" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_guvenlik.jpg" alt="KCD1 şalter + sigorta yuvası" loading="lazy"><div><b>KCD1 şalter + sigorta yuvası</b><span class="et">3B çizim</span><p>Şalter: küçük dikdörtgen basmalı anahtar, arkada lehim ayakları. Sigorta yuvası: iki kablolu siyah kutu, içine bıçak sigorta girer.</p><a href="https://www.motorobit.com/kcd1-green-dot-illuminated-on-off-switch-12v" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_kablolar.jpg" alt="XT60 Y, kablolar, DC fiş" loading="lazy"><div><b>XT60 Y, kablolar, DC fiş</b><span class="et">3B çizim</span><p>XT60 Y: bir girişli, iki çıkışlı sarı fişli kablo. DC fiş: yuvarlak, ortası delik erkek fiş.</p><a href="https://www.robotistan.com/xt60-connector-1-male-2-female-parallel-connection-cable-xt1m2fpr" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_ubec.jpg" alt="Hobbywing UBEC 5 A" loading="lazy"><div><b>Hobbywing UBEC 5 A</b><span class="et">3B çizim</span><p>Makaronlu küçük kutu. Bir yanda kırmızı-siyah giriş kablosu, diğer yanda 3&#x27;lü servo fişi çıkışı.</p><a href="https://www.hobbytime.com.tr/en/hobbywing-30607000-ubec-5-amper-v2air--28s-lipo-21446" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_baslat.jpg" alt="Başlat butonu + LED" loading="lazy"><div><b>Başlat butonu + LED</b><span class="et">3B çizim</span><p>16 mm metal buton, arkada 2 ayak. LED: uzun bacak +, kısa bacak −.</p><a href="https://www.motorobit.com/wd16h-p0-16mm-flat-momentary-metal-button" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_batarya.jpg" alt="Li-Po 3S batarya" loading="lazy"><div><b>Li-Po 3S batarya</b><span class="et">3B çizim</span><p>Dikdörtgen paket. Kalın kırmızı-siyah kablo + XT60 fiş; ince 4 kablolu beyaz balans fişi.</p><a href="https://www.robolinkmarket.com/111v-3s-2200mah-40c-lipo-batarya" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div></div></div>
+<section class="ka-adim" id="a1"><h2><span class="an">2.1</span>Havyayı hazırla</h2><ol class='steps'><li>Havyayı 330–350 °C&#x27;ye ayarla. XT60 ve kalın kablo için 380 °C&#x27;ye çıkar.</li><li>Ucu ısınınca biraz lehim eritip ucu parlat (kalayla). Nemli süngerde sık sık sil.</li><li>İyi lehim parlak ve koni şeklindedir. Top gibi ya da mat görünüyorsa yeniden ısıt, biraz flux sür.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Havyayı her zaman standına koy. Ucu 300 °C&#x27;nin üstündedir.</p></div></section><section class="ka-adim" id="a2"><h2><span class="an">2.2</span>Pico&#x27;ya pin başlıkları (her Pico için)</h2><ol class='steps'><li>40&#x27;lık erkek pin başlığını pense ile 20 + 20 olarak ikiye kır.</li><li>Breadboard varsa: iki başlığı breadboard&#x27;a, aralarında Pico genişliği kadar boşluk bırakarak tak. Pico&#x27;yu üstüne, yazılar yukarıda olacak şekilde oturt. Böylece pinler düz kalır.</li><li>Önce iki köşe pini lehimle, düz duruyor mu bak. Sonra kalan pinleri lehimle.</li><li>Komşu pinler arasında lehim köprüsü olmamalı. Şüphelendiğin iki komşu pini multimetrenin bip moduyla dene: ötmemeli (GND pinleri hariç).</li></ol><figure class="foto"><img src="../site/foto/pico.jpg" alt="Raspberry Pi Pico. Fotoğraf: Raspberry Pi Ltd, CC BY-SA 4.0" loading="lazy"><figcaption>Raspberry Pi Pico. Fotoğraf: Raspberry Pi Ltd, CC BY-SA 4.0</figcaption></figure></section><section class="ka-adim" id="a3"><h2><span class="an">2.3</span>Pololu&#x27;yu hazırla (yalnız 1. araç)</h2><ol class='steps'><li>Kartla gelen 3 vidalı klemensi kartın üzerinde VIN · GND, M1A · M1B ve M2A · M2B yazan büyük deliklere tak. Kablo giren ağızlar kartın dışına baksın. Alttan lehimle; bol lehim kullan, bu hatlardan yüksek akım geçer.</li><li>Kartın kenarında M1INA, M1INB, M1PWM, M2INA, M2INB, M2PWM, VDD ve GND yazan küçük delik sırasına düz pin başlığı lehimle.</li><li>Arduino&#x27;ya takılan uzun başlıklara ve &#x27;ARDVIN&#x27; köprüsüne gerek yok.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Pin adlarını kartın üzerindeki yazıdan oku. Bu kılavuzdaki şemalar ölçekli değildir.</p></div></section><section class="ka-adim" id="a4"><h2><span class="an">2.4</span>Seviye dönüştürücülere pin başlığı (3 tane)</h2><ol class='steps'><li>Her dönüştürücünün iki kenarına 6&#x27;lık düz pin başlığı lehimle.</li><li>Ayırma: 2 tanesi 2. araç (BTS7960) için, 1 tanesi kumanda alıcısı için (1. araç).</li></ol></section><section class="ka-adim" id="a5"><h2><span class="an">2.5</span>Ana güç kablosunu yap (her araç için 1)</h2><ol class='steps'><li>Gereken: 1 XT60 giriş fişi, 1 XT60 çıkış fişi, 1 sigorta yuvası, 1 KCD1 şalter, ≈40 cm kırmızı ve ≈25 cm siyah 16 AWG kablo, makaron.</li><li>Giriş fişi bataryanın fişine takılan eşi olmalı. Çıkış fişi bataryanın fişiyle aynı tip olmalı; böylece XT60 Y kablosu bataryaya takılır gibi buraya takılır.</li><li>XT60&#x27;ın gövdesinde + ve − yazar. Kırmızı her zaman +, siyah her zaman −.</li><li>Kırmızı hat: giriş fişi + → sigorta yuvasının bir teli → sigorta yuvasının diğer teli → şalterin giriş ayağı → şalterin çıkış ayağı → çıkış fişi +.</li><li>Siyah hat: giriş fişi − → doğrudan çıkış fişi −.</li><li>Şalterin hangi ayakları kullanacağını multimetreyle bul: şalter açıkken (ON) bip öten iki ayak giriş ve çıkıştır. Üçüncü ayak varsa ışık içindir; istersen siyah hatta bağla, istemezsen boş bırak.</li><li>Her lehimden önce makaronu kabloya geçir. Lehimden sonra makaronu bağlantının üstüne çek ve ısıt.</li><li>15 A sigortayı yuvaya tak.</li></ol><figure class="semakap"><svg class="sema" viewBox="0 0 980 560" role="img" aria-label="Güç hattı şeması" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<path d="M150.0 236.7 L180.0 236.7 L180.0 125.0 L210.0 125.0" stroke="#dc2626" class="iz"/>
+<path d="M150.0 236.7 L180.0 236.7 L180.0 125.0 L210.0 125.0" stroke="#dc2626" class="k" pathLength="1" style="animation-delay:0.30s"/>
+<path d="M330.0 125.0 L355.0 125.0 L355.0 125.0 L380.0 125.0" stroke="#dc2626" class="iz"/>
+<path d="M330.0 125.0 L355.0 125.0 L355.0 125.0 L380.0 125.0" stroke="#dc2626" class="k" pathLength="1" style="animation-delay:0.75s"/>
+<path d="M500.0 125.0 L530.0 125.0 L530.0 236.7 L560.0 236.7" stroke="#dc2626" class="iz"/>
+<path d="M500.0 125.0 L530.0 125.0 L530.0 236.7 L560.0 236.7" stroke="#dc2626" class="k" pathLength="1" style="animation-delay:1.20s"/>
+<path d="M150.0 273.3 L200.0 273.3 L200.0 283.3 L560.0 283.3" stroke="#1f2937" class="iz"/>
+<path d="M150.0 273.3 L200.0 273.3 L200.0 283.3 L560.0 283.3" stroke="#1f2937" class="k" pathLength="1" style="animation-delay:1.65s"/>
+<path d="M680.0 225.0 L730.0 225.0 L730.0 85.0 L790.0 85.0" stroke="#dc2626" class="iz"/>
+<path d="M680.0 225.0 L730.0 225.0 L730.0 85.0 L790.0 85.0" stroke="#dc2626" class="k" pathLength="1" style="animation-delay:2.10s"/>
+<path d="M680.0 260.0 L730.0 260.0 L730.0 245.0 L790.0 245.0" stroke="#dc2626" class="iz"/>
+<path d="M680.0 260.0 L730.0 260.0 L730.0 245.0 L790.0 245.0" stroke="#dc2626" class="k" pathLength="1" style="animation-delay:2.55s"/>
+<path d="M680.0 295.0 L730.0 295.0 L730.0 405.0 L790.0 405.0" stroke="#dc2626" class="iz"/>
+<path d="M680.0 295.0 L730.0 295.0 L730.0 405.0 L790.0 405.0" stroke="#dc2626" class="k" pathLength="1" style="animation-delay:3.00s"/>
+<path d="M620.0 330.0 L620.0 520.0 L875.0 520.0 L875.0 450.0" stroke="#1f2937" class="iz"/>
+<path d="M620.0 330.0 L620.0 520.0 L875.0 520.0 L875.0 450.0" stroke="#1f2937" class="k" pathLength="1" style="animation-delay:3.45s"/>
+<rect x="20" y="200" width="130" height="110" rx="10" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+<rect x="20" y="200" width="130" height="26" rx="10" fill="#334155"/><rect x="20" y="214" width="130" height="12" fill="#334155"/>
+<text x="85.0" y="218" class="kb">Li-Po 3S</text>
+<text x="85.0" y="302" class="ka">11,1–12,6 V</text>
+<rect x="210" y="90" width="120" height="70" rx="10" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+<rect x="210" y="90" width="120" height="26" rx="10" fill="#dc2626"/><rect x="210" y="104" width="120" height="12" fill="#dc2626"/>
+<text x="270.0" y="108" class="kb">15 A sigorta</text>
+<text x="270.0" y="152" class="ka">yuvalı</text>
+<rect x="380" y="90" width="120" height="70" rx="10" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+<rect x="380" y="90" width="120" height="26" rx="10" fill="#dc2626"/><rect x="380" y="104" width="120" height="12" fill="#dc2626"/>
+<text x="440.0" y="108" class="kb">Ana şalter</text>
+<text x="440.0" y="152" class="ka">KCD1</text>
+<rect x="560" y="190" width="120" height="140" rx="10" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+<rect x="560" y="190" width="120" height="26" rx="10" fill="#475569"/><rect x="560" y="204" width="120" height="12" fill="#475569"/>
+<text x="620.0" y="208" class="kb">XT60 Y</text>
+<rect x="790" y="40" width="170" height="90" rx="10" fill="#fff" stroke="#f97316" stroke-width="2.5"/>
+<rect x="790" y="40" width="170" height="26" rx="10" fill="#f97316"/><rect x="790" y="54" width="170" height="12" fill="#f97316"/>
+<text x="875.0" y="58" class="kb">Motor kesme</text>
+<text x="875.0" y="122" class="ka">KCD1 → motor sürücü</text>
+<rect x="790" y="200" width="170" height="90" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+<rect x="790" y="200" width="170" height="26" rx="10" fill="#2563eb"/><rect x="790" y="214" width="170" height="12" fill="#2563eb"/>
+<text x="875.0" y="218" class="kb">4 A sigorta</text>
+<text x="875.0" y="282" class="ka">→ DC fiş → Jetson</text>
+<rect x="790" y="360" width="170" height="90" rx="10" fill="#fff" stroke="#9333ea" stroke-width="2.5"/>
+<rect x="790" y="360" width="170" height="26" rx="10" fill="#9333ea"/><rect x="790" y="374" width="170" height="12" fill="#9333ea"/>
+<text x="875.0" y="378" class="kb">UBEC 6,0 V</text>
+<text x="875.0" y="442" class="ka">→ servo</text>
+<circle cx="150.0" cy="236.7" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="141.0" y="240.7" class="pe" text-anchor="end">+ kırmızı</text>
+<circle cx="150.0" cy="273.3" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="141.0" y="277.3" class="pe" text-anchor="end">− siyah</text>
+<circle cx="210.0" cy="125.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="219.0" y="129.0" class="pe" text-anchor="start"></text>
+<circle cx="330.0" cy="125.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="321.0" y="129.0" class="pe" text-anchor="end"></text>
+<circle cx="380.0" cy="125.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="389.0" y="129.0" class="pe" text-anchor="start"></text>
+<circle cx="500.0" cy="125.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="491.0" y="129.0" class="pe" text-anchor="end"></text>
+<circle cx="560.0" cy="236.7" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="569.0" y="240.7" class="pe" text-anchor="start">+</text>
+<circle cx="560.0" cy="283.3" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="569.0" y="287.3" class="pe" text-anchor="start">−</text>
+<circle cx="680.0" cy="225.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="671.0" y="229.0" class="pe" text-anchor="end">+1</text>
+<circle cx="680.0" cy="260.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="671.0" y="264.0" class="pe" text-anchor="end">+2</text>
+<circle cx="680.0" cy="295.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="671.0" y="299.0" class="pe" text-anchor="end">+3</text>
+<circle cx="620.0" cy="330.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="620.0" y="321.0" class="pe" text-anchor="middle">−</text>
+<circle cx="790.0" cy="85.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="799.0" y="89.0" class="pe" text-anchor="start">+</text>
+<circle cx="875.0" cy="130.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="875.0" y="121.0" class="pe" text-anchor="middle">−</text>
+<circle cx="790.0" cy="245.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="799.0" y="249.0" class="pe" text-anchor="start">+</text>
+<circle cx="875.0" cy="290.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="875.0" y="281.0" class="pe" text-anchor="middle">−</text>
+<circle cx="790.0" cy="405.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="799.0" y="409.0" class="pe" text-anchor="start">+</text>
+<circle cx="875.0" cy="450.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="875.0" y="441.0" class="pe" text-anchor="middle">−</text>
+<g class="no" style="animation-delay:0.30s"><circle cx="180.0" cy="180.8" r="11" fill="#dc2626"/><text x="180.0" y="185.3">1</text></g>
+<g class="no" style="animation-delay:0.75s"><circle cx="342.5" cy="125.0" r="11" fill="#dc2626"/><text x="342.5" y="129.5">2</text></g>
+<g class="no" style="animation-delay:1.20s"><circle cx="530.0" cy="180.8" r="11" fill="#dc2626"/><text x="530.0" y="185.3">3</text></g>
+<g class="no" style="animation-delay:1.65s"><circle cx="380.0" cy="283.3" r="11" fill="#1f2937"/><text x="380.0" y="287.8">4</text></g>
+<g class="no" style="animation-delay:2.10s"><circle cx="730.0" cy="155.0" r="11" fill="#dc2626"/><text x="730.0" y="159.5">5</text></g>
+<g class="no" style="animation-delay:2.55s"><circle cx="760.0" cy="245.0" r="11" fill="#dc2626"/><text x="760.0" y="249.5">6</text></g>
+<g class="no" style="animation-delay:3.00s"><circle cx="730.0" cy="350.0" r="11" fill="#dc2626"/><text x="730.0" y="354.5">7</text></g>
+<g class="no" style="animation-delay:3.45s"><circle cx="747.5" cy="520.0" r="11" fill="#1f2937"/><text x="747.5" y="524.5">8</text></g>
+<text x="20" y="470" fill="#1f2937" font-size="13" font-family="Inter,sans-serif" font-weight="700">8: siyah (−) hat bütün kollarda ortak.</text>
+<text x="20" y="490" fill="#1f2937" font-size="13" font-family="Inter,sans-serif">Motor ve Jetson kollarının − ucu da XT60 Y&#x27;den gelir.</text>
+<text x="20" y="30" fill="#0c1a33" font-size="17" font-family="Inter,sans-serif" font-weight="700">Güç hattı · kırmızı = +, siyah = −</text>
+<text x="20" y="52" fill="#475569" font-size="13" font-family="Inter,sans-serif">XT60 Y kabloları ile 3 kola ayrılır (iki Y kablo arka arkaya).</text>
+</svg><figcaption><button type="button" class="btn ghost tekrar">▶ Kabloları yeniden çiz</button> Şema ölçekli değildir; pin adlarını kartın üzerindeki yazıdan oku.</figcaption></figure><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>XT60 lehiminde iki ucun lehimi birbirine değmemeli. Lehim bitince + ile − arasında bip ötmemeli.</p></div></section><section class="ka-adim" id="a6"><h2><span class="an">2.6</span>Kol kablolarını yap</h2><ol class='steps'><li>Her kolun giriş fişi, XT60 Y&#x27;nin çıkışına takılan eş olmalı (bataryanın fişine takılan tiple aynı).</li><li>Motor kolu, 1. araç: kırmızı → KCD1 motor kesme şalteri → Pololu VIN klemensine gidecek uç. Siyah → Pololu GND klemensine gidecek uç.</li><li>Motor kolu, 2. araç: kırmızı → KCD1 → yeni bir XT60 çıkış fişi (+); siyah → aynı fişin −&#x27;si. Bu fişe üçüncü XT60 Y takılır; Y&#x27;nin iki çıkışından iki BTS7960&#x27;a kısa birer kablo yaparsın (+ → B+, − → B−).</li><li>Jetson kolu: kırmızı → 4 A sigorta yuvası → DC fişin iç ucu (+). Siyah → DC fişin dış ucu (−).</li><li>UBEC kolu: UBEC&#x27;in giriş kablosunu (kırmızı +, siyah −) bir XT60 fişe lehimle.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>DC fişi bitince kontrol et: kırmızı kablo ile fişin ortasındaki delik arasında bip ötmeli. Fişi kutudaki 19 V adaptörün fişiyle yan yana koy: aynı boyda olmalı.</p></div></section><section class="ka-adim" id="a7"><h2><span class="an">2.7</span>Buton, LED ve küçük kablolar</h2><ol class='steps'><li>Butonun iki ayağına birer ≈20 cm kablo lehimle, uçlarına dişi jumper ucu bağla (dişi-dişi jumper&#x27;ı ortadan kesip kullanabilirsin).</li><li>LED: uzun bacağa 330 Ω direncin bir ucunu lehimle, direncin diğer ucuna kablo. Kısa bacağa ayrı bir kablo. Makaronla yalıt.</li><li>2. araç için: her BTS7960&#x27;ta R_EN ve L_EN aynı sinyali alır. İki dişi jumper&#x27;ın erkek tarafını kes, ikisini tek kabloya lehimle, makaronla. Böylece bir ucu dönüştürücüye, iki ucu R_EN ve L_EN&#x27;e gider. Her kart için bir tane yap.</li></ol></section><section class="ka-adim" id="a8"><h2><span class="an">2.8</span>Tinylab bataryanın fişine bak</h2><ol class='steps'><li>Fişi XT60 ise bir şey yapma.</li><li>Değilse XT60 lehimlemen gerekir. Kabloları tek tek kes: önce kırmızıyı kes, lehimle, makaronla; sonra siyahı. İki kabloyu aynı anda kesersen keski kısa devre yapar.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>Bu iş tehlikelidir. Emin değilsen deneyimli birine yaptır.</p></div></section>
+<div class="box ok"><h3><span class="ic">✓</span>Bölüm bitti mi? Kontrol listesi</h3><ul class="ka-kontrol"><li><label><input type="checkbox" data-k="k2-0"> Pico&#x27;ların pinleri düz, köprü yok.</label></li><li><label><input type="checkbox" data-k="k2-1"> Pololu&#x27;nun klemensleri ve pinleri lehimli.</label></li><li><label><input type="checkbox" data-k="k2-2"> Ana güç kablosu: şalter kapalıyken giriş + ile çıkış + arasında bip yok, açıkken var.</label></li><li><label><input type="checkbox" data-k="k2-3"> Hiçbir kabloda + ile − arasında bip yok.</label></li><li><label><input type="checkbox" data-k="k2-4"> DC fişin ortası +: kırmızı kabloyla bip ötüyor.</label></li><li><label><input type="checkbox" data-k="k2-5"> Bütün lehimler makaronlu.</label></li></ul>
+<p class="small">İşaretler bu tarayıcıda saklanır. Hepsi işaretli değilse sonraki bölüme geçme.</p></div>
+<nav class="pager"><a href="01.html"><small>← Bölüm 1</small>Hazırlık: parçaları tanı ve ayır</a><a class="next" href="03.html"><small>Bölüm 3 →</small>Jetson kurulumu (masa başında)</a></nav>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller çoğunlukla 3B çizimdir (Pico fotoğrafı: Raspberry Pi Ltd, CC BY-SA 4.0); ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="../kilavuz.html">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+<a class="btn btn-acc fab" href="../asistan.html">Soru sor</a>
+<script>
+(function(){
+ document.querySelectorAll('input[data-k]').forEach(function(c){var k='kv-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+  c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}});});
+ document.querySelectorAll('.ilerleme').forEach(function(s){var b=s.dataset.b,n=+s.dataset.n,t=0;for(var i=0;i<n;i++){try{if(localStorage.getItem('kv-k'+b+'-'+i)==='1')t++}catch(e){}}
+  s.textContent=t===n?'✓ Tamamlandı':(t+' / '+n+' kontrol');if(t===n)s.classList.add('tam');});
+ document.querySelectorAll('.tekrar').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('figure'),s=f.querySelector('svg'),y=s.cloneNode(true);s.replaceWith(y);});});
+})();
+</script>
+</body></html>

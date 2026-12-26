@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kılavuz 9: Servo ve UBEC · Otonom Araç</title>
+<meta name="description" content="UBEC&#x27;i 6,0 V&#x27;a ayarla, ölç, sonra servoyu bağla.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="../site/giris.js"></script>
+<link rel="stylesheet" href="../site/tasarim.css">
+<link rel="stylesheet" href="../site/kilavuz.css">
+</head><body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../index.html"><i>▲</i>Otonom Araç</a>
+<nav class="nav" aria-label="Ana menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav>
+<details class="menu"><summary>☰ Menü</summary><nav class="nav" aria-label="Menü"><a href="../kilavuz.html" aria-current="page">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a></nav></details>
+</div></header>
+<main id="ana">
+<section class="page-hero"><div class="wrap"><div class="crumb"><a href="../kilavuz.html">← Kılavuz</a></div><span class="eyebrow">Bölüm 9 / 14</span><h1>Servo ve UBEC</h1><p>UBEC&#x27;i 6,0 V&#x27;a ayarla, ölç, sonra servoyu bağla. <b>Süre: 30 dk</b></p></div></section><section class="band"><div class="wrap ka">
+<aside class="ka-yan"><div class="box"><h3><span class="ic">≡</span>Bu bölümde</h3><nav class="ka-ic"><a href="#a1">9.1 UBEC&#x27;i ayarla ve ölç</a><a href="#a2">9.2 Servoyu bağla</a></nav></div>
+<div class="box"><h3><span class="ic">🔧</span>Aletler</h3><ul class="ka-alet"><li>Multimetre</li><li>Erkek-dişi jumper kablolar</li></ul></div></aside>
+<div class="ka-ana">
+<div class="box"><h3><span class="ic">▣</span>Bu bölümde gerekenler</h3><div class="pkler"><div class="pk"><img src="../site/img/p_ubec.jpg" alt="Hobbywing UBEC 5 A" loading="lazy"><div><b>Hobbywing UBEC 5 A</b><span class="et">3B çizim</span><p>Makaronlu küçük kutu. Bir yanda kırmızı-siyah giriş kablosu, diğer yanda 3&#x27;lü servo fişi çıkışı.</p><a href="https://www.hobbytime.com.tr/en/hobbywing-30607000-ubec-5-amper-v2air--28s-lipo-21446" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/img/p_servo.jpg" alt="LD-1501MG servo" loading="lazy"><div><b>LD-1501MG servo</b><span class="et">3B çizim</span><p>Şasinin önünde takılı gelir. Siyah kutu, 3 kablolu fiş.</p><a href="https://www.hiwonder.com/products/ackermann-steering-chassis" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div><div class="pk"><img src="../site/foto/pico.jpg" alt="Raspberry Pi Pico" loading="lazy"><div><b>Raspberry Pi Pico</b><span class="et">Gerçek fotoğraf · Raspberry Pi Ltd · CC BY-SA 4.0</span><p>Yeşil, uzun ince kart. Bir ucunda micro USB, yanında beyaz BOOTSEL tuşu. Kenarlarda 20&#x27;şer lehim deliği.</p><a href="https://www.raspberrypi.com/products/raspberry-pi-pico/" target="_blank" rel="noopener">Gerçek fotoğraf (satıcı / üretici sayfası) ↗</a></div></div></div></div>
+<section class="ka-adim" id="a1"><h2><span class="an">9.1</span>UBEC&#x27;i ayarla ve ölç</h2><ol class='steps'><li>UBEC&#x27;in üzerindeki ya da kutusundaki voltaj seçimini 6,0 V yap.</li><li>UBEC&#x27;in XT60 fişini Y&#x27;nin boş çıkışına tak. Bataryayı tak, ana şalteri aç.</li><li>UBEC çıkış fişinde + ile − arasını ölç: 5,9–6,1 V olmalı.</li><li>Ana şalteri kapat, bataryayı çıkar.</li></ol><div class="box warn"><h3><span class="ic">!</span>Dikkat</h3><p>7 V&#x27;tan yüksek görürsen servoyu bağlama; ayarı düzelt. Servo bataryaya doğrudan asla bağlanmaz.</p></div></section><section class="ka-adim" id="a2"><h2><span class="an">9.2</span>Servoyu bağla</h2><ol class='steps'><li>Servo fişinin 3 kablosu: açık renk (turuncu/sarı/beyaz) sinyal, ortadaki kırmızı +, koyu renk (kahve/siyah) −.</li><li>Erkek-dişi jumper&#x27;larla: sinyal → Pico GP15 (20). + → UBEC +. − → UBEC −.</li><li>Pico GND (18) → UBEC − (ortak toprak).</li></ol><figure class="semakap"><svg class="sema" viewBox="0 0 980 380" role="img" aria-label="Servo bağlantısı" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<path d="M220.0 283.3 L430.0 283.3 L430.0 165.0 L640.0 165.0" stroke="#f97316" class="iz"/>
+<path d="M220.0 283.3 L430.0 283.3 L430.0 165.0 L640.0 165.0" stroke="#f97316" class="k" pathLength="1" style="animation-delay:0.30s"/>
+<path d="M220.0 133.3 L460.0 133.3 L460.0 210.0 L640.0 210.0" stroke="#dc2626" class="iz"/>
+<path d="M220.0 133.3 L460.0 133.3 L460.0 210.0 L640.0 210.0" stroke="#dc2626" class="k" pathLength="1" style="animation-delay:0.75s"/>
+<path d="M220.0 176.7 L490.0 176.7 L490.0 255.0 L640.0 255.0" stroke="#1f2937" class="iz"/>
+<path d="M220.0 176.7 L490.0 176.7 L490.0 255.0 L640.0 255.0" stroke="#1f2937" class="k" pathLength="1" style="animation-delay:1.20s"/>
+<path d="M220.0 316.7 L300.0 325.0 L300.0 198.0 L220.0 176.7" stroke="#1f2937" class="iz"/>
+<path d="M220.0 316.7 L300.0 325.0 L300.0 198.0 L220.0 176.7" stroke="#1f2937" class="k" pathLength="1" style="animation-delay:1.65s"/>
+<rect x="20" y="90" width="200" height="130" rx="10" fill="#fff" stroke="#9333ea" stroke-width="2.5"/>
+<rect x="20" y="90" width="200" height="26" rx="10" fill="#9333ea"/><rect x="20" y="104" width="200" height="12" fill="#9333ea"/>
+<text x="120.0" y="108" class="kb">UBEC çıkışı</text>
+<text x="120.0" y="212" class="ka">6,0 V&#x27;a ayarlı</text>
+<rect x="20" y="250" width="200" height="100" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+<rect x="20" y="250" width="200" height="26" rx="10" fill="#15803d"/><rect x="20" y="264" width="200" height="12" fill="#15803d"/>
+<text x="120.0" y="268" class="kb">Pico</text>
+<rect x="640" y="120" width="300" height="180" rx="10" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+<rect x="640" y="120" width="300" height="26" rx="10" fill="#334155"/><rect x="640" y="134" width="300" height="12" fill="#334155"/>
+<text x="790.0" y="138" class="kb">LD-1501MG servo</text>
+<text x="790.0" y="292" class="ka">3&#x27;lü fiş: ortadaki her zaman +</text>
+<circle cx="220.0" cy="133.3" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="211.0" y="137.3" class="pe" text-anchor="end">+ (kırmızı)</text>
+<circle cx="220.0" cy="176.7" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="211.0" y="180.7" class="pe" text-anchor="end">− (siyah)</text>
+<circle cx="220.0" cy="283.3" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="211.0" y="287.3" class="pe" text-anchor="end">GP15 (20)</text>
+<circle cx="220.0" cy="316.7" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="211.0" y="320.7" class="pe" text-anchor="end">GND (18)</text>
+<circle cx="640.0" cy="165.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="649.0" y="169.0" class="pe" text-anchor="start">sinyal (açık renk)</text>
+<circle cx="640.0" cy="210.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="649.0" y="214.0" class="pe" text-anchor="start">+ (kırmızı, ortada)</text>
+<circle cx="640.0" cy="255.0" r="4.5" fill="#fff" stroke="#0c1a33" stroke-width="2"/>
+<text x="649.0" y="259.0" class="pe" text-anchor="start">− (koyu renk)</text>
+<g class="no" style="animation-delay:0.30s"><circle cx="325.0" cy="283.3" r="11" fill="#f97316"/><text x="325.0" y="287.8">1</text></g>
+<g class="no" style="animation-delay:0.75s"><circle cx="340.0" cy="133.3" r="11" fill="#dc2626"/><text x="340.0" y="137.8">2</text></g>
+<g class="no" style="animation-delay:1.20s"><circle cx="355.0" cy="176.7" r="11" fill="#1f2937"/><text x="355.0" y="181.2">3</text></g>
+<g class="no" style="animation-delay:1.65s"><circle cx="300.0" cy="261.5" r="11" fill="#1f2937"/><text x="300.0" y="266.0">4</text></g>
+<text x="20" y="40" fill="#0c1a33" font-size="17" font-family="Inter,sans-serif" font-weight="700">Servo: güç UBEC&#x27;ten, sinyal Pico&#x27;dan</text>
+<text x="20" y="62" fill="#64748b" font-size="13" font-family="Inter,sans-serif">4 numaralı kablo: Pico GND ile UBEC − birleşir (ortak GND). Bu olmazsa servo titrer ya da çalışmaz.</text>
+</svg><figcaption><button type="button" class="btn ghost tekrar">▶ Kabloları yeniden çiz</button> Şema ölçekli değildir; pin adlarını kartın üzerindeki yazıdan oku.</figcaption></figure></section>
+<div class="box ok"><h3><span class="ic">✓</span>Bölüm bitti mi? Kontrol listesi</h3><ul class="ka-kontrol"><li><label><input type="checkbox" data-k="k9-0"> UBEC çıkışı 6,0 V ölçüldü.</label></li><li><label><input type="checkbox" data-k="k9-1"> Servo sinyali GP15&#x27;te.</label></li><li><label><input type="checkbox" data-k="k9-2"> Pico GND ile UBEC − birleşik.</label></li></ul>
+<p class="small">İşaretler bu tarayıcıda saklanır. Hepsi işaretli değilse sonraki bölüme geçme.</p></div>
+<nav class="pager"><a href="08.html"><small>← Bölüm 8</small>Motor sürücüyü bağla</a><a class="next" href="10.html"><small>Bölüm 10 →</small>Jetson, Pico ve kamerayı yerleştir</a></nav>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Otonom Araç · MEB Robot Yarışması</b>Rize Borsa İstanbul MTAL · Bilişim Teknolojileri.<br>Görseller çoğunlukla 3B çizimdir (Pico fotoğrafı: Raspberry Pi Ltd, CC BY-SA 4.0); ölçüler şasi fotoğrafından tahmin edildi. Pist simülasyonu temsilîdir.</div>
+<div><b>Sırayla</b><a href="../kilavuz.html">Kılavuz</a><a href="../urunler.html">Malzeme</a><a href="../parcalar.html">Parçalar</a><a href="../montaj.html">Montaj</a><a href="../baglanti.html">Kablolama</a><a href="../yazilim.html">Kurulum</a><a href="../kod.html">Kodlar</a><a href="../gorevler.html">Görevler</a><a href="../simulasyon.html">Simülasyon</a></div><div><b>Diğer</b><a href="../sunum.html">Sunum</a><a href="../gorseller.html">Resimler</a><a href="../videolar.html">Videolar</a><a href="../indir.html">İndir</a><a href="../asistan.html">Asistan</a><a href="https://github.com/gencbeyinlernet/otonomclaude">GitHub deposu</a></div>
+</div></footer>
+<a class="btn btn-acc fab" href="../asistan.html">Soru sor</a>
+<script>
+(function(){
+ document.querySelectorAll('input[data-k]').forEach(function(c){var k='kv-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+  c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}});});
+ document.querySelectorAll('.ilerleme').forEach(function(s){var b=s.dataset.b,n=+s.dataset.n,t=0;for(var i=0;i<n;i++){try{if(localStorage.getItem('kv-k'+b+'-'+i)==='1')t++}catch(e){}}
+  s.textContent=t===n?'✓ Tamamlandı':(t+' / '+n+' kontrol');if(t===n)s.classList.add('tam');});
+ document.querySelectorAll('.tekrar').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('figure'),s=f.querySelector('svg'),y=s.cloneNode(true);s.replaceWith(y);});});
+})();
+</script>
+</body></html>
