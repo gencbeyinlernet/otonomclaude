@@ -283,7 +283,7 @@ def jetson():
     for k, ad in portlar:
         x, y = s.pin["j." + k][:2]
         s.notu(x, y + 46, ad, "#14532d", 12.5, True, True)
-    for k, ad in (("rec", "J14: FC REC · GND"), ("m2", "Altta: M.2 SSD yuvası")):
+    for k, ad in (("rec", "Düğme başlığı"), ("m2", "Altta: SSD yuvası")):
         x, y = s.pin["j." + k][:2]
         s.notu(x, y - 36, ad, "#14532d", 12.5, True, True)
     s.notu(480, 270, "Modül + soğutucu + fan", "#64748b", 14, False, True)
@@ -301,7 +301,7 @@ def jetson():
     xc = s.pin["j.usbc"][0]
     s.kablo("j.usbc", "pc.i", "gri", 4, yol=[(xc, 135), (745, 135), (745, 345)])
     s.notu(20, 500, "Masa başında: DC girişine kutudaki 19 V adaptör. Araçta: batarya kolu. İkisi aynı anda takılmaz.", RENK["kir"], 13.5, True)
-    s.notu(20, 522, "J14 başlığındaki FC REC ile GND kısa devre edilip güç verilirse Jetson kurtarma moduna girer (SDK Manager için).", RENK["gri"], 13)
+    s.notu(20, 522, "Kurulumu USB bellekle (Jetson ISO) yapıyoruz; kurtarma modu ve Ubuntu bilgisayar gerekmez.", RENK["gri"], 13)
     s.notu(20, 544, "USB-C kablosu dizüstüne takılınca Jetson'a 192.168.55.1 adresiyle bağlanılır (kablosuz değil, kurallara uygun).", RENK["gri"], 13)
     s.notu(20, 566, "Ethernet yalnız internet için (güncelleme, kod indirme). Yarışta Ethernet ve Wi-Fi takılı olmaz.", RENK["gri"], 13)
     return s.svg("Jetson bağlantı noktaları")

@@ -8,7 +8,7 @@
 |---|---|---|
 | Okul bilgisayarı (Windows) | **Thonny** (thonny.org, ücretsiz) | Pico'ya MicroPython ve `main.py` yüklemek |
 | Okul bilgisayarı (Windows) | Tarayıcı | Siteden **Kodları indir (ZIP)** |
-| Ubuntu 22.04 kurulu bir bilgisayar | **NVIDIA SDK Manager** | Jetson'a işletim sistemini (JetPack 6.2) SSD'ye yüklemek. Bir kez. |
+| Okul bilgisayarı (Windows) | **Balena Etcher** (etcher.balena.io, ücretsiz) | Jetson kurulum dosyasını (Jetson ISO) USB belleğe yazmak. Bir kez. |
 | Jetson | **Terminal** (Ctrl + Alt + T) | Komutları çalıştırmak |
 | Jetson | **Metin düzenleyici** (dosyaya çift tıkla) | `ayarlar.py` içindeki sayıları değiştirmek |
 
@@ -28,16 +28,21 @@ Jetson her karede Pico'ya `S <hız> <direksiyon>` gönderir. Kablo çıkarsa Pic
 
 ## 1. Jetson'u hazırla (bir kez, her araç için)
 
-1. Ubuntu 22.04 bilgisayara **NVIDIA SDK Manager**'ı kur (developer.nvidia.com/sdk-manager, ücretsiz NVIDIA hesabı ister).
-2. Jetson'u kurtarma moduna al: güç kapalıyken taşıyıcı kartta **FC REC** ile **GND** pinlerini jumper ile kısa devre et, gücü ver. USB-C kablosuyla Ubuntu bilgisayara bağla.
-3. SDK Manager'da Jetson Orin Nano (8 GB) ve **JetPack 6.2** seç. Hedef depolama olarak **NVMe** (SSD) seç. Kurulum bitince jumper'ı çıkar.
-4. Jetson'a DisplayPort ekran, USB klavye-fare ve **Ethernet** kablosu tak (HDMI yok). Kullanıcı adını `otonom` yap.
-5. Terminali aç (Ctrl + Alt + T) ve şunları sırayla yapıştır:
+Kaynak: NVIDIA Jetson Orin Nano Developer Kit kullanıcı rehberi (Quick Start). Adımların resimli hali sitede **Kılavuz → Bölüm 3**.
+
+1. Wi-Fi kartını çıkar, SSD'yi alttaki uzun (2280) M.2 Key M yuvasına tak.
+2. DisplayPort ekran ve USB klavye tak (HDMI yok). 19 V adaptörü tak. NVIDIA logosunda **Esc**'e bas ve üstteki donanım yazılımı sürümüne bak.
+   - **36 veya üstü:** 3. adıma geç.
+   - **36'dan küçük:** önce JetPack 5.1.3 SD kart imajıyla (JP513-orin-nano-sd-card-image_b29.zip) güncelle: Kılavuz → Bölüm 3'teki komutlar.
+3. Windows bilgisayarda NVIDIA'nın JetPack sayfasından en güncel **Jetson ISO** dosyasını indir (yazılırken JetPack 7.2.1). **Balena Etcher** ile 16 GB+ USB belleğe yaz.
+4. Belleği Jetson'a tak, aç. NVIDIA logosunda **Esc → Boot Manager → USB bellek**. Güncelleme sorulursa **30 sn içinde Y** bas. Menüde **Install Jetson ISO**, hedef olarak **NVMe SSD** seç.
+5. İlk açılışta kullanıcı adını `otonom` yap, **Ethernet** kablosunu tak.
+6. Terminali aç (Ctrl + Alt + T) ve şunları sırayla yapıştır:
 
 ```bash
 sudo apt update
-sudo apt install -y python3-serial python3-numpy v4l-utils git
-python3 -c "import cv2; print(cv2.__version__)"   # sayı yazmalı; hata verirse: sudo apt install -y python3-opencv
+sudo apt install -y python3-serial python3-numpy python3-opencv v4l-utils git pipx
+python3 -c "import cv2, serial, numpy; print(cv2.__version__)"   # sayı yazmalı
 sudo usermod -aG dialout,video otonom             # sonra oturumu kapatıp aç
 sudo systemctl disable --now ModemManager          # Pico'nun seri portuna karışmasın
 git clone https://github.com/gencbeyinlernet/otonomclaude.git
@@ -45,7 +50,7 @@ git clone https://github.com/gencbeyinlernet/otonomclaude.git
 
 İnternet yoksa: siteden **Kodları indir (ZIP)**, USB belleğe at, Jetson'da ev klasörüne `otonomclaude` adıyla aç.
 
-6. Hızı en yükseğe al: ekranın sağ üstündeki güç menüsünden **MAXN SUPER** seç, sonra `sudo jetson_clocks` çalıştır.
+7. Hızı en yükseğe al: ekranın üst çubuğundaki güç modu yazısına tıkla → **Power Mode → MAXN SUPER**. Kontrol: `sudo /usr/sbin/nvpmodel -q`.
 
 ## 2. Pico'yu hazırla (bir kez, her araç için)
 
@@ -66,8 +71,7 @@ Bağlantılar (pin planı) **Kablolama** sayfasında. Pinler iki araçta aynı; 
 **Pico'yu sonradan Jetson üzerinden güncellemek istersen** (isteğe bağlı):
 
 ```bash
-sudo apt install -y python3-pip
-pip3 install --user mpremote
+pipx install mpremote
 cd ~/otonomclaude/kod/pico
 ~/.local/bin/mpremote connect /dev/ttyACM0 cp main.py :main.py + reset
 ```
@@ -127,6 +131,23 @@ Yarışmadan önce **Wi-Fi kartını sök**, **Ethernet kablosunu çıkar**, Fly
 ## 8. İkinci araç
 
 Aynı adımları tekrarla. Tek farklar: Pico'daki `SURUCU = "BTS7960"` ve her aracın kendi `SERVO_ORTA_US` sayısı, kendi kamera kalibrasyonu.
+
+## 9. Kumanda ile sürüş (yalnız antrenman)
+
+FlySky FS-i6X kumanda + FS-iA6B alıcı. Ayrıntılı resimli adımlar: **Kılavuz → Bölüm 13**.
+
+| Alıcı (iBUS SERVO çıkışı) | Nereye |
+|---|---|
+| − | Pico GND |
+| + | Pico VBUS (pin 40, 5 V) |
+| S (sinyal) | Seviye dönüştürücü HV1 → LV1 → **Pico GP1 (pin 2)** |
+
+- Kumandada: RX setup → Output mode → Serial: **i-BUS**. Aux channels → Channel 5 = **SwA**. Failsafe → Channel 5 = SwA yukarı.
+- **SwA aşağı:** araç kumandayla sürülür, Jetson komutları yok sayılır. Sağ çubuk ileri-geri = hız (CH2), sağa-sola = direksiyon (CH1).
+- **SwA yukarı ya da sinyal 0,1 sn kesilirse:** motorlar durur, direksiyon ortalanır.
+- Hız sınırı `main.py` içinde `KUMANDA_MAKS_HIZ = 50`.
+- Kontrol: Thonny Shell'de `?` yaz → `kumanda=var` ve CH1, CH2, CH5 değerleri (1000–2000).
+- Alıcı takılı değilse kod normal çalışır. **Yarışta alıcıyı sök** (kablosuz yasak).
 
 ## Pistteki görevler: kod ne yapıyor?
 

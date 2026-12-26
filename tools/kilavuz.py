@@ -108,9 +108,9 @@ bolum(2, "Lehim işleri (masa başında)", "Pinleri, klemensleri ve güç kablol
          "Komşu pinler arasında lehim köprüsü olmamalı. Şüphelendiğin iki komşu pini multimetrenin bip moduyla dene: ötmemeli (GND pinleri hariç).",
          resim=("site/foto/pico.jpg", "Raspberry Pi Pico. Fotoğraf: Raspberry Pi Ltd, CC BY-SA 4.0")),
        A("Pololu'yu hazırla (yalnız 1. araç)",
-         "Kartla gelen 3 vidalı klemensi kartın üzerinde VIN · GND, M1A · M1B ve M2A · M2B yazan büyük deliklere tak. Kablo giren ağızlar kartın dışına baksın. Alttan lehimle; bol lehim kullan, bu hatlardan yüksek akım geçer.",
-         "Kartın kenarında M1INA, M1INB, M1PWM, M2INA, M2INB, M2PWM, VDD ve GND yazan küçük delik sırasına düz pin başlığı lehimle.",
-         "Arduino'ya takılan uzun başlıklara ve 'ARDVIN' köprüsüne gerek yok.",
+         "Kartla gelen 3 adet 2'li vidalı klemensi (5 mm) kartın üzerinde VIN · GND, M1A · M1B ve M2A · M2B yazan büyük deliklere tak. Kablo giren ağızlar kartın dışına baksın. Alttan lehimle; bol lehim kullan, bu hatlardan yüksek akım geçer.",
+         "Kartın sol kenarındaki 13 küçük delik kontrol pinleridir (M1INA, M1INB, M1PWM, M2INA, M2INB, M2PWM, VDD, GND ve diğerleri). Kartla gelen 40'lık erkek pin şeridinden 13'lük bir parça kır ve bu deliklere lehimle.",
+         "Arduino'ya takılan uzun dişi başlıklara ve küçük köprü parçasına (shorting block) gerek yok; kullanma.",
          uyari="Pin adlarını kartın üzerindeki yazıdan oku. Bu kılavuzdaki şemalar ölçekli değildir."),
        A("Seviye dönüştürücülere pin başlığı (3 tane)",
          "Her dönüştürücünün iki kenarına 6'lık düz pin başlığı lehimle.",
@@ -144,52 +144,78 @@ bolum(2, "Lehim işleri (masa başında)", "Pinleri, klemensleri ve güç kablol
       ["Pico'ların pinleri düz, köprü yok.", "Pololu'nun klemensleri ve pinleri lehimli.", "Ana güç kablosu: şalter kapalıyken giriş + ile çıkış + arasında bip yok, açıkken var.",
        "Hiçbir kabloda + ile − arasında bip yok.", "DC fişin ortası +: kırmızı kabloyla bip ötüyor.", "Bütün lehimler makaronlu."])
 
-bolum(3, "Jetson kurulumu (masa başında)", "Wi-Fi kartını çıkar, SSD'yi tak, işletim sistemini (JetPack 6.2) kur.", "2–3 saat (indirme dahil)",
+bolum(3, "Jetson kurulumu (masa başında)", "Wi-Fi kartını çıkar, SSD'yi tak, NVIDIA'nın resmi yoluyla (JetPack 7.2.1, Jetson ISO) işletim sistemini SSD'ye kur.", "2–3 saat (indirme dahil)",
       ["jetson", "ssd"],
-      ["Küçük yıldız tornavida", "DisplayPort ekran (ya da DP–HDMI adaptör)", "USB klavye ve fare", "Ethernet kablosu", "USB-C kablo (veri destekli)",
-       "Ubuntu 22.04 yüklü bir bilgisayar (Yol A) ya da 128 GB microSD + Windows bilgisayar (Yol B)"],
+      ["Küçük yıldız tornavida", "DisplayPort ekran (ya da DP–HDMI adaptör; Jetson'da HDMI yok)", "USB klavye ve fare", "16 GB veya büyük USB bellek (içi silinir)",
+       "Ethernet kablosu", "Windows bilgisayar (indirme için)", "128 GB microSD (yalnız eski donanım yazılımı çıkarsa)"],
       [A("Wi-Fi kartını çıkar",
          "Jetson'un fişi takılı olmasın. Statik elektrik için önce metal bir yüzeye dokun.",
          "Jetson modülü (soğutuculu kart) taşıyıcı karta iki vidayla tutturulmuştur. Bu iki vidayı sök. Modül eğik şekilde hafifçe kalkar; dışarı doğru kaydırarak çıkar.",
-         "Altında M.2 Key E yuvasında Wi-Fi kartı vardır. Üzerindeki iki ince anten kablosunu tırnağınla dikkatle yukarı çekerek çıkar, vidasını sök, kartı çıkar.",
+         "Altındaki küçük M.2 Key E yuvasında Wi-Fi kartı vardır. Üzerindeki iki ince anten kablosunu tırnağınla dikkatle yukarı çekerek çıkar, vidasını sök, kartı çıkar.",
          "Anten kablolarını bantla kenara sabitle. Wi-Fi kartını zarfa koy; yarışta hakem sorarsa gösterirsin.",
          "Modülü aynı eğikle yuvasına sok, aşağı bastır, iki vidasını tak.",
          uyari="Kural: araçta kablosuz bağlantı olmayacak. Kartı şimdi çıkarırsan unutmazsın. İnternet için Ethernet kablosu kullan."),
        A("SSD'yi tak",
-         "Taşıyıcı kartı çevir. Altta uzun M.2 Key M yuvasını bul (2280 boy, karşısında vida direği var).",
+         "Taşıyıcı kartı çevir. Altta iki M.2 Key M yuvası vardır: uzun olan 2280 boy (PCIe ×4), kısa olan 2230 boy. SSD'miz 2280 boydur: uzun yuvaya tak.",
          "SSD'yi yaklaşık 30° eğikle yuvaya sok, düz bastır, vidayla sabitle.",
-         uyari="Kısa yuva Wi-Fi içindir; SSD oraya girmez. Zorlamadan girmiyorsa yanlış yuvadasın."),
-       A("Yol A (önerilen): SDK Manager ile SSD'ye kur",
-         "Ubuntu 22.04 bilgisayara NVIDIA SDK Manager'ı kur (developer.nvidia.com/sdk-manager). Ücretsiz NVIDIA hesabı gerekir.",
-         "Jetson'u kurtarma moduna al: güç kapalıyken J14 başlığındaki FC REC ile GND pinlerini bir jumper ile birleştir. Jetson'un USB-C portunu Ubuntu bilgisayara bağla. 19 V adaptörü tak.",
-         "SDK Manager'ı aç. Hedef: Jetson Orin Nano (8 GB) Developer Kit. JetPack 6.2 seç.",
-         "Yükleme ekranında depolama olarak NVMe'yi seç. Kullanıcı adı: otonom. Şifreyi bir yere yaz.",
-         "Yükleme bitince gücü kes, jumper'ı çıkar.",
+         uyari="Zorlamadan girmiyorsa yanlış yuvadasın. Wi-Fi yuvası (Key E) farklı dişlidir; SSD oraya girmez."),
+       A("Portları tanı",
+         "Bundan sonra şu portları kullanacaksın (NVIDIA'nın resmi parça listesi):",
+         tablo=[["Port", "Ne için"], ["DC girişi 5,5 × 2,5 mm", "Güç. Masada kutudaki 19 V adaptör, araçta batarya kolu"],
+                ["DisplayPort", "Ekran (tek görüntü çıkışı; HDMI yok, USB-C'den görüntü yok)"], ["USB-A ×4", "Klavye, fare, USB bellek; araçta kamera ve Pico"],
+                ["USB-C", "Yalnız veri: dizüstü bağlantısı (192.168.55.1)"], ["Ethernet", "İnternet (kurulum ve güncelleme)"],
+                ["Yeşil LED (USB-C yanında)", "Güç gelince yanar"], ["microSD yuvası", "Modülün altında"]],
          sema="jetson"),
-       A("Yol B (yalnız Windows varsa): microSD kart ile kur",
-         "Jetson'u microSD'siz 19 V adaptörle aç, ekrana bak. Açılışta NVIDIA logosu ve donanım yazılımı (firmware) sürümü görünür.",
-         "Sürüm 36 ile başlıyorsa: NVIDIA'nın Jetson Orin Nano Developer Kit için JetPack 6.2 'SD Card Image' dosyasını indir, Balena Etcher ile 128 GB microSD'ye yaz, kartı Jetson'un modülünün altındaki yuvaya tak, aç.",
-         "Sürüm 35 ile başlıyorsa: önce donanım yazılımını güncellemek gerekir. NVIDIA'nın Jetson Orin Nano 'Initial Setup' rehberindeki güncelleme adımlarını uygula ya da Yol A'yı kullan.",
-         "Bu yolda sistem microSD'den çalışır; SSD boş kalır. Yarıştan önce Yol A ile SSD'ye geçmek daha hızlıdır.",
-         uyari="Menü ve dosya adları NVIDIA'nın sayfasındaki güncel adlarla aynı olmalı; sayfadaki sürüm numarasına dikkat et (JetPack 6.2, Orin Nano Developer Kit)."),
+       A("Donanım yazılımı sürümünü kontrol et",
+         "Ekranı DisplayPort'a, klavyeyi USB'ye tak. 19 V adaptörü tak; Jetson kendiliğinden açılır.",
+         "NVIDIA logosu görünür görünmez Esc tuşuna tekrar tekrar bas. Ayar menüsü açılır; üst satırda sürüm yazar.",
+         "Sürüm 36 veya üstü (ör. 36.4.3) ise: bir sonraki adımı ATLA, \"Kurulum belleğini hazırla\" adımına geç.",
+         "Sürüm 36'dan küçük (ör. 35.x) ise: önce bir sonraki adımı yap.",
+         uyari="Bu kontrolü atlama: donanım yazılımı eskiyse kurulum yarıda kalır."),
+       A("Yalnız sürüm 36'dan küçükse: donanım yazılımını güncelle",
+         "Windows bilgisayarda NVIDIA'nın JetPack 5.1.3 sayfasından Orin Nano SD kart imajını indir. Dosya adı JP513-orin-nano-sd-card-image_b29.zip olmalı.",
+         "Balena Etcher ile microSD'ye yaz, kartı modülün altındaki yuvaya tak, Jetson'u aç, ilk kurulum ekranını bitir, Ethernet'i tak.",
+         "Terminalde (Ctrl + Alt + T) güncellemenin sıraya alındığını kontrol et, sonra yeniden başlat. Açılışta ilerleme çubuğu görünür; bekle.",
+         "Yeniden açılınca QSPI güncelleyicisini kur ve tekrar yeniden başlat. Bitince Jetson'u kapat, microSD'yi çıkar.",
+         kod="""sudo systemctl status nv-l4t-bootloader-config
+sudo reboot
+# yeniden açıldıktan sonra:
+sudo nvbootctrl dump-slots-info
+sudo apt update
+sudo apt install nvidia-l4t-jetson-orin-nano-qspi-updater
+sudo reboot""",
+         uyari="Güncelleme sırasında gücü asla kesme. Birkaç kez kendiliğinden yeniden başlayabilir; bu normaldir."),
+       A("Kurulum belleğini hazırla (Windows bilgisayarda)",
+         "NVIDIA'nın JetPack indirme sayfasından (developer.nvidia.com/embedded/jetpack) en güncel \"Jetson ISO\" dosyasını indir. Bu kılavuz yazılırken sürüm JetPack 7.2.1 (r39.2.1).",
+         "Balena Etcher'ı kur (etcher.balena.io). Etcher'da ISO dosyasını seç, hedef olarak USB belleği seç, \"Flash\" de.",
+         uyari="ISO dosyasını belleğe kopyalayıp yapıştırmak işe yaramaz; mutlaka Etcher ile yaz. ISO'yu microSD'ye yazma: JetPack 7.2'den itibaren SD kart imajı yok."),
+       A("JetPack'i SSD'ye kur",
+         "Jetson kapalıyken: SSD takılı, ekran, klavye, fare ve USB bellek takılı olsun. 19 V adaptörü tak.",
+         "NVIDIA logosu görününce Esc'e bas → ok tuşlarıyla Boot Manager → Enter → USB belleği seç → Enter.",
+         "Donanım yazılımı güncellemesi sorulursa 30 saniye içinde Y tuşuna bas. Güncelleme iki tur sürer, arada yeniden başlayabilir; bekle.",
+         "Menüde \"Install Jetson ISO r39.2.1\" seç. Hedef disk olarak NVMe SSD'yi seç (microSD'yi değil), onayla.",
+         "Kurulum bitince yeniden başlat; isterse USB belleği çıkar.",
+         uyari="En sık yapılan hata: Y sorusunu kaçırmak. Kaçırırsan kurulum sonra hata verir; baştan başla ve Y'ye bas. Seçtiğin diskin içi tamamen silinir."),
        A("İlk açılış",
-         "Ekranı DisplayPort'tan (ya da DP–HDMI adaptörle), klavye ve fareyi USB'den tak. 19 V adaptörle aç.",
-         "Kurulum ekranında dil, saat dilimi (İstanbul), kullanıcı adı otonom ve şifreni gir. Yol A'da bu bilgileri SDK Manager sorduysa bu ekran gelmez.",
-         "Ethernet kablosunu okulun ağına tak."),
+         "Lisansı kabul et. Dil, klavye (Türkçe Q), saat dilimi (İstanbul) seç.",
+         "Ethernet kablosunu okulun ağına tak. Kullanıcı adı: otonom. Bilgisayar adı: arac1 (2. araçta arac2). Şifreyi bir yere yaz.",
+         "Masaüstü gelince kurulum bitti."),
        A("Gerekli programları kur",
          "Terminali aç: Ctrl + Alt + T. Aşağıdaki satırları sırayla kopyala, yapıştır, Enter'a bas. Şifre sorarsa yaz (yazarken görünmez).",
          kod="""sudo apt update
-sudo apt install -y python3-serial python3-numpy v4l-utils git python3-pip
-python3 -c "import cv2; print(cv2.__version__)"
+sudo apt install -y python3-serial python3-numpy python3-opencv v4l-utils git pipx
+python3 -c "import cv2, serial, numpy; print(cv2.__version__)"
 sudo usermod -aG dialout,video otonom
 sudo systemctl disable --now ModemManager
 cd ~ && git clone https://github.com/gencbeyinlernet/otonomclaude.git""",
-         uyari="3. satır bir sürüm numarası yazmalı (ör. 4.x). Hata verirse: sudo apt install -y python3-opencv. 4. satırdan sonra oturumu kapatıp yeniden aç."),
+         uyari="3. satır bir sürüm numarası yazmalı (ör. 4.x). 4. satırdan sonra oturumu kapatıp yeniden aç; yoksa Pico'ya erişim izni gelmez."),
        A("Hızı en yükseğe al",
-         "Ekranın sağ üstündeki güç menüsünden MAXN SUPER modunu seç.",
-         "Terminalde: sudo jetson_clocks")],
-      ["Wi-Fi kartı çıkarıldı, zarfta.", "SSD takılı ve vidalı.", "Jetson açılıyor, masaüstü geliyor.", "python3 -c \"import cv2, serial, numpy\" hata vermiyor.",
-       "~/otonomclaude/kod/jetson klasörü var.", "MAXN SUPER modu seçili."])
+         "Ekranın üst çubuğundaki güç modu yazısına tıkla → Power Mode → MAXN SUPER.",
+         "Terminalden kontrol: aşağıdaki komut seçili modu yazar.",
+         kod="sudo /usr/sbin/nvpmodel -q",
+         uyari="Varsayılan mod genelde 25 W'tır. MAXN SUPER'de fan daha çok çalışır; fanın önünü kapatma.")],
+      ["Wi-Fi kartı çıkarıldı, zarfta.", "SSD uzun (2280) yuvada ve vidalı.", "Donanım yazılımı sürümü 36 veya üstü.", "Jetson SSD'den açılıyor, masaüstü geliyor.",
+       "python3 -c \"import cv2, serial, numpy\" hata vermiyor.", "~/otonomclaude/kod/jetson klasörü var.", "nvpmodel -q MAXN SUPER yazıyor."])
 
 bolum(4, "Uzaktan bağlantı ve kod yükleme", "Dizüstünden kablo ile Jetson'a bağlan, kodu düzenle, güncelle.", "30 dk",
       ["jetson"],
@@ -212,7 +238,7 @@ bolum(4, "Uzaktan bağlantı ve kod yükleme", "Dizüstünden kablo ile Jetson'a
          uyari="Kendi değiştirdiğin ayarlar.py ile çakışırsa git hata verir. Önce ayarlarını bir kenara not al: cp kod/jetson/ayarlar.py ~/ayarlar_yedek.py"),
        A("Pico'yu Jetson'dan güncelle (Thonny'siz)",
          "Bir kez kur:",
-         kod="""pip3 install --user mpremote
+         kod="""pipx install mpremote
 cd ~/otonomclaude/kod/pico
 ~/.local/bin/mpremote connect /dev/ttyACM0 cp main.py :main.py + reset""",
          uyari="Önce Pico'daki main.py'nin SURUCU satırını araca göre düzenle. Bu sırada araç programı (ana.py ya da servis) kapalı olmalı."),
@@ -294,7 +320,7 @@ bolum(8, "Motor sürücüyü bağla", "1. araçta Pololu, 2. araçta iki BTS7960
          "Sol motor → M1A ve M1B. Sağ motor → M2A ve M2B."),
        A("1. araç: Pico → Pololu sinyal kabloları",
          "Dişi-dişi jumper ile şemadaki sırayla bağla. Numaralar şemadaki kablolarla aynı.",
-         "EN/DIAG ve CS pinleri boş kalır. Seviye dönüştürücü yok.",
+         "EN/DIAG ve CS pinleri boş kalır: EN hatları kartın içinde VDD'ye çekilidir, bu yüzden VDD mutlaka 3V3'e bağlanır. Seviye dönüştürücü yok: kart 2,1 V üstünü 'yüksek' sayar, Pico'nun 3,3 V'u yeter.",
          sema="pololu",
          tablo=[["No", "Pico pini", "Pololu pini", "Görev"], ["1", "GP2 (4)", "M1INA", "Sol motor yönü"], ["2", "GP3 (5)", "M1INB", "Sol motor yönü"],
                 ["3", "GP4 (6)", "M1PWM", "Sol motor hızı"], ["4", "GP6 (9)", "M2INA", "Sağ motor yönü"], ["5", "GP7 (10)", "M2INB", "Sağ motor yönü"],
@@ -558,3 +584,27 @@ CSS = sema.CSS + """
 .box.ok{background:#f0fdf4;border-color:#bbf7d0}
 .ilerleme{display:inline-block;font-size:13px;font-weight:700;color:#64748b;margin:6px 0}.ilerleme.tam{color:#15803d}
 @media (max-width:900px){.ka{grid-template-columns:1fr}.ka-yan{position:static}.ka-ic{display:none}.ka-adim{padding:16px}.pk img{width:72px;height:72px}}"""
+
+
+def kb_yaz(yol):
+    """Kilavuzu asistanin bilgi bankasi icin duz metne yazar (tools/kb/06-kilavuz.md)."""
+    o = ["# Adım adım kurulum kılavuzu (14 bölüm)\n", "Sitede: kilavuz.html. Bölümler bu sırayla yapılır.\n"]
+    for b in B:
+        o.append("\n## Bölüm %d: %s\n\n%s Süre: %s.\n" % (b["no"], b["baslik"], b["kisa"], b["sure"]))
+        o.append("\nAletler: %s.\n" % ", ".join(b["aletler"]))
+        for j, a in enumerate(b["adimlar"]):
+            o.append("\n### %d.%d %s\n" % (b["no"], j + 1, a["b"]))
+            for m in a["m"]:
+                o.append("- %s\n" % m)
+            if a["tablo"]:
+                t = a["tablo"]
+                o.append("\n| %s |\n|%s|\n" % (" | ".join(t[0]), "---|" * len(t[0])))
+                for r in t[1:]:
+                    o.append("| %s |\n" % " | ".join(r))
+            if a["kod"]:
+                o.append("\n```bash\n%s\n```\n" % a["kod"])
+            if a["uyari"]:
+                o.append("\nDikkat: %s\n" % a["uyari"])
+        o.append("\nKontrol listesi: %s\n" % " · ".join(b["kontrol"]))
+    with open(yol, "w", encoding="utf-8") as f:
+        f.write("".join(o))

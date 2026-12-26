@@ -125,8 +125,8 @@ Jetson her karede Pico'ya `S <hız> <direksiyon>` gönderir. Kablo çıkarsa Pic
 
 ### Kurulum 1: Jetson'u hazırla (bir kez)
 
-1. Başka bir bilgisayara (Ubuntu 22.04) **NVIDIA SDK Manager** kur.
-2. Jetson'u kurtarma modunda USB-C ile bağla ve **JetPack 6.2**'yi NVMe SSD'ye yükle.
+1. Windows bilgisayarda NVIDIA'nın **Jetson ISO** dosyasını (JetPack 7.2.1) indir, **Balena Etcher** ile USB belleğe yaz.
+2. Jetson'u bellekten aç (Esc → Boot Manager), güncelleme sorulursa 30 sn içinde **Y**, hedef olarak **NVMe SSD** seç. (Önce donanım yazılımı 36 veya üstü olmalı.)
 3. Jetson'a ekran, klavye ve **Ethernet** kablosu tak. Kullanıcı adını `otonom` yap.
 4. Terminalde şunları çalıştır:
 

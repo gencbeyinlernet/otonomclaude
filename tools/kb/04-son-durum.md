@@ -146,7 +146,12 @@ Kural: araç 20 × 30 cm kutuya rahatça sığmalı, yükseklik ≤ 25 cm, teker
 ## 9. Yazılım kurulum notları
 
 - Jetson Orin Nano geliştirme kitinde HDMI yok; ekran için DisplayPort kullanılır.
-- İlk kurulum için 128 GB microSD var. Sistemi SSD'ye kurmak için NVIDIA SDK Manager (Ubuntu yüklü bir bilgisayar) kullanılır. "Super" performans modu için JetPack 6.2 veya daha yenisi gerekir.
+- Kurulum NVIDIA'nın güncel resmi yoluyla yapılır: JetPack 7.2.1 Jetson ISO dosyası Balena Etcher ile 16 GB+ USB belleğe yazılır, Jetson bellekten açılır (Esc → Boot Manager), donanım yazılımı güncellemesi sorulursa 30 sn içinde Y'ye basılır, hedef disk NVMe SSD seçilir. Ubuntu bilgisayar ve SDK Manager gerekmez. JetPack 7.2'den itibaren SD kart imajı yoktur.
+- Önce donanım yazılımı sürümü kontrol edilir (açılışta Esc). 36'dan küçükse önce JetPack 5.1.3 microSD imajıyla (JP513-orin-nano-sd-card-image_b29.zip) güncellenir; 128 GB microSD bunun için durur.
+- Kurtarma modu gerekirse: Düğme başlığında (Button Header) pin 9 ile 10 birleştirilip güç verilir.
+- Pico'yu Jetson'dan güncellemek için: pipx install mpremote.
+- Kumanda (FlySky FS-i6X + FS-iA6B) yalnız antrenman içindir: alıcının i-BUS çıkışı seviye dönüştürücüden Pico GP1'e (pin 2) gider, SwA anahtarı (CH5) kumanda modunu açar. Yarışta alıcı sökülür.
+- Site ve kılavuz şifresi yalnız bir giriş kapısıdır; dosyalar ve depo herkese açıktır, gerçek güvenlik değildir. Şifre kılavuzu bilen ekip üyelerinde.
 - Yarışmada program açılışta otomatik başlamalı (systemd servisi); butona basınca araç hazır olur, LED yanar.
 - Wi-Fi/BT kartı sökülü olmalı; hakeme gösterilebilmeli.
 - Kodlar hazır: kurulum adımları, kod dosyaları ve görevlerin ayrıntısı "Yazılım, kodlar ve görevler" belgesinde ve sitedeki Yazılım kurulumu / Kodlar / Görevler sayfalarında.
@@ -175,7 +180,7 @@ Sitede her parçanın animasyonu ve görseli var (Parçalar bölümü).
 
 - Nedir: NVMe M.2 2280 hızlı depolama.
 - Ne işe yarar: İşletim sistemi (JetPack), yazılım ve yapay zekâ modelleri burada durur. microSD'den çok daha hızlı ve dayanıklı.
-- Nasıl takılır: 1) Jetson'un altındaki M.2 Key M (2280) yuvasını bul. 2) SSD'yi açılı tak, düz bastır, vidasını sık. 3) JetPack'i SDK Manager ile SSD'ye kur.
+- Nasıl takılır: 1) Jetson'un altındaki M.2 Key M (2280) yuvasını bul. 2) SSD'yi açılı tak, düz bastır, vidasını sık. 3) JetPack'i Jetson ISO USB belleğiyle SSD'ye kur.
 - Bağlantı: Jetson'un M.2 Key M yuvası. Ayrı kablo yok.
 - Dikkat: Wi-Fi kartının yuvasıyla (Key E) karıştırma.
 

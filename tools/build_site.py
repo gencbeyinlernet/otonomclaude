@@ -87,6 +87,10 @@ def size(path):
 
 
 def main():
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import kilavuz
+    kilavuz.kb_yaz(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kb', '06-kilavuz.md'))
     os.makedirs(os.path.join(DOCS, 'belgeler'), exist_ok=True)
     full, parca = [], []
     for src, page, title in BELGELER:

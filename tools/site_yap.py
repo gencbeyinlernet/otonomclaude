@@ -588,8 +588,8 @@ def urunler():
     ist = "".join("<tr><td><b>%s</b></td><td>%s</td></tr>" % (e(k), e(v)) for k, v in U.get("istege", []))
     kodmap = {
         "sasi": ("Yazılım yok (mekanik)", "ayarlar.py: AKS_MESAFESI_CM, MAKS_DIREKSIYON_DERECE (şasiyi ölçüp yaz)"),
-        "jetson": ("JetPack 6.2 (Ubuntu), Python 3, OpenCV", "kod/jetson/ klasörünün tamamı: ana.py, gorev.py, serit.py, nesneler.py, tabela.py"),
-        "ssd": ("JetPack 6.2 bu diske kurulur (SDK Manager)", "—"),
+        "jetson": ("JetPack 7.2.1 (Ubuntu), Python 3, OpenCV", "kod/jetson/ klasörünün tamamı: ana.py, gorev.py, serit.py, nesneler.py, tabela.py"),
+        "ssd": ("JetPack bu diske kurulur (Jetson ISO, USB bellek)", "—"),
         "kamera": ("Sürücü gerekmez (USB/UVC), v4l-utils", "kamera.py, kusbakisi.py, kalibrasyon.py, renk_ayar.py"),
         "motor": ("—", "pico/main.py: motor(), sur(); ters dönerse SOL_MOTOR_TERS / SAG_MOTOR_TERS"),
         "servo": ("—", "pico/main.py: servo_us(); ortası SERVO_ORTA_US"),

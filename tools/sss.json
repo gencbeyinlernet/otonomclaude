@@ -308,7 +308,7 @@
    "nvme",
    "flash"
   ],
-  "c": "<ul><li>SSD'yi Jetson altındaki <b>M.2 Key M (2280)</b> yuvasına tak.</li><li>Sistemi SSD'ye kurmak için NVIDIA SDK Manager (Ubuntu bilgisayar) kullanılır. İlk deneme için 128 GB microSD var.</li><li>\"Super\" mod için JetPack 6.2 veya daha yenisi.</li><li>Ekran: Jetson'da HDMI yok, <b>DisplayPort</b> var.</li></ul>",
+  "c": "<ul><li>SSD'yi Jetson altındaki <b>M.2 Key M (2280)</b> yuvasına tak.</li><li>Sistemi SSD'ye NVIDIA'nın resmi yolu <b>Jetson ISO</b> (JetPack 7.2.1) ile kur: ISO'yu Balena Etcher ile USB belleğe yaz, Jetson'u bellekten aç, hedef olarak NVMe SSD'yi seç. Ubuntu bilgisayar gerekmez.</li><li>Önce donanım yazılımı sürümü 36 veya üstü olmalı (açılışta Esc ile bakılır).</li><li>Ekran: Jetson'da HDMI yok, <b>DisplayPort</b> var.</li></ul>",
   "b": "montaj"
  },
  {
@@ -549,7 +549,7 @@
    "hazir",
    "hazirla"
   ],
-  "c": "<ol><li>SDK Manager ile <b>JetPack 6.2</b>'yi NVMe SSD'ye kur.</li><li>Ethernet tak, kullanıcı adı <code>otonom</code>.</li><li><code>sudo apt install -y python3-serial python3-numpy v4l-utils git</code> (OpenCV JetPack ile gelir).</li><li><code>sudo usermod -aG dialout,video otonom</code>, sonra depoyu <code>git clone</code> ile indir.</li><li>Güç menüsünden <b>MAXN SUPER</b>, sonra <code>sudo jetson_clocks</code>.</li></ol><p><a href=\"#yazilim\">Yazılım kurulumu sayfası</a></p>",
+  "c": "<ol><li><b>Jetson ISO</b> (JetPack 7.2.1) USB belleğiyle sistemi NVMe SSD'ye kur (Kılavuz → Bölüm 3).</li><li>Ethernet tak, kullanıcı adı <code>otonom</code>.</li><li><code>sudo apt install -y python3-serial python3-numpy python3-opencv v4l-utils git pipx</code></li><li><code>sudo usermod -aG dialout,video otonom</code>, sonra depoyu <code>git clone</code> ile indir.</li><li>Üst çubuktaki güç modundan <b>MAXN SUPER</b> seç.</li></ol><p><a href=\"#yazilim\">Yazılım kurulumu sayfası</a></p>",
   "b": "yazilim"
  },
  {

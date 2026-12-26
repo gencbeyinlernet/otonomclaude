@@ -39,9 +39,9 @@
 <td>Siteden <strong>Kodları indir (ZIP)</strong></td>
 </tr>
 <tr>
-<td>Ubuntu 22.04 kurulu bir bilgisayar</td>
-<td><strong>NVIDIA SDK Manager</strong></td>
-<td>Jetson'a işletim sistemini (JetPack 6.2) SSD'ye yüklemek. Bir kez.</td>
+<td>Okul bilgisayarı (Windows)</td>
+<td><strong>Balena Etcher</strong> (etcher.balena.io, ücretsiz)</td>
+<td>Jetson kurulum dosyasını (Jetson ISO) USB belleğe yazmak. Bir kez.</td>
 </tr>
 <tr>
 <td>Jetson</td>
@@ -84,23 +84,27 @@
 <li>Jetson: <code>kod/jetson/ayarlar.py</code> (renkler, hızlar, mesafeler).</li>
 </ul>
 <h2>1. Jetson'u hazırla (bir kez, her araç için)</h2>
+<p>Kaynak: NVIDIA Jetson Orin Nano Developer Kit kullanıcı rehberi (Quick Start). Adımların resimli hali sitede <strong>Kılavuz → Bölüm 3</strong>.</p>
 <ol>
-<li>Ubuntu 22.04 bilgisayara <strong>NVIDIA SDK Manager</strong>'ı kur (developer.nvidia.com/sdk-manager, ücretsiz NVIDIA hesabı ister).</li>
-<li>Jetson'u kurtarma moduna al: güç kapalıyken taşıyıcı kartta <strong>FC REC</strong> ile <strong>GND</strong> pinlerini jumper ile kısa devre et, gücü ver. USB-C kablosuyla Ubuntu bilgisayara bağla.</li>
-<li>SDK Manager'da Jetson Orin Nano (8 GB) ve <strong>JetPack 6.2</strong> seç. Hedef depolama olarak <strong>NVMe</strong> (SSD) seç. Kurulum bitince jumper'ı çıkar.</li>
-<li>Jetson'a DisplayPort ekran, USB klavye-fare ve <strong>Ethernet</strong> kablosu tak (HDMI yok). Kullanıcı adını <code>otonom</code> yap.</li>
+<li>Wi-Fi kartını çıkar, SSD'yi alttaki uzun (2280) M.2 Key M yuvasına tak.</li>
+<li>DisplayPort ekran ve USB klavye tak (HDMI yok). 19 V adaptörü tak. NVIDIA logosunda <strong>Esc</strong>'e bas ve üstteki donanım yazılımı sürümüne bak.</li>
+<li><strong>36 veya üstü:</strong> 3. adıma geç.</li>
+<li><strong>36'dan küçük:</strong> önce JetPack 5.1.3 SD kart imajıyla (JP513-orin-nano-sd-card-image_b29.zip) güncelle: Kılavuz → Bölüm 3'teki komutlar.</li>
+<li>Windows bilgisayarda NVIDIA'nın JetPack sayfasından en güncel <strong>Jetson ISO</strong> dosyasını indir (yazılırken JetPack 7.2.1). <strong>Balena Etcher</strong> ile 16 GB+ USB belleğe yaz.</li>
+<li>Belleği Jetson'a tak, aç. NVIDIA logosunda <strong>Esc → Boot Manager → USB bellek</strong>. Güncelleme sorulursa <strong>30 sn içinde Y</strong> bas. Menüde <strong>Install Jetson ISO</strong>, hedef olarak <strong>NVMe SSD</strong> seç.</li>
+<li>İlk açılışta kullanıcı adını <code>otonom</code> yap, <strong>Ethernet</strong> kablosunu tak.</li>
 <li>Terminali aç (Ctrl + Alt + T) ve şunları sırayla yapıştır:</li>
 </ol>
 <div class="term"><pre>sudo apt update
-sudo apt install -y python3-serial python3-numpy v4l-utils git
-python3 -c &quot;import cv2; print(cv2.__version__)&quot;   # sayı yazmalı; hata verirse: sudo apt install -y python3-opencv
+sudo apt install -y python3-serial python3-numpy python3-opencv v4l-utils git pipx
+python3 -c &quot;import cv2, serial, numpy; print(cv2.__version__)&quot;   # sayı yazmalı
 sudo usermod -aG dialout,video otonom             # sonra oturumu kapatıp aç
 sudo systemctl disable --now ModemManager          # Pico'nun seri portuna karışmasın
 git clone https://github.com/gencbeyinlernet/otonomclaude.git
 </pre></div>
 <p>İnternet yoksa: siteden <strong>Kodları indir (ZIP)</strong>, USB belleğe at, Jetson'da ev klasörüne <code>otonomclaude</code> adıyla aç.</p>
 <ol>
-<li>Hızı en yükseğe al: ekranın sağ üstündeki güç menüsünden <strong>MAXN SUPER</strong> seç, sonra <code>sudo jetson_clocks</code> çalıştır.</li>
+<li>Hızı en yükseğe al: ekranın üst çubuğundaki güç modu yazısına tıkla → <strong>Power Mode → MAXN SUPER</strong>. Kontrol: <code>sudo /usr/sbin/nvpmodel -q</code>.</li>
 </ol>
 <h2>2. Pico'yu hazırla (bir kez, her araç için)</h2>
 <ol>
@@ -118,8 +122,7 @@ git clone https://github.com/gencbeyinlernet/otonomclaude.git
 </ol>
 <p>Bağlantılar (pin planı) <strong>Kablolama</strong> sayfasında. Pinler iki araçta aynı; yalnızca bağlandıkları kart farklı.</p>
 <p><strong>Pico'yu sonradan Jetson üzerinden güncellemek istersen</strong> (isteğe bağlı):</p>
-<div class="term"><pre>sudo apt install -y python3-pip
-pip3 install --user mpremote
+<div class="term"><pre>pipx install mpremote
 cd ~/otonomclaude/kod/pico
 ~/.local/bin/mpremote connect /dev/ttyACM0 cp main.py :main.py + reset
 </pre></div>
@@ -156,7 +159,39 @@ sudo systemctl enable otonom.service
 <p>Kapatmak için: <code>sudo systemctl disable --now otonom.service</code>.</p>
 <p>Yarışmadan önce <strong>Wi-Fi kartını sök</strong>, <strong>Ethernet kablosunu çıkar</strong>, FlySky alıcısı takılıysa onu da sök. Kurallara göre araçta kablosuz bağlantı olmamalı.</p>
 <h2>8. İkinci araç</h2>
-<p>Aynı adımları tekrarla. Tek farklar: Pico'daki <code>SURUCU = "BTS7960"</code> ve her aracın kendi <code>SERVO_ORTA_US</code> sayısı, kendi kamera kalibrasyonu.</p></div>
+<p>Aynı adımları tekrarla. Tek farklar: Pico'daki <code>SURUCU = "BTS7960"</code> ve her aracın kendi <code>SERVO_ORTA_US</code> sayısı, kendi kamera kalibrasyonu.</p>
+<h2>9. Kumanda ile sürüş (yalnız antrenman)</h2>
+<p>FlySky FS-i6X kumanda + FS-iA6B alıcı. Ayrıntılı resimli adımlar: <strong>Kılavuz → Bölüm 13</strong>.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Alıcı (iBUS SERVO çıkışı)</th>
+<th>Nereye</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−</td>
+<td>Pico GND</td>
+</tr>
+<tr>
+<td>+</td>
+<td>Pico VBUS (pin 40, 5 V)</td>
+</tr>
+<tr>
+<td>S (sinyal)</td>
+<td>Seviye dönüştürücü HV1 → LV1 → <strong>Pico GP1 (pin 2)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Kumandada: RX setup → Output mode → Serial: <strong>i-BUS</strong>. Aux channels → Channel 5 = <strong>SwA</strong>. Failsafe → Channel 5 = SwA yukarı.</li>
+<li><strong>SwA aşağı:</strong> araç kumandayla sürülür, Jetson komutları yok sayılır. Sağ çubuk ileri-geri = hız (CH2), sağa-sola = direksiyon (CH1).</li>
+<li><strong>SwA yukarı ya da sinyal 0,1 sn kesilirse:</strong> motorlar durur, direksiyon ortalanır.</li>
+<li>Hız sınırı <code>main.py</code> içinde <code>KUMANDA_MAKS_HIZ = 50</code>.</li>
+<li>Kontrol: Thonny Shell'de <code>?</code> yaz → <code>kumanda=var</code> ve CH1, CH2, CH5 değerleri (1000–2000).</li>
+<li>Alıcı takılı değilse kod normal çalışır. <strong>Yarışta alıcıyı sök</strong> (kablosuz yasak).</li>
+</ul></div>
 <div class="btns"><a class="btn btn-acc" href="kod.zip" download>Kodları indir (ZIP)</a><a class="btn" href="kod.html">Kodları oku</a><a class="btn" href="gorevler.html">Görevler →</a></div>
 <nav class="pager"><a href="baglanti.html"><small>← Önceki</small>Kablolama ve ilk test</a><a class="next" href="kod.html"><small>Sıradaki →</small>Kodlar</a></nav>
 </div></section>
