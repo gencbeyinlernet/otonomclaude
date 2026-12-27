@@ -8,190 +8,436 @@
 </head><body>
 <header><a href="../index.html">← Otonom Araç sitesi</a><a href="../asistan.html">Asistana sor</a></header>
 <main>
-<h1 id="adım-adım-kurulum-kılavuzu-14-bölüm">Adım adım kurulum kılavuzu
-(14 bölüm)</h1>
+<h1 id="adım-adım-kurulum-kılavuzu-bölüm-014">Adım adım kurulum kılavuzu
+(Bölüm 0–14)</h1>
 <p>Sitede: kilavuz.html. Bölümler bu sırayla yapılır.</p>
-<h2 id="bölüm-1-hazırlık-parçaları-tanı-ve-ayır">Bölüm 1: Hazırlık:
-parçaları tanı ve ayır</h2>
-<p>Masayı hazırla, her parçayı bul, iki araca ayır. Süre: 45 dk.</p>
+<h2 id="bölüm-0-önce-bunu-oku-araç-nasıl-çalışır">Bölüm 0: Önce bunu
+oku: araç nasıl çalışır?</h2>
+<p>Hangi parça ne işe yarar, kod nedir, hangi kod hangi karta gider. Hiç
+bilmiyorsan buradan başla. Süre: 20 dk okuma.</p>
+<p>Aletler: Sadece bu sayfa.</p>
+<h3 id="01-aracın-4-ana-parçası">0.1 Aracın 4 ana parçası</h3>
+<ul>
+<li>Aracı bir insana benzet: gözü, beyni, sinir sistemi ve kasları
+var.</li>
+</ul>
+<p>| İnsanda | Araçta | Ne yapar | |---|---|---|| | Göz | Arducam kamera
+| Önündeki yolu, şeritleri, tabelaları, ışığı görür. Kurala göre
+araçtaki tek sensör budur. | | Beyin | Jetson Orin Nano | Kameranın
+görüntüsünü saniyede 30 kez inceler ve karar verir: 'biraz sağa dön,
+yavaşla, dur'. | | Omurilik | Raspberry Pi Pico | Jetson'un kararını
+alır, motorlara ve direksiyona elektrik sinyali olarak iletir. Butonu ve
+LED'i de o yönetir. | | Kaslar | Motor sürücü + motorlar + servo | Motor
+sürücü bataryanın gücünü motorlara verir. Servo ön tekerleri sağa-sola
+çevirir. | | Kalp | Li-Po batarya | Hepsine enerji verir. Sigorta ve
+şalterler bu enerjiyi güvenli hale getirir. |</p>
+<p>Neden: Bu tabloyu kafanda tut. Bir şey çalışmazsa 'göz mü, beyin mi,
+omurilik mi, kas mı?' diye düşünerek sorunu hızlıca bulursun.</p>
+<h3 id="02-neden-iki-ayrı-bilgisayar-var-jetson-ve-pico">0.2 Neden iki
+ayrı bilgisayar var (Jetson ve Pico)?</h3>
+<ul>
+<li>Jetson çok güçlüdür ama motor sürmek için gereken hızlı, kesintisiz
+sinyalleri üretmeye uygun değildir; ayrıca bir an takılırsa araç
+kontrolsüz kalabilir.</li>
+<li>Pico küçük ve basittir; görüntü işleyemez ama motor sinyalini hiç
+aksatmadan üretir.</li>
+<li>İkisi bir USB kablosuyla konuşur. Jetson her karede Pico'ya tek
+satır yazar: S 60 -20 (hız %60, direksiyon biraz sola).</li>
+<li>Jetson 0,2 saniye boyunca bir şey yazmazsa Pico motorları
+kendiliğinden durdurur. Buna güvenlik kilidi diyoruz.</li>
+</ul>
+<p>Neden: Böylece Jetson donsa ya da kablo çıksa bile araç duvara
+gitmez; kendi kendine durur.</p>
+<h3 id="03-kod-nedir-ben-kod-yazacak-mıyım">0.3 Kod nedir? Ben kod
+yazacak mıyım?</h3>
+<ul>
+<li>Kod, bilgisayara ne yapacağını adım adım söyleyen yazıdır. Bu araçta
+Python dili kullanılır.</li>
+<li>Kodlar hazır ve test edildi (bilgisayarda 28 test geçiyor). Sen
+sıfırdan kod yazmayacaksın.</li>
+<li>Senin işin: hazır kodu doğru karta kopyalamak ve birkaç ayar
+satırındaki sayıyı kendi aracına göre değiştirmek.</li>
+<li>Ayar satırı şuna benzer: SURUCU = "VNH5019". Eşittir işaretinin
+sağındaki değeri değiştirirsin, solundakine dokunmazsın.</li>
+</ul>
+<p>Neden: Kod çalışan bir motor gibidir; ayar satırları onun
+düğmeleridir. Motoru sökmeden düğmelerle aracına uydurursun.</p>
+<h3 id="04-hangi-kod-hangi-karta-gider">0.4 Hangi kod hangi karta
+gider?</h3>
+<p>| Kart | Kod | Nasıl yüklenir | Hangi program | Bölüm |
+|---|---|---|---|---|| | Raspberry Pi Pico | Tek dosya: main.py | Okul
+bilgisayarına USB ile takılır, dosya Pico'nun içine kaydedilir | Thonny
+| 5 | | Jetson Orin Nano | Bir klasör: kod/jetson (ana.py ve diğerleri)
+| Jetson internete bağlanıp kodu GitHub'dan kendisi indirir (git clone)
+| Terminal, VS Code | 3, 4, 14 |</p>
+<p>Neden: Pico'nun kodu Pico'nun içinde, Jetson'un kodu Jetson'un
+diskinde durur. Biri diğerinin kodunu çalıştırmaz.</p>
+<h3 id="05-kodları-nereden-alırım">0.5 Kodları nereden alırım?</h3>
+<ul>
+<li>Kodların hepsi sitede: üst menü → Kodlar → 'Kodları indir (ZIP)'.
+ZIP içinde otonom-arac-kod klasörü var: pico/main.py ve jetson/
+klasörü.</li>
+<li>Jetson'a ZIP indirmene gerek yok: Bölüm 3'teki git clone komutu kodu
+doğrudan indirir.</li>
+<li>Kod değişirse (biz düzeltme yaparsak) Jetson'da git pull yazman
+yeter (Bölüm 4).</li>
+</ul>
+<h3 id="06-kılavuzun-sırası-ve-kuralı">0.6 Kılavuzun sırası ve
+kuralı</h3>
+<ul>
+<li>Bölümleri sırayla yap. Her bölümün sonunda kontrol listesi var;
+hepsi işaretlenmeden sonraki bölüme geçme.</li>
+<li>Her adımda 'Ne yapıyorum' maddeleri, 'Neden?' kutusu (mavi) ve
+'Dikkat' kutusu (turuncu) var. Turuncu kutuyu mutlaka oku.</li>
+<li>Bir yerde takılırsan sağ alttaki 'Soru sor' düğmesine yaz ya da
+parçanın fotoğrafını çekip bize gönder.</li>
+</ul>
+<p>Dikkat: Montaj boyunca batarya takılı olmasın. Yalnızca 'ölç' ya da
+'test et' yazan adımlarda tak, bitince çıkar.</p>
+<p>Kontrol listesi: Aracın 4 ana parçasını ve görevini biliyorum. ·
+Pico'ya main.py, Jetson'a kod/jetson gideceğini biliyorum. · Sıradaki:
+Bölüm 1.</p>
+<h2 id="bölüm-1-hazırlık-parçaları-tanı-say-ve-iki-araca-ayır">Bölüm 1:
+Hazırlık: parçaları tanı, say ve iki araca ayır</h2>
+<p>Her parçayı bul, say, eksik var mı kontrol et, iki kutuya ayır. Süre:
+1 saat.</p>
 <p>Aletler: Multimetre, Küçük yıldız ve düz tornavida, Şasi kutusundan
 çıkan alyen anahtarları, Yan keski, Kablo soyucu (yoksa dikkatle maket
 bıçağı), Maskeleme bandı + kalem (etiket için).</p>
-<h3 id="11-i̇ki-kutu-hazırla">1.1 İki kutu hazırla</h3>
+<h3 id="11-parçaları-tanı">1.1 Parçaları tanı</h3>
 <ul>
-<li>Birine "1. araç · Pololu", diğerine "2. araç · BTS7960" yaz.</li>
-<li>Aşağıdaki tabloya göre parçaları kutulara koy. Yedekleri üçüncü bir
-kutuya koy.</li>
-<li>Her parçayı aşağıdaki 'Bu bölümde gerekenler' kartlarıyla
-karşılaştır. Emin olamazsan karttaki 'Gerçek fotoğraf' bağlantısına bas:
-satıcının sayfasında gerçek fotoğrafı var.</li>
+<li>Bütün kutuları aç, parçaları masaya yay. Aşağıdaki 'Bu bölümde
+gerekenler' kartlarında her parçanın resmi ve nasıl tanınacağı
+yazıyor.</li>
+<li>Çoğu parçanın üzerinde adı yazar: NVIDIA, Raspberry Pi Pico,
+VNH5019, BTS7960, Hobbywing, FlySky. Önce yazıya bak.</li>
+<li>Tanıdığın her parçaya maskeleme bandı yapıştırıp adını yaz.</li>
+<li>Emin olamadığın parçanın fotoğrafını çek, bize gönder.</li>
 </ul>
-<p>| Parça | 1. araç | 2. araç | Yedek | |---|---|---|---|| | Hiwonder
-şasi | 1 | 1 | — | | Jetson kiti (19 V adaptörlü) | 1 | 1 | — | | NVMe
-SSD | 1 | 1 | — | | Arducam kamera | 1 | 1 | — | | JGB37 motor
-(enkodersiz) | 2 | 2 | 2 | | Raspberry Pi Pico | 1 | 1 | 1 | | Pololu
-Dual VNH5019 | 1 | — | — | | BTS7960 | — | 2 | 1 | | Seviye dönüştürücü
-| 1 (yalnız kumanda için) | 2 | 2 | | Li-Po 2200 mAh | 1 | 1 | 1 | |
-Tinylab 4200 mAh (deneme) | 1 | 1 | — | | UBEC | 1 | 1 | — | | XT60 Y
-kablo | 2 | 3 | 1 | | KCD1 şalter | 2 | 2 | 2 | | Sigorta yuvası | 2 | 2
-| 2 | | 15 A sigorta | 1 | 1 | 4 | | 4 A sigorta | 1 | 1 | 3 | | DC fiş
-(5,5 × 2,5) | 1 | 1 | 2 | | Başlat butonu | 1 | 1 | 2 | | Yeşil LED +
-330 Ω | 1 | 1 | — | | Micro USB kablo | 1 | 1 | 1 |</p>
-<h3 id="12-bataryaları-güvene-al">1.2 Bataryaları güvene al</h3>
+<p>Neden: Montajda 'bu ne?' diye durmamak için. Yanlış parçayı yanlış
+yere takmak (ör. 5 V'u 3,3 V'luk pine) kartı yakar.</p>
+<h3 id="12-satın-alınan-parçaları-say-hangi-araca-kaç-tane">1.2 Satın
+alınan parçaları say: hangi araca kaç tane</h3>
 <ul>
-<li>Bütün bataryaları LiPo çantasına koy. Montaj bitene kadar çantada
+<li>Masadaki parçaları bu tabloyla tek tek say. 'Toplam' sütunu sipariş
+edilen adettir. Eksik çıkan satırı bir kağıda yaz.</li>
+</ul>
+<p>| Parça | Toplam | 1. araç (Pololu) | 2. araç (BTS7960) | Yedek | Ne
+işe yarar | |---|---|---|---|---|---|| | Hiwonder Ackermann şasi
+(servolu) | 2 | 1 | 1 | — | Gövde, tekerler, ön direksiyon servosu | |
+Jetson Orin Nano Super kiti (+19 V adaptör) | 2 | 1 | 1 | — | Beyin.
+Adaptör yalnız masada kullanılır | | WD SN580 500 GB NVMe SSD | 2 | 1 |
+1 | — | Jetson'un diski | | Arducam B0200 USB kamera | 2 | 1 | 1 | — |
+Göz | | JGB37-520 motor (enkodersiz) | 6 | 2 | 2 | 2 | Arka tekerleri
+döndürür | | Raspberry Pi Pico | 3 | 1 | 1 | 1 | Motor ve servo sinyali,
+buton, LED | | Pololu Dual VNH5019 | 1 | 1 | — | — | 1. aracın motor
+sürücüsü (iki motor tek kart) | | BTS7960 motor sürücü | 3 | — | 2 | 1 |
+2. aracın motor sürücüsü (her motora bir kart) | | 4 kanal seviye
+dönüştürücü | 5 | 1 (kumanda için) | 2 (+1 kumanda kanalı) | 2 | 3,3 V ↔︎
+5 V sinyal çevirir | | ProFuse 3S 2200 mAh Li-Po | 3 | 1 | 1 | 1 | Yarış
+bataryası | | Tinylab 3S 4200 mAh Li-Po | 2 | 1 | 1 | — | Deneme
+bataryası (uzun süre) | | Hobbywing UBEC 5 A | 2 | 1 | 1 | — | Servoya 6
+V verir | | XT60 Y kablo (1 erkek, 2 dişi) | 6 | 2 | 3 | 1 | Batarya
+gücünü kollara böler | | KCD1 şalter | 6 | 2 | 2 | 2 | Ana şalter +
+motor kesme şalteri | | Bıçak sigorta yuvası | 6 | 2 | 2 | 2 | Ana hat
+(15 A) ve Jetson hattı (4 A) | | 15 A bıçak sigorta | 6 | 1 | 1 | 4 |
+Ana hat koruması | | 4 A bıçak sigorta | 5 | 1 | 1 | 3 | Jetson hattı
+koruması | | 5,5 × 2,5 mm DC fiş | 4 | 1 | 1 | 2 | Bataryadan Jetson'a
+güç fişi | | 16 mm metal buton | 4 | 1 | 1 | 2 | Başlat butonu (50 puan)
+| | 52'li XT60 konnektör seti | 2 | 1 | 1 | — | XT60 fişler, kablo,
+makaron | | 16 AWG silikon kablo (kırmızı 4 m, siyah 2 m) | 6 m | yarısı
+| yarısı | — | Güç kabloları | | M3 aralayıcı seti / M3 vida seti | 1 /
+1 | ortak | ortak | — | Kartları plakaya sabitler | | Lehim seti, lehim
+teli, flux, LiPo çantası | 1'er | ortak | ortak | — | Lehim ve güvenli
+batarya saklama | | FlySky FS-i6X kumanda + iA6B alıcı | 1 | sırayla |
+sırayla | — | Yalnız antrenmanda elle sürüş |</p>
+<p>Neden: Montajın ortasında eksik parça çıkarsa iş durur. Şimdi
+sayarsan eksikleri baştan alırsın.</p>
+<h3
+id="13-takımda-olması-gerekenler-satın-alınmadı-okulda-var-sayıldı">1.3
+Takımda olması gerekenler (satın alınmadı, okulda var sayıldı)</h3>
+<ul>
+<li>Bunları bul ve masaya koy. Yoksa listeye yaz, al.</li>
+</ul>
+<p>| Parça | Kaç tane | Ne için | Yoksa | |---|---|---|---|| | Li-Po
+balans şarj cihazı | 1 | Bataryaları şarj etmek | Mutlaka gerekli | |
+Multimetre | 1 | Voltaj ve kısa devre ölçmek | Mutlaka gerekli | | 128
+GB microSD | 1 | Yalnız Jetson'un donanım yazılımı eskiyse | Çoğu zaman
+gerekmez | | DisplayPort ekran ya da DP–HDMI adaptör + ekran | 1 |
+Jetson kurulumu (Jetson'da HDMI yok) | Mutlaka gerekli | | USB klavye +
+fare | 1'er | Jetson kurulumu | Mutlaka gerekli | | Micro USB kablo
+(veri destekli, 30 cm) | 3 | Pico ↔︎ bilgisayar / Jetson | Mutlaka
+gerekli | | 1×40 erkek pin başlığı | 3 | Pico'lara lehimlenir (her Pico
+1 şerit) | Mutlaka gerekli | | Jumper kablo: dişi-dişi 40'lı paket | 1 |
+Pico ↔︎ sürücü sinyalleri | Mutlaka gerekli | | Jumper kablo: erkek-dişi
+40'lı paket | 1 | Servo ve alıcı fişleri | Mutlaka gerekli | | Jumper
+kablo: erkek-erkek 40'lı paket | 1 | Servo + ve − (UBEC'e) | Mutlaka
+gerekli | | Yeşil LED (5 mm) | 2 | Hazır ışığı | Mutlaka gerekli |</p>
+<h3 id="14-eksik-olan-ve-alınması-gerekenler">1.4 Eksik olan ve alınması
+gerekenler</h3>
+<ul>
+<li>Siparişlerde aşağıdakiler yok. Okulda yoksa al. Hepsi ucuz ve
+elektronik mağazalarında bulunur.</li>
+</ul>
+<p>| Parça | Kaç tane | Ne için | Neden şart | |---|---|---|---|| | 330
+Ω direnç (1/4 W) | 10'lu paket | LED'in önüne takılır | Dirençsiz LED
+Pico'nun pinini zorlar, LED yanar | | USB bellek, 16 GB veya büyük | 1 |
+Jetson kurulum dosyası (Bölüm 3) | NVIDIA'nın resmi kurulum yolu bununla
+yapılır | | USB-C ↔︎ USB-A veri kablosu | 1 | Dizüstünü Jetson'a bağlamak
+(Bölüm 4) | Jetson kutusundan çıkmaz; şarj-only kablo çalışmaz | |
+Ethernet (ağ) kablosu | 1 | Jetson'u internete bağlamak | Wi-Fi kartını
+sökeceğiz; internet yalnız kabloyla | | Kablo bağı (cırt / plastik) | 1
+paket | Kabloları toplamak | Gevşek kablo tekere dolanır | | Cırt cırt
+bant + çift taraflı köpük bant | 1'er | Batarya ve Pico sabitleme |
+Batarya virajda kayarsa kablo kopar | | Kalem pil (AA) | 4 | FlySky
+kumanda | Kumanda pille çalışır | | İzopropil alkol | 1 küçük şişe |
+Flux temizliği | Flux kalırsa zamanla pinleri bozar |</p>
+<p>Neden: Bu parçalar küçük ama hiçbiri olmadan araç tamamlanmaz.
+Montaja başlamadan hepsini tamamla.</p>
+<p>Dikkat: Sipariş listesindeki bir parça kutudan çıkmadıysa satıcıyla
+hemen iletişime geç. Parçanın adını ve sipariş numarasını not al.</p>
+<h3 id="15-i̇ki-kutu-hazırla-ve-parçaları-ayır">1.5 İki kutu hazırla ve
+parçaları ayır</h3>
+<ul>
+<li>Birine "1. araç · Pololu", diğerine "2. araç · BTS7960", üçüncüsüne
+"YEDEK" yaz.</li>
+<li>Yukarıdaki saydığın tablodaki '1. araç', '2. araç' ve 'Yedek'
+sütunlarına göre parçaları kutulara koy.</li>
+<li>Ortak parçalar (lehim seti, vida seti, kablo makarası) masada
 kalsın.</li>
-<li>Multimetreyi DC voltaja (V⎓, 20 V kademesi) al. Kırmızı probu
-XT60'ın + ucuna, siyahı − ucuna değdir.</li>
-<li>Okunan değer 11,1–12,6 V arası olmalı. 9 V'un altındaysa o bataryayı
-kullanma.</li>
 </ul>
+<p>Neden: İki araç neredeyse aynıdır; tek fark motor sürücüdür. Parçalar
+karışırsa 1. aracın Pico'su 2. araca gider ve yanlış ayarla çalışır.</p>
+<h3 id="16-bataryaları-ölç-ve-güvene-al">1.6 Bataryaları ölç ve güvene
+al</h3>
+<ul>
+<li>Multimetrenin düğmesini V⎓ (düz çizgili V, DC volt) 20 V kademesine
+çevir. Siyah prob COM deliğinde, kırmızı prob V deliğinde olsun.</li>
+<li>Kırmızı probu bataryanın XT60 fişinin + yazan deliğine, siyahı −
+deliğine hafifçe değdir. İki probu birbirine değdirme.</li>
+<li>Ekranda 11,1–12,6 V arası görmelisin. Not al. 9 V'un altındaysa o
+bataryayı kullanma.</li>
+<li>Bütün bataryaları LiPo çantasına koy, fermuarını kapat.</li>
+</ul>
+<p>Neden: Li-Po çok enerji taşır; kısa devre olursa saniyede yanar.
+Voltajı bilmek de bataryanın sağlam olup olmadığını gösterir.</p>
 <p>Dikkat: Şişmiş, ezik ya da kokan bataryayı kullanma. Li-Po'yu
-gözetimsiz şarj etme; şarjı çantanın içinde yap.</p>
-<h3 id="13-multimetreyi-tanı-bütün-kılavuzda-kullanacaksın">1.3
+gözetimsiz şarj etme; şarjı çantanın içinde, yanıcı olmayan bir yüzeyde
+yap.</p>
+<h3 id="17-multimetreyi-tanı-bütün-kılavuzda-kullanacaksın">1.7
 Multimetreyi tanı (bütün kılavuzda kullanacaksın)</h3>
 <ul>
-<li>V⎓ (DC volt): batarya ve çıkış voltajı ölçmek için.</li>
-<li>Bip (süreklilik, ses simgesi): iki nokta birbirine bağlı mı?
-Bağlıysa öter. Kısa devre aramak için.</li>
-<li>Bip modunu dene: iki probu birbirine değdir, ötmeli.</li>
+<li>V⎓ (DC volt): batarya ve çıkış voltajını ölçer.</li>
+<li>Bip (süreklilik, ses dalgası simgesi): iki nokta birbirine bağlı mı?
+Bağlıysa öter.</li>
+<li>Bip modunu dene: düğmeyi ses simgesine çevir, iki probu birbirine
+değdir: ötmeli.</li>
 </ul>
-<h3 id="14-atölye-kuralları">1.4 Atölye kuralları</h3>
+<p>Neden: Bip modu en çok kullanacağın şeydir: lehimin tuttuğunu ve +
+ile −'nin birbirine değmediğini (kısa devre olmadığını) bununla
+anlarsın.</p>
+<h3 id="18-atölye-kuralları">1.8 Atölye kuralları</h3>
 <ul>
-<li>Çalışma sırasında batarya hiçbir kabloya takılı olmasın; yalnızca
-ölçüm ve testte tak.</li>
+<li>Çalışma sırasında batarya hiçbir kabloya takılı olmasın.</li>
 <li>Kurşunlu lehim (63/37) kullanıyorsun: lehimden sonra ellerini yıka,
 masada yemek yeme, odayı havalandır.</li>
 <li>Her bağlantıdan sonra makaron geçir, çıplak metal kalmasın.</li>
+<li>Kartları tutmadan önce metal bir yüzeye dokun (statik elektriği
+boşalt).</li>
 </ul>
-<p>Kontrol listesi: Bütün parçalar sayıldı, iki kutuya ayrıldı. ·
-Bataryaların voltajı ölçüldü, hepsi 11,1 V'un üstünde. · Multimetrenin
-bip modu çalışıyor.</p>
+<p>Kontrol listesi: Bütün parçalar sayıldı, eksik listesi yazıldı. · 330
+Ω direnç, USB bellek, USB-C kablo, Ethernet kablosu var. · Parçalar üç
+kutuya ayrıldı. · Bataryaların voltajı ölçüldü, hepsi 11,1 V'un üstünde
+ve çantada. · Multimetrenin bip modu çalışıyor.</p>
 <h2 id="bölüm-2-lehim-işleri-masa-başında">Bölüm 2: Lehim işleri (masa
 başında)</h2>
-<p>Pinleri, klemensleri ve güç kablolarını araç dışında, masada hazırla.
-Süre: 3–4 saat.</p>
+<p>Pinleri, klemensleri, güç kablolarını ve dağıtım (Y) kablolarını araç
+dışında, masada hazırla. Süre: 4–5 saat.</p>
 <p>Aletler: Havya (lehim seti), Tassol 63/37 1 mm lehim teli, RMA-223
 flux, Makaron (52'li XT60 setinde var) + çakmak ya da sıcak hava,
 İzopropil alkol + kulak çubuğu (flux temizliği), Breadboard (varsa, pin
 başlığını düz lehimlemek için), Multimetre, Yan keski, Kablo soyucu.</p>
 <h3 id="21-havyayı-hazırla">2.1 Havyayı hazırla</h3>
 <ul>
-<li>Havyayı 330–350 °C'ye ayarla. XT60 ve kalın kablo için 380 °C'ye
-çıkar.</li>
-<li>Ucu ısınınca biraz lehim eritip ucu parlat (kalayla). Nemli süngerde
-sık sık sil.</li>
-<li>İyi lehim parlak ve koni şeklindedir. Top gibi ya da mat görünüyorsa
-yeniden ısıt, biraz flux sür.</li>
+<li>Havyanın fişini tak, standına koy. Sıcaklığı 330–350 °C'ye ayarla.
+XT60 ve kalın kablo için 380 °C'ye çıkar.</li>
+<li>Ucu ısınınca (1–2 dakika) biraz lehim eritip ucu parlat. Buna
+kalaylama denir. Nemli süngerde sık sık sil.</li>
+<li>Lehim yapmanın sırrı: havyanın ucunu önce birleştireceğin iki metale
+2 saniye değdir, onlar ısınsın; lehim telini havyaya değil, ısınan
+metale değdir. Lehim kendiliğinden akar.</li>
+<li>İyi lehim parlak ve koni (volkan) şeklindedir. Top gibi ya da mat
+görünüyorsa yeniden ısıt, biraz flux sür.</li>
 </ul>
-<p>Dikkat: Havyayı her zaman standına koy. Ucu 300 °C'nin
-üstündedir.</p>
+<p>Neden: Lehim, iki metali elektriksel olarak birleştiren eriyik
+metaldir. Soğuk (mat) lehim zamanla kopar ve araç pistte durur.</p>
+<p>Dikkat: Havyayı her zaman standına koy. Ucu 300 °C'nin üstündedir.
+Kablolar havyanın gövdesine değmesin.</p>
 <h3 id="22-picoya-pin-başlıkları-her-pico-için">2.2 Pico'ya pin
 başlıkları (her Pico için)</h3>
 <ul>
-<li>40'lık erkek pin başlığını pense ile 20 + 20 olarak ikiye kır.</li>
-<li>Breadboard varsa: iki başlığı breadboard'a, aralarında Pico
-genişliği kadar boşluk bırakarak tak. Pico'yu üstüne, yazılar yukarıda
-olacak şekilde oturt. Böylece pinler düz kalır.</li>
-<li>Önce iki köşe pini lehimle, düz duruyor mu bak. Sonra kalan pinleri
-lehimle.</li>
-<li>Komşu pinler arasında lehim köprüsü olmamalı. Şüphelendiğin iki
-komşu pini multimetrenin bip moduyla dene: ötmemeli (GND pinleri
+<li>40'lık erkek pin başlığını tam ortadan (20. ile 21. pin arasından)
+pense ile ikiye kır.</li>
+<li>Breadboard varsa: iki başlığı uzun uçları aşağıda olacak şekilde
+breadboard'a tak, aralarında Pico genişliği kadar boşluk olsun. Pico'yu
+üstüne, yazıları yukarıda olacak şekilde oturt. Breadboard yoksa
+başlıkları Pico'ya tak, Pico'yu iki kitabın arasına köprü gibi koy.</li>
+<li>Önce iki köşe pini lehimle, başlık dik duruyor mu bak. Eğriyse köşe
+lehimini ısıtıp düzelt. Sonra kalan 38 pini lehimle.</li>
+<li>Komşu iki pinin lehimi birbirine değmemeli (lehim köprüsü).
+Şüphelendiğin iki komşu pini bip moduyla dene: ötmemeli (iki GND pini
 hariç).</li>
+<li>Yedek Pico'ya da aynısını yap.</li>
 </ul>
+<p>Neden: Pico pinsiz gelir. Jumper kablolar ancak erkek pine
+takılabilir; pin başlığı bu yüzden lehimlenir.</p>
 <h3 id="23-pololuyu-hazırla-yalnız-1-araç">2.3 Pololu'yu hazırla (yalnız
 1. araç)</h3>
 <ul>
-<li>Kartla gelen 3 adet 2'li vidalı klemensi (5 mm) kartın üzerinde VIN
-· GND, M1A · M1B ve M2A · M2B yazan büyük deliklere tak. Kablo giren
-ağızlar kartın dışına baksın. Alttan lehimle; bol lehim kullan, bu
-hatlardan yüksek akım geçer.</li>
+<li>Kartla gelen 3 adet 2'li mavi vidalı klemensi (5 mm) kartın sağ
+tarafında VIN · GND, M1A · M1B ve M2A · M2B yazan büyük deliklere tak.
+Kablo giren ağızlar kartın dışına baksın. Alttan lehimle; bol lehim
+kullan.</li>
 <li>Kartın sol kenarındaki 13 küçük delik kontrol pinleridir (M1INA,
 M1INB, M1PWM, M2INA, M2INB, M2PWM, VDD, GND ve diğerleri). Kartla gelen
-40'lık erkek pin şeridinden 13'lük bir parça kır ve bu deliklere
-lehimle.</li>
-<li>Arduino'ya takılan uzun dişi başlıklara ve küçük köprü parçasına
-(shorting block) gerek yok; kullanma.</li>
+40'lık erkek pin şeridinden 13'lük bir parça kır, kısa uçları karta
+girecek şekilde tak, alttan lehimle.</li>
+<li>Arduino'ya takılan uzun dişi başlıklara ve küçük siyah köprü
+parçasına (shorting block) gerek yok. Kartla gelen pin şeridinin kalan
+27 pinini sakla: dağıtım kablolarında işe yarar.</li>
 </ul>
+<p>Neden: Pololu aslında Arduino'nun üstüne takılmak için yapılmıştır.
+Biz onu Pico ile kullandığımız için yalnız sol kenardaki kontrol
+pinlerini kullanıyoruz (Pololu'nun kendi kılavuzu bu kullanımı
+anlatır).</p>
 <p>Dikkat: Pin adlarını kartın üzerindeki yazıdan oku. Bu kılavuzdaki
 şemalar ölçekli değildir.</p>
-<h3 id="24-seviye-dönüştürücülere-pin-başlığı-3-tane">2.4 Seviye
-dönüştürücülere pin başlığı (3 tane)</h3>
+<h3 id="24-seviye-dönüştürücülere-pin-başlığı">2.4 Seviye
+dönüştürücülere pin başlığı</h3>
 <ul>
-<li>Her dönüştürücünün iki kenarına 6'lık düz pin başlığı lehimle.</li>
-<li>Ayırma: 2 tanesi 2. araç (BTS7960) için, 1 tanesi kumanda alıcısı
-için (1. araç).</li>
+<li>Dönüştürücüler genelde iki 6'lık pin başlığıyla gelir. Kısa uçları
+karta girecek şekilde iki kenara tak, lehimle.</li>
+<li>Kaç tane: 2. araç için 2, 1. araçtaki kumanda için 1. Kalan 2'si
+yedek; şimdilik lehimleme.</li>
 </ul>
-<h3 id="25-ana-güç-kablosunu-yap-her-araç-için-1">2.5 Ana güç kablosunu
+<p>Neden: BTS7960 5 V sinyal ister, Pico 3,3 V verir. Dönüştürücü 3,3
+V'u 5 V'a yükseltir. Kumanda alıcısının 5 V'luk sinyalini de 3,3 V'a
+indirip Pico'yu korur.</p>
+<h3 id="25-xt60ı-tanı-erkek--dişi">2.5 XT60'ı tanı (erkek / dişi)</h3>
+<ul>
+<li>Erkek XT60: içinde iki metal pim (çubuk) vardır. Dişi XT60: içinde
+iki delik (yuva) vardır.</li>
+<li>Bataryanın fişi genelde dişidir. XT60 Y kablonun tek girişi erkek,
+iki çıkışı dişidir.</li>
+<li>Kural: gücü veren taraf (batarya ve her çıkış) dişi, gücü alan taraf
+(her giriş) erkek olur. Masadaki bataryanın fişine bak ve bu kuralı
+kendi parçalarında doğrula.</li>
+</ul>
+<p>Neden: Dişi fişin metali içeride gizlidir; yere değse bile kısa devre
+yapmaz. Bu yüzden enerjili taraf hep dişidir.</p>
+<h3 id="26-ana-güç-kablosunu-yap-her-araç-için-1">2.6 Ana güç kablosunu
 yap (her araç için 1)</h3>
 <ul>
-<li>Gereken: 1 XT60 giriş fişi, 1 XT60 çıkış fişi, 1 sigorta yuvası, 1
-KCD1 şalter, ≈40 cm kırmızı ve ≈25 cm siyah 16 AWG kablo, makaron.</li>
-<li>Giriş fişi bataryanın fişine takılan eşi olmalı. Çıkış fişi
-bataryanın fişiyle aynı tip olmalı; böylece XT60 Y kablosu bataryaya
-takılır gibi buraya takılır.</li>
+<li>Gereken: 1 erkek XT60 (giriş), 1 dişi XT60 (çıkış), 1 sigorta
+yuvası, 1 KCD1 şalter, ≈40 cm kırmızı ve ≈25 cm siyah 16 AWG kablo,
+makaron.</li>
 <li>XT60'ın gövdesinde + ve − yazar. Kırmızı her zaman +, siyah her
 zaman −.</li>
 <li>Kırmızı hat: giriş fişi + → sigorta yuvasının bir teli → sigorta
 yuvasının diğer teli → şalterin giriş ayağı → şalterin çıkış ayağı →
 çıkış fişi +.</li>
 <li>Siyah hat: giriş fişi − → doğrudan çıkış fişi −.</li>
-<li>Şalterin hangi ayakları kullanacağını multimetreyle bul: şalter
-açıkken (ON) bip öten iki ayak giriş ve çıkıştır. Üçüncü ayak varsa ışık
-içindir; istersen siyah hatta bağla, istemezsen boş bırak.</li>
-<li>Her lehimden önce makaronu kabloya geçir. Lehimden sonra makaronu
-bağlantının üstüne çek ve ısıt.</li>
+<li>Şalterin hangi ayakları kullanacağını bip moduyla bul: şalteri ON
+yap, ayakları ikişer ikişer dene; bip öten iki ayak giriş ve çıkıştır.
+Üçüncü ayak varsa ışık içindir; boş bırakabilirsin.</li>
+<li>Her lehimden ÖNCE makaronu kabloya geçir. Lehimden sonra makaronu
+bağlantının üstüne çek ve çakmakla uzaktan ısıt.</li>
 <li>15 A sigortayı yuvaya tak.</li>
 </ul>
+<p>Neden: Sigorta bir kısa devrede erir ve bataryayı keser; yangını
+önler. Şalter aracı tek hareketle kapatır. Sigorta bataryaya en yakın
+yerde olmalı ki bütün kabloları korusun.</p>
 <p>Dikkat: XT60 lehiminde iki ucun lehimi birbirine değmemeli. Lehim
 bitince + ile − arasında bip ötmemeli.</p>
-<h3 id="26-kol-kablolarını-yap">2.6 Kol kablolarını yap</h3>
+<h3 id="27-kol-kablolarını-yap">2.7 Kol kablolarını yap</h3>
 <ul>
-<li>Her kolun giriş fişi, XT60 Y'nin çıkışına takılan eş olmalı
-(bataryanın fişine takılan tiple aynı).</li>
-<li>Motor kolu, 1. araç: kırmızı → KCD1 motor kesme şalteri → Pololu VIN
-klemensine gidecek uç. Siyah → Pololu GND klemensine gidecek uç.</li>
-<li>Motor kolu, 2. araç: kırmızı → KCD1 → yeni bir XT60 çıkış fişi (+);
-siyah → aynı fişin −'si. Bu fişe üçüncü XT60 Y takılır; Y'nin iki
-çıkışından iki BTS7960'a kısa birer kablo yaparsın (+ → B+, − →
-B−).</li>
-<li>Jetson kolu: kırmızı → 4 A sigorta yuvası → DC fişin iç ucu (+).
-Siyah → DC fişin dış ucu (−).</li>
-<li>UBEC kolu: UBEC'in giriş kablosunu (kırmızı +, siyah −) bir XT60
-fişe lehimle.</li>
+<li>Her kolun girişine erkek XT60 lehimlenir; bu fiş XT60 Y'nin dişi
+çıkışına takılır.</li>
+<li>Motor kolu, 1. araç: erkek XT60 + → KCD1 motor kesme şalteri → ≈20
+cm kırmızı kablo (ucu Pololu VIN klemensine gidecek, ucunu 8 mm soy).
+Erkek XT60 − → ≈20 cm siyah kablo (Pololu GND klemensine).</li>
+<li>Motor kolu, 2. araç: erkek XT60 + → KCD1 → yeni bir dişi XT60'ın
++'sı; − doğrudan aynı dişi fişin −'sine. Bu fişe üçüncü XT60 Y takılır.
+Y'nin iki çıkışı için iki kısa kablo yap: her biri erkek XT60 + kırmızı
+ve siyah ≈15 cm, uçları BTS7960'ın B+ ve B− klemensine.</li>
+<li>Jetson kolu: erkek XT60 + → 4 A sigorta yuvası → DC fişin iç ucu
+(+). Erkek XT60 − → DC fişin dış ucu (−).</li>
+<li>UBEC kolu: UBEC'in giriş kablosunun ucuna (kırmızı +, siyah −) erkek
+XT60 lehimle.</li>
 </ul>
+<p>Neden: Her cihaz kendi kolundan beslenir. Motor kesme şalteri yalnız
+motorları keser; Jetson açık kalır. Böylece test ederken araç kaçarsa
+motoru keser, programı kapatmadan sorunu incelersin.</p>
 <p>Dikkat: DC fişi bitince kontrol et: kırmızı kablo ile fişin
-ortasındaki delik arasında bip ötmeli. Fişi kutudaki 19 V adaptörün
-fişiyle yan yana koy: aynı boyda olmalı.</p>
-<h3 id="27-buton-led-ve-küçük-kablolar">2.7 Buton, LED ve küçük
-kablolar</h3>
+ortasındaki delik arasında bip ötmeli. Ters lehimlersen Jetson yanar.
+Fişi kutudaki 19 V adaptörün fişiyle yan yana koy: aynı boyda
+olmalı.</p>
+<h3 id="28-dağıtım-kablolarını-y-jumper-yap">2.8 Dağıtım kablolarını (Y
+jumper) yap</h3>
 <ul>
-<li>Butonun iki ayağına birer ≈20 cm kablo lehimle, uçlarına dişi jumper
-ucu bağla (dişi-dişi jumper'ı ortadan kesip kullanabilirsin).</li>
-<li>LED: uzun bacağa 330 Ω direncin bir ucunu lehimle, direncin diğer
-ucuna kablo. Kısa bacağa ayrı bir kablo. Makaronla yalıt.</li>
-<li><ol start="2" type="1">
-<li>araç için: her BTS7960'ta R_EN ve L_EN aynı sinyali alır. İki dişi
-jumper'ın erkek tarafını kes, ikisini tek kabloya lehimle, makaronla.
-Böylece bir ucu dönüştürücüye, iki ucu R_EN ve L_EN'e gider. Her kart
-için bir tane yap.</li>
-</ol></li>
+<li>Bazı Pico pinleri birden çok yere gider (ör. 5 V dört yere). Bir
+pine yalnız bir jumper takılır. Bu yüzden bir ucu Pico'ya, diğer uçları
+cihazlara giden 'Y jumper' yaparsın.</li>
+<li>Nasıl yapılır: gereken sayıda jumper kabloyu ortasından kes (gereken
+uç tipine göre, tabloya bak). Her yarının kesik ucunu 1 cm soy. Bir
+parça makaron geçir. Bütün çıplak uçları birbirine bük, lehimle,
+makaronu üstüne çekip ısıt. Uçlara bant yapıştırıp adını yaz (ör. '5V',
+'3V3').</li>
+<li>Bitince bip moduyla dene: her uç diğer bütün uçlarla ötmeli.</li>
 </ul>
-<h3 id="28-tinylab-bataryanın-fişine-bak">2.8 Tinylab bataryanın fişine
-bak</h3>
+<p>| Y kablo | Hangi araç | Uçlar | Pico'dan nereye | |---|---|---|---||
+| 5V-Y (5 uç) | 2. araç | 1 dişi (Pico) + 5 dişi | VBUS (40) →
+dönüştürücü 1 HV, dönüştürücü 2 HV, sol BTS VCC, sağ BTS VCC, alıcı + |
+| 3V3-Y (2 uç) | 2. araç | 1 dişi + 2 dişi | 3V3(OUT) (36) → dönüştürücü
+1 LV, dönüştürücü 2 LV | | EN-Y (2 uç) × 2 tane | 2. araç | 1 dişi + 2
+dişi | Dönüştürücü HV3 → BTS R_EN ve L_EN (her kart için bir tane) | |
+5V-Y (2 uç) | 1. araç (kumanda için) | 1 dişi + 2 dişi | VBUS (40) →
+dönüştürücü HV, alıcı + | | 3V3-Y (2 uç) | 1. araç (kumanda için) | 1
+dişi + 2 dişi | 3V3(OUT) (36) → Pololu VDD, dönüştürücü LV | |
+Servo-GND-Y (3 uç) | İki araç | 1 erkek (servo −) + 1 erkek (UBEC −) + 1
+dişi (Pico GND) | Servo, UBEC ve Pico'nun topraklarını birleştirir |</p>
+<p>Neden: Lehimli Y kablo sarsıntıda çıkmaz. Breadboard ya da jumper
+ucuna ikinci jumper sıkıştırmak araç sallanınca temassızlık yapar ve en
+kötü anda motor durur.</p>
+<h3 id="29-buton-ve-led-kablolarını-yap">2.9 Buton ve LED kablolarını
+yap</h3>
+<ul>
+<li>Buton: iki ayağına birer ≈20 cm kablo lehimle. Kablolar için bir
+dişi-dişi jumper'ı ortadan kes; dişi uçlar Pico'ya takılacak.</li>
+<li>LED: uzun bacak (+) → 330 Ω direncin bir ucu (lehimle) → direncin
+diğer ucuna dişi uçlu jumper yarısı. Kısa bacak (−) → ayrı bir dişi uçlu
+jumper yarısı. Her lehimi makaronla kapat.</li>
+<li>Bacağı kısaltmadan önce hangisinin uzun olduğunu işaretle: LED'in
+gövdesinin kenarındaki düz kesik taraf kısa bacaktır (−).</li>
+</ul>
+<p>Neden: Direnç LED'den geçen akımı sınırlar (yaklaşık 4 mA). Butonun
+iki ayağı eşittir; hangi ayağın nereye gittiği önemli değil.</p>
+<h3 id="210-tinylab-bataryanın-fişine-bak">2.10 Tinylab bataryanın
+fişine bak</h3>
 <ul>
 <li>Fişi XT60 ise bir şey yapma.</li>
 <li>Değilse XT60 lehimlemen gerekir. Kabloları tek tek kes: önce
-kırmızıyı kes, lehimle, makaronla; sonra siyahı. İki kabloyu aynı anda
-kesersen keski kısa devre yapar.</li>
+kırmızıyı kes, dişi XT60'a lehimle, makaronla; sonra siyahı. İki kabloyu
+aynı anda kesersen keski kısa devre yapar.</li>
 </ul>
 <p>Dikkat: Bu iş tehlikelidir. Emin değilsen deneyimli birine
 yaptır.</p>
 <p>Kontrol listesi: Pico'ların pinleri düz, köprü yok. · Pololu'nun
-klemensleri ve pinleri lehimli. · Ana güç kablosu: şalter kapalıyken
+klemensleri ve 13 pini lehimli. · Ana güç kablosu: şalter kapalıyken
 giriş + ile çıkış + arasında bip yok, açıkken var. · Hiçbir kabloda +
 ile − arasında bip yok. · DC fişin ortası +: kırmızı kabloyla bip
-ötüyor. · Bütün lehimler makaronlu.</p>
+ötüyor. · Y jumper'lar tabloya göre yapıldı ve etiketlendi. · Buton ve
+LED kabloları hazır, LED'de 330 Ω var. · Bütün lehimler makaronlu.</p>
 <h2 id="bölüm-3-jetson-kurulumu-masa-başında">Bölüm 3: Jetson kurulumu
 (masa başında)</h2>
 <p>Wi-Fi kartını çıkar, SSD'yi tak, NVIDIA'nın resmi yoluyla (JetPack
@@ -199,8 +445,9 @@ ile − arasında bip yok. · DC fişin ortası +: kırmızı kabloyla bip
 dahil).</p>
 <p>Aletler: Küçük yıldız tornavida, DisplayPort ekran (ya da DP–HDMI
 adaptör; Jetson'da HDMI yok), USB klavye ve fare, 16 GB veya büyük USB
-bellek (içi silinir), Ethernet kablosu, Windows bilgisayar (indirme
-için), 128 GB microSD (yalnız eski donanım yazılımı çıkarsa).</p>
+bellek (içi silinir), Ethernet kablosu (Wi-Fi kartını sökeceğiz),
+Windows bilgisayar (indirme için), 128 GB microSD (yalnız eski donanım
+yazılımı çıkarsa).</p>
 <h3 id="31-wi-fi-kartını-çıkar">3.1 Wi-Fi kartını çıkar</h3>
 <ul>
 <li>Jetson'un fişi takılı olmasın. Statik elektrik için önce metal bir
@@ -216,6 +463,8 @@ yarışta hakem sorarsa gösterirsin.</li>
 <li>Modülü aynı eğikle yuvasına sok, aşağı bastır, iki vidasını
 tak.</li>
 </ul>
+<p>Neden: Yarışma kuralı araçta kablosuz bağlantıyı yasaklar. Kart
+takılıysa araç diskalifiye olabilir.</p>
 <p>Dikkat: Kural: araçta kablosuz bağlantı olmayacak. Kartı şimdi
 çıkarırsan unutmazsın. İnternet için Ethernet kablosu kullan.</p>
 <h3 id="32-ssdyi-tak">3.2 SSD'yi tak</h3>
@@ -226,6 +475,8 @@ tak.</li>
 <li>SSD'yi yaklaşık 30° eğikle yuvaya sok, düz bastır, vidayla
 sabitle.</li>
 </ul>
+<p>Neden: Jetson'un kendi diski yoktur. İşletim sistemi ve kodlar SSD'ye
+kurulur; SSD microSD'den çok daha hızlıdır.</p>
 <p>Dikkat: Zorlamadan girmiyorsa yanlış yuvadasın. Wi-Fi yuvası (Key E)
 farklı dişlidir; SSD oraya girmez.</p>
 <h3 id="33-portları-tanı">3.3 Portları tanı</h3>
@@ -240,6 +491,8 @@ fare, USB bellek; araçta kamera ve Pico | | USB-C | Yalnız veri: dizüstü
 bağlantısı (192.168.55.1) | | Ethernet | İnternet (kurulum ve
 güncelleme) | | Yeşil LED (USB-C yanında) | Güç gelince yanar | |
 microSD yuvası | Modülün altında |</p>
+<p>Neden: Hangi kablonun nereye takılacağını bilirsen kurulumda ve
+araçta yanlış porta takmazsın.</p>
 <h3 id="34-donanım-yazılımı-sürümünü-kontrol-et">3.4 Donanım yazılımı
 sürümünü kontrol et</h3>
 <ul>
@@ -251,6 +504,9 @@ menüsü açılır; üst satırda sürüm yazar.</li>
 "Kurulum belleğini hazırla" adımına geç.</li>
 <li>Sürüm 36'dan küçük (ör. 35.x) ise: önce bir sonraki adımı yap.</li>
 </ul>
+<p>Neden: Donanım yazılımı (firmware), işletim sistemi açılmadan önce
+çalışan küçük programdır. NVIDIA'ya göre yeni JetPack için sürümün 36
+veya üstü olması gerekir.</p>
 <p>Dikkat: Bu kontrolü atlama: donanım yazılımı eskiyse kurulum yarıda
 kalır.</p>
 <h3 id="35-yalnız-sürüm-36dan-küçükse-donanım-yazılımını-güncelle">3.5
@@ -274,6 +530,8 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install nvidia-l4t-jetson-orin-nano-qspi-updater</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> reboot</span></code></pre></div>
+<p>Neden: Eski donanım yazılımı yeni JetPack'i açamaz. NVIDIA'nın resmi
+yolu, önce JetPack 5.1.3 ile donanım yazılımını yükseltmektir.</p>
 <p>Dikkat: Güncelleme sırasında gücü asla kesme. Birkaç kez
 kendiliğinden yeniden başlayabilir; bu normaldir.</p>
 <h3 id="36-kurulum-belleğini-hazırla-windows-bilgisayarda">3.6 Kurulum
@@ -285,6 +543,9 @@ indir. Bu kılavuz yazılırken sürüm JetPack 7.2.1 (r39.2.1).</li>
 <li>Balena Etcher'ı kur (etcher.balena.io). Etcher'da ISO dosyasını seç,
 hedef olarak USB belleği seç, "Flash" de.</li>
 </ul>
+<p>Neden: Jetson ISO, Jetson'u USB bellekten açıp sistemi SSD'ye kuran
+resmi kurulum dosyasıdır. Etcher dosyayı belleğe 'açılabilir' şekilde
+yazar.</p>
 <p>Dikkat: ISO dosyasını belleğe kopyalayıp yapıştırmak işe yaramaz;
 mutlaka Etcher ile yaz. ISO'yu microSD'ye yazma: JetPack 7.2'den
 itibaren SD kart imajı yok.</p>
@@ -300,6 +561,8 @@ bas. Güncelleme iki tur sürer, arada yeniden başlayabilir; bekle.</li>
 SSD'yi seç (microSD'yi değil), onayla.</li>
 <li>Kurulum bitince yeniden başlat; isterse USB belleği çıkar.</li>
 </ul>
+<p>Neden: JetPack, Jetson'un işletim sistemidir (Ubuntu + NVIDIA
+sürücüleri). Kamera ve hızlı görüntü işleme için gerekir.</p>
 <p>Dikkat: En sık yapılan hata: Y sorusunu kaçırmak. Kaçırırsan kurulum
 sonra hata verir; baştan başla ve Y'ye bas. Seçtiğin diskin içi tamamen
 silinir.</p>
@@ -311,11 +574,22 @@ seç.</li>
 Bilgisayar adı: arac1 (2. araçta arac2). Şifreyi bir yere yaz.</li>
 <li>Masaüstü gelince kurulum bitti.</li>
 </ul>
+<p>Neden: Kullanıcı adını otonom yapıyoruz çünkü bütün komutlar ve
+yarışma servisi bu adı kullanır. Farklı bir ad verirsen komutlar
+çalışmaz.</p>
 <h3 id="39-gerekli-programları-kur">3.9 Gerekli programları kur</h3>
 <ul>
 <li>Terminali aç: Ctrl + Alt + T. Aşağıdaki satırları sırayla kopyala,
 yapıştır, Enter'a bas. Şifre sorarsa yaz (yazarken görünmez).</li>
 </ul>
+<p>| Satır | Ne yapar | |---|---|| | sudo apt update | Program listesini
+yeniler | | sudo apt install -y ... | Python kütüphanelerini (seri port,
+numpy, OpenCV), kamera aracını, git ve pipx'i kurar | | python3 -c
+"import ..." | Kütüphanelerin çalıştığını dener, OpenCV sürümünü yazar |
+| sudo usermod -aG dialout,video otonom | Kullanıcına Pico'nun seri
+portuna ve kameraya erişim izni verir | | sudo systemctl disable --now
+ModemManager | Pico'yu modem sanıp ona karışan programı kapatır | | git
+clone ... | Kodları ev klasörüne otonomclaude adıyla indirir |</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> python3-serial python3-numpy python3-opencv v4l-utils git pipx</span>
@@ -323,6 +597,9 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> usermod <span class="at">-aG</span> dialout,video otonom</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl disable <span class="at">--now</span> ModemManager</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~ <span class="kw">&amp;&amp;</span> <span class="fu">git</span> clone https://github.com/gencbeyinlernet/otonomclaude.git</span></code></pre></div>
+<p>Neden: Aracın kodu Python ile yazıldı ve OpenCV (görüntü işleme),
+pyserial (Pico ile konuşma) ve numpy (hesap) kütüphanelerini kullanır.
+git, kodu GitHub'dan indirir.</p>
 <p>Dikkat: 3. satır bir sürüm numarası yazmalı (ör. 4.x). 4. satırdan
 sonra oturumu kapatıp yeniden aç; yoksa Pico'ya erişim izni gelmez.</p>
 <h3 id="310-hızı-en-yükseğe-al">3.10 Hızı en yükseğe al</h3>
@@ -333,6 +610,8 @@ SUPER.</li>
 </ul>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> /usr/sbin/nvpmodel <span class="at">-q</span></span></code></pre></div>
+<p>Neden: MAXN SUPER, Jetson'un en hızlı modudur. Görüntü ne kadar hızlı
+işlenirse araç o kadar erken tepki verir.</p>
 <p>Dikkat: Varsayılan mod genelde 25 W'tır. MAXN SUPER'de fan daha çok
 çalışır; fanın önünü kapatma.</p>
 <p>Kontrol listesi: Wi-Fi kartı çıkarıldı, zarfta. · SSD uzun (2280)
@@ -340,154 +619,345 @@ yuvada ve vidalı. · Donanım yazılımı sürümü 36 veya üstü. · Jetson
 SSD'den açılıyor, masaüstü geliyor. · python3 -c "import cv2, serial,
 numpy" hata vermiyor. · ~/otonomclaude/kod/jetson klasörü var. ·
 nvpmodel -q MAXN SUPER yazıyor.</p>
-<h2 id="bölüm-4-uzaktan-bağlantı-ve-kod-yükleme">Bölüm 4: Uzaktan
-bağlantı ve kod yükleme</h2>
-<p>Dizüstünden kablo ile Jetson'a bağlan, kodu düzenle, güncelle. Süre:
-30 dk.</p>
-<p>Aletler: Dizüstü bilgisayar (Windows), USB-C kablo (veri destekli),
-Visual Studio Code (ücretsiz).</p>
-<h3 id="41-usb-c-kablo-ile-bağlan-kablosuz-değil">4.1 USB-C kablo ile
+<h2 id="bölüm-4-dizüstünden-jetsona-bağlan-kodu-aç-ve-güncelle">Bölüm 4:
+Dizüstünden Jetson'a bağlan, kodu aç ve güncelle</h2>
+<p>USB-C kablo ile bağlan (kablosuz değil), VS Code ile kodu düzenle,
+komut çalıştır, kodu güncelle. Süre: 45 dk.</p>
+<p>Aletler: Windows dizüstü, USB-C ↔︎ USB-A veri kablosu, Visual Studio
+Code (ücretsiz), Ethernet kablosu (Jetson'a internet).</p>
+<h3 id="41-terminal-nedir">4.1 Terminal nedir?</h3>
+<ul>
+<li>Terminal, bilgisayara fareyle tıklamak yerine yazıyla komut verdiğin
+penceredir. Bir satır yazarsın, Enter'a basarsın, bilgisayar yapar.</li>
+<li>Bu kılavuzdaki gri-siyah kutulardaki satırlar terminal komutlarıdır.
+Kopyala, terminale yapıştır, Enter'a bas. Birden çok satır varsa satır
+satır yap.</li>
+<li>Jetson terminalinde yapıştırmak için Ctrl + Shift + V (yalnız Ctrl +
+V değil). VS Code ve PowerShell'de sağ tık ya da Ctrl + V çalışır.</li>
+<li>sudo ile başlayan komut 'yönetici olarak yap' demektir; şifre sorar.
+Şifreyi yazarken ekranda hiçbir şey görünmez; bu normaldir, yaz ve
+Enter'a bas.</li>
+</ul>
+<p>Neden: Jetson'u araçtayken ekran-klavyesiz yöneteceksin. Bunun en
+kolay yolu dizüstünden terminal açmaktır.</p>
+<h3 id="42-usb-c-kablo-ile-bağlan-kablosuz-değil">4.2 USB-C kablo ile
 bağlan (kablosuz değil)</h3>
 <ul>
-<li>Jetson açıkken USB-C portunu dizüstüne bağla. Dizüstünde yeni bir
-kablolu ağ bağlantısı belirir.</li>
-<li>Windows'ta PowerShell'i aç ve yaz:</li>
+<li>Jetson açık olsun (masada 19 V adaptörle ya da araçta bataryayla).
+Yeşil ışığın yandığını ve açılışın bittiğini bekle (≈1 dakika).</li>
+<li>USB-C kablonun USB-C ucunu Jetson'un USB-C portuna, diğer ucunu
+dizüstüne tak.</li>
+<li>Dizüstünde Başlat menüsüne tıkla, PowerShell yaz, çıkan 'Windows
+PowerShell'e tıkla. Mavi bir pencere açılır.</li>
+<li>Şu satırı yaz ve Enter'a bas:</li>
 </ul>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> otonom@192.168.55.1</span></code></pre></div>
-<p>Dikkat: İlk bağlantıda 'yes' yaz, sonra Jetson şifreni gir. Bu
-bağlantı USB kablosu üzerindendir; kablosuz değildir.</p>
-<h3 id="42-kodu-visual-studio-code-ile-düzenle">4.2 Kodu Visual Studio
-Code ile düzenle</h3>
+<p>Neden: Jetson'un USB-C portu dizüstüne takılınca küçük bir kablolu ağ
+kurar; Jetson bu ağda hep 192.168.55.1 adresindedir (NVIDIA'nın resmi
+rehberinde yazar). ssh, o bilgisayarın terminalini senin ekranına
+getirir.</p>
+<p>Dikkat: İlk bağlantıda 'Are you sure you want to continue
+connecting?' sorar: yes yaz, Enter. Sonra Jetson şifreni gir (görünmez).
+Satırın başında otonom@arac1 yazınca bağlandın. Çıkmak için exit
+yaz.</p>
+<h3 id="43-visual-studio-codeu-kur">4.3 Visual Studio Code'u kur</h3>
 <ul>
-<li>Dizüstüne Visual Studio Code'u kur (code.visualstudio.com).</li>
-<li>Sol menüden Eklentiler → 'Remote - SSH' eklentisini kur.</li>
-<li>F1 → 'Remote-SSH: Connect to Host' → <a
-href="mailto:otonom@192.168.55.1">otonom@192.168.55.1</a> → şifre.</li>
-<li>Dosya → Klasör aç → /home/otonom/otonomclaude/kod/jetson.</li>
-<li>Ayar değiştireceğin tek dosya ayarlar.py. Değiştir, Ctrl + S ile
-kaydet. Kod Jetson'un içine kaydedilir.</li>
-<li>Alttaki Terminal (Ctrl + ö) Jetson'da çalışır: python3
-test_donanim.py gibi komutları buraya yazarsın.</li>
+<li>Dizüstünde tarayıcıyı aç, code.visualstudio.com adresine git, büyük
+mavi 'Download for Windows' düğmesine bas.</li>
+<li>İnen VSCodeUserSetup dosyasını çalıştır: 'Sözleşmeyi kabul ediyorum'
+→ İleri → İleri → İleri → 'PATH'e ekle' kutusu işaretli kalsın → İleri →
+Yükle → Son.</li>
+<li>VS Code açılınca soldaki dikey çubukta dört kareli simgeye
+(Extensions, Ctrl + Shift + X) tıkla.</li>
+<li>Arama kutusuna Remote - SSH yaz. Yayımcısı Microsoft olanı seç,
+Install'a bas.</li>
 </ul>
-<h3 id="43-kodu-güncelle-sitede-yeni-sürüm-olunca">4.3 Kodu güncelle
-(sitede yeni sürüm olunca)</h3>
+<p>Neden: VS Code, Jetson'daki dosyaları dizüstünde açıp Word gibi
+düzenlemeni sağlar. Remote - SSH eklentisi bunu USB-C kablosu üzerinden
+yapar.</p>
+<h3 id="44-vs-code-ile-jetsona-bağlan-ve-kod-klasörünü-aç">4.4 VS Code
+ile Jetson'a bağlan ve kod klasörünü aç</h3>
 <ul>
-<li>Jetson'a Ethernet takılıyken:</li>
+<li>Jetson'a Ethernet kablosu takılı olsun (ilk bağlantıda VS Code,
+Jetson'a küçük bir yardımcı program indirir).</li>
+<li>VS Code'da F1 tuşuna bas. Üstte bir kutu açılır. Remote-SSH: Connect
+to Host yaz, seç.</li>
+<li><a href="mailto:otonom@192.168.55.1">otonom@192.168.55.1</a> yaz,
+Enter. Yeni bir pencere açılır. 'Linux' seçeneğini sor­arsa Linux seç.
+Şifre sorunca Jetson şifreni yaz.</li>
+<li>Sol alt köşede yeşil/mavi kutuda SSH: 192.168.55.1 yazınca
+bağlandın.</li>
+<li>Üst menüden File → Open Folder... seç. Kutuya
+/home/otonom/otonomclaude/kod/jetson yaz, OK. Şifre sorarsa yine yaz.
+'Do you trust the authors?' sorarsa Yes, I trust the authors.</li>
+<li>Solda dosyalar görünür: ana.py, ayarlar.py, test_donanim.py ve
+diğerleri.</li>
+</ul>
+<p>Neden: Artık Jetson'un içindeki dosyaları dizüstünden açıp
+değiştirebilirsin. Kaydettiğin her şey doğrudan Jetson'a yazılır.</p>
+<h3 id="45-hangi-dosya-ne-işe-yarar">4.5 Hangi dosya ne işe yarar?</h3>
+<p>| Dosya | Ne yapar | Değiştirecek misin? | |---|---|---|| |
+ayarlar.py | Bütün sayılar: hızlar, mesafeler, renkler, kamera ayarları
+| Evet, tek değiştireceğin dosya | | ana.py | Aracı çalıştıran ana
+program | Hayır, yalnız çalıştırırsın | | test_donanim.py | Kamera,
+buton, LED, direksiyon, motorları sırayla dener | Hayır, çalıştırırsın |
+| kalibrasyon.py | Kameranın yere bakış açısını ölçer | Hayır,
+çalıştırırsın | | renk_ayar.py / sablon_kaydet.py | Renkleri ve
+tabelaları öğretir | Hayır, çalıştırırsın | | serit.py, gorev.py,
+nesneler.py, tabela.py, kusbakisi.py, kamera.py, pico_baglanti.py |
+Şerit, görev, tabela vb. hesapları | Hayır | | otonom.service | Jetson
+açılınca aracın kendiliğinden çalışmasını sağlar | Hayır, Bölüm 14'te
+kurulur |</p>
+<p>Neden: Hatayı önlemek için yalnız ayarlar.py'ye dokun. Diğer dosyalar
+test edildi; bir harf bile değişirse program çalışmayabilir.</p>
+<h3 id="46-bir-ayarı-değiştir-ve-kaydet-alıştırma">4.6 Bir ayarı
+değiştir ve kaydet (alıştırma)</h3>
+<ul>
+<li>Soldan ayarlar.py'ye tıkla. HIZ_DUZ = 60 satırını bul (Ctrl + F ile
+ara).</li>
+<li>60'ı sil, 55 yaz. Ctrl + S ile kaydet. Sekmedeki beyaz nokta
+kaybolursa kaydedildi.</li>
+<li>Geri al: 55'i yine 60 yap, Ctrl + S.</li>
+<li>Kural: yalnız eşittir (=) işaretinin sağındaki sayıyı değiştir. #
+işaretinden sonraki yazılar açıklamadır, programı etkilemez. Satır
+başındaki boşlukları silme.</li>
+</ul>
+<p>Neden: Pistte en çok yapacağın iş bu: bir sayıyı biraz değiştir,
+kaydet, dene.</p>
+<h3 id="47-komut-çalıştır-vs-code-terminali">4.7 Komut çalıştır (VS Code
+terminali)</h3>
+<ul>
+<li>Üst menüden Terminal → New Terminal. Alt tarafta bir terminal
+açılır; bu terminal Jetson'da çalışır.</li>
+<li>Klasörde olduğunu kontrol etmek için yaz:</li>
 </ul>
 <div class="sourceCode" id="cb5"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude <span class="kw">&amp;&amp;</span> <span class="fu">git</span> pull</span></code></pre></div>
-<p>Dikkat: Kendi değiştirdiğin ayarlar.py ile çakışırsa git hata verir.
-Önce ayarlarını bir kenara not al: cp kod/jetson/ayarlar.py
-~/ayarlar_yedek.py</p>
-<h3 id="44-picoyu-jetsondan-güncelle-thonnysiz">4.4 Pico'yu Jetson'dan
-güncelle (Thonny'siz)</h3>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div>
+<p>Neden: ls klasördeki dosyaları listeler. ana.py görünüyorsa doğru
+yerdesin. Bütün python3 ... komutları bu klasörde çalıştırılır.</p>
+<h3 id="48-kodu-güncelle-sitede-yeni-sürüm-olunca">4.8 Kodu güncelle
+(sitede yeni sürüm olunca)</h3>
 <ul>
-<li>Bir kez kur:</li>
+<li>Jetson'a Ethernet takılıyken terminale yaz:</li>
 </ul>
 <div class="sourceCode" id="cb6"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pipx</span> install mpremote</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/pico</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.local/bin/mpremote</span> connect /dev/ttyACM0 cp main.py :main.py + reset</span></code></pre></div>
-<p>Dikkat: Önce Pico'daki main.py'nin SURUCU satırını araca göre
-düzenle. Bu sırada araç programı (ana.py ya da servis) kapalı
-olmalı.</p>
-<h3 id="45-pencereleri-görmek">4.5 Pencereleri görmek</h3>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude <span class="kw">&amp;&amp;</span> <span class="fu">git</span> pull</span></code></pre></div>
+<p>Neden: git pull, GitHub'daki en yeni kodu indirir ve eskisinin üstüne
+yazar. Biz bir hatayı düzeltirsek sen tek satırla alırsın.</p>
+<p>Dikkat: ayarlar.py'de kendi değiştirdiğin sayılar varsa git hata
+verebilir. Önce yedek al: cp kod/jetson/ayarlar.py ~/ayarlar_yedek.py.
+Hata verirse bize yaz; ayarları elle geri yazarız.</p>
+<h3 id="49-picoyu-jetsondan-güncelle-isteğe-bağlı-thonnysiz">4.9 Pico'yu
+Jetson'dan güncelle (isteğe bağlı, Thonny'siz)</h3>
 <ul>
-<li>ana.py --goster ve kalibrasyon.py pencere açar. Bunlar için Jetson'a
-ekran tak.</li>
-<li>Ekransız denemede --kayit kullan; görüntüler kayit/ klasörüne
-yazılır, sonra VS Code'da açıp bakarsın.</li>
+<li>Bir kez kur, sonra her güncellemede son iki satırı çalıştır:</li>
 </ul>
-<p>Kontrol listesi: ssh <a
-href="mailto:otonom@192.168.55.1">otonom@192.168.55.1</a> çalışıyor. ·
-VS Code ile ayarlar.py açılıp kaydedilebiliyor. · git pull çalışıyor
-(Ethernet ile).</p>
-<h2 id="bölüm-5-picoyu-programla-okul-bilgisayarında">Bölüm 5: Pico'yu
-programla (okul bilgisayarında)</h2>
-<p>MicroPython'u yükle, main.py'yi araca göre ayarla ve Pico'ya kaydet.
-Süre: 30 dk.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pipx</span> install mpremote</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/pico</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.local/bin/mpremote</span> connect /dev/ttyACM0 cp main.py :main.py + reset</span></code></pre></div>
+<p>Neden: Pico araçta Jetson'a takılıyken onu söküp okul bilgisayarına
+götürmeden kodunu yenileyebilirsin.</p>
+<p>Dikkat: Önce main.py'nin SURUCU satırını araca göre düzenle (VS Code
+ile kod/pico/main.py). Bu sırada araç programı kapalı olmalı.</p>
+<h3 id="410-pencereleri-görmek">4.10 Pencereleri görmek</h3>
+<ul>
+<li>ana.py --goster ve kalibrasyon.py pencere açar. Pencereler ssh'ta
+görünmez; bunlar için Jetson'a ekran tak, programı Jetson'un kendi
+terminalinde (Ctrl + Alt + T) çalıştır.</li>
+<li>Ekransız denemede --kayit kullan: görüntüler kayit/ klasörüne
+yazılır; sonra VS Code'da kayit klasöründeki resimlere tıklayıp
+bakarsın.</li>
+</ul>
+<p>Kontrol listesi: PowerShell'den ssh <a
+href="mailto:otonom@192.168.55.1">otonom@192.168.55.1</a> bağlanıyor. ·
+VS Code sol altta SSH: 192.168.55.1 yazıyor. · ayarlar.py açılıp
+kaydedilebiliyor. · VS Code terminalinde ls ana.py'yi gösteriyor. · git
+pull çalışıyor (Ethernet ile).</p>
+<h2 id="bölüm-5-picoyu-programla-okul-bilgisayarında-thonny-ile">Bölüm
+5: Pico'yu programla (okul bilgisayarında, Thonny ile)</h2>
+<p>Thonny'yi kur, Pico'ya MicroPython yükle, main.py'yi araca göre
+ayarla, Pico'ya kaydet ve dene. Süre: 45 dk.</p>
 <p>Aletler: Windows bilgisayar, Thonny (thonny.org, ücretsiz), Micro USB
-kablo (veri destekli).</p>
-<h3 id="51-micropythonu-yükle">5.1 MicroPython'u yükle</h3>
+kablo (veri destekli), Kodlar (siteden ZIP).</p>
+<h3 id="51-thonnyyi-kur">5.1 Thonny'yi kur</h3>
 <ul>
-<li>Pico'nun beyaz BOOTSEL tuşuna basılı tut, USB kablosunu bilgisayara
-tak, tuşu bırak. Bilgisayarda RPI-RP2 adlı bir disk açılır.</li>
-<li>micropython.org/download/RPI_PICO adresinden en son .uf2 dosyasını
-indir (W olmayan Raspberry Pi Pico için).</li>
-<li>Dosyayı RPI-RP2 diskine sürükle. Disk kendiliğinden kapanır; Pico
-hazır.</li>
-<li>Aşağıda önce Raspberry Pi'nin resmi pin şeması, sonra aracın
-kullandığı pinler (renkli) var.</li>
+<li>Tarayıcıda thonny.org adresine git. Sağ üstte 'Download version ...
+for Windows · Mac · Linux' yazar. Windows'un üstüne gel, 'Installer with
+64-bit Python' seçeneğine tıkla.</li>
+<li>İnen thonny-...exe dosyasını çalıştır. 'Install for me only
+(recommended)' seç → Next → 'I accept the agreement' → Next → Next →
+Next → Install → Finish.</li>
+<li>Thonny ilk açılışta dil sorar: Türkçe ya da English seç, 'Initial
+settings: Standard' kalsın, 'Let's go!' düğmesine bas.</li>
 </ul>
-<h3 id="52-mainpyyi-aç-ve-ayarla">5.2 main.py'yi aç ve ayarla</h3>
+<p>Neden: Thonny, Pico'ya kod yüklemek için yapılmış en basit
+programdır. Pico'nun içini bir USB bellek gibi gösterir ve kodu tek
+tıkla oraya kaydeder.</p>
+<h3 id="52-kodları-indir">5.2 Kodları indir</h3>
 <ul>
-<li>Siteden İndir → Kodları indir (ZIP). Klasöre çıkar.</li>
-<li>Thonny'yi aç. Sağ alttaki yazıya tıkla → 'MicroPython (Raspberry Pi
-Pico)'. Alttaki Shell'de &gt;&gt;&gt; görünmeli.</li>
-<li>Dosya → Aç → Bu bilgisayar → kod/pico/main.py.</li>
-<li>En üstteki ayar satırını araca göre değiştir:</li>
+<li>Sitenin üst menüsünden Kodlar → 'Kodları indir (ZIP)' düğmesine bas.
+kod.zip İndirilenler klasörüne iner.</li>
+<li>İndirilenler klasöründe kod.zip'e sağ tıkla → 'Tümünü ayıkla...' →
+Ayıkla. otonom-arac-kod adlı bir klasör çıkar.</li>
+<li>İçinde pico klasöründe main.py var. Bu dosya Pico'ya gidecek tek
+dosyadır.</li>
 </ul>
-<p>| Araç | Yazılacak satır | |---|---|| | 1. araç (Pololu) | SURUCU =
-"VNH5019" | | 2. araç (BTS7960) | SURUCU = "BTS7960" |</p>
-<h3 id="53-picoya-kaydet-ve-dene">5.3 Pico'ya kaydet ve dene</h3>
+<p>Neden: ZIP sıkıştırılmış dosyadır; içindekiler ayıklanmadan Thonny
+onları açamaz.</p>
+<h3 id="53-picoya-micropython-yükle-her-pico-için-bir-kez">5.3 Pico'ya
+MicroPython yükle (her Pico için bir kez)</h3>
 <ul>
-<li>Dosya → Farklı kaydet → Raspberry Pi Pico → adı tam olarak main.py →
-Tamam.</li>
-<li>Yeşil Çalıştır düğmesine (F5) bas. Shell'e ? yaz, Enter.</li>
-<li>DURUM surucu=VNH5019 ... (ya da BTS7960) satırı gelmeli. Kumanda
-takılı değilse kumanda=yok yazar; bu normal.</li>
-<li>Thonny'yi kapat, kabloyu çıkar. Pico'yu etiketle: '1. araç' ya da
-'2. araç'.</li>
+<li>Pico'nun üzerindeki beyaz BOOTSEL tuşuna basılı tut. Tuşa basılıyken
+micro USB kablosunu Pico'ya, diğer ucunu bilgisayara tak. 1 saniye sonra
+tuşu bırak.</li>
+<li>Bilgisayarda RPI-RP2 adlı yeni bir disk görünür (USB bellek takılmış
+gibi).</li>
+<li>Thonny'de sağ alt köşedeki yazıya (ör. 'Local Python 3') tıkla →
+'Configure interpreter...' (Yorumlayıcıyı yapılandır).</li>
+<li>Açılan pencerede üstteki kutudan MicroPython (Raspberry Pi Pico)
+seç. Pencerenin sağ altındaki 'Install or update MicroPython'
+bağlantısına tıkla.</li>
+<li>Yeni pencerede: Target volume = RPI-RP2, MicroPython family = RP2,
+variant = Raspberry Pi • Pico / Pico H. Install'a bas. 'Done!' yazınca
+Close, sonra OK.</li>
 </ul>
-<p>Dikkat: Pico'yu araca takmadan önce bu testi yap. Sorun burada
-çıkarsa kablolama sorunu değildir.</p>
-<p>Kontrol listesi: Thonny'de ? komutu DURUM satırı veriyor. · Pico'daki
-SURUCU araçtaki karta uygun. · Pico etiketlendi.</p>
+<p>Neden: Pico kutudan boş gelir. MicroPython, Pico'nun Python kodunu
+anlamasını sağlayan küçük işletim sistemidir. Bir kez yüklenir,
+silinmez.</p>
+<p>Dikkat: Pico W değil, düz Pico seç. RPI-RP2 diski görünmüyorsa kablo
+yalnız şarj kablosudur: başka kablo dene.</p>
+<h3 id="54-picoya-bağlan">5.4 Pico'ya bağlan</h3>
+<ul>
+<li>Pico'yu çıkarıp tekrar tak (bu sefer BOOTSEL'e basma).</li>
+<li>Thonny'nin altındaki Shell (Kabuk) bölmesinde MicroPython v1.xx ...
+Raspberry Pi Pico ve &gt;&gt;&gt; yazmalı.</li>
+<li>Görünmüyorsa üstteki kırmızı STOP düğmesine (Ctrl + F2) bas.</li>
+<li>Deneme: Shell'de &gt;&gt;&gt; yanına print(1 + 1) yaz, Enter: 2
+yazmalı.</li>
+</ul>
+<p>Neden: &gt;&gt;&gt; işareti Pico'nun komut beklediğini gösterir.
+Artık Thonny Pico ile konuşuyor.</p>
+<h3 id="55-mainpyyi-aç">5.5 main.py'yi aç</h3>
+<ul>
+<li>Üst menüden File → Open... (Dosya → Aç). 'Where to open from?'
+(Nereden açılsın?) sorusunda This computer (Bu bilgisayar) seç.</li>
+<li>İndirilenler → otonom-arac-kod → pico → main.py seç, Aç.</li>
+<li>Kod ekranda açılır. En üstte # ile başlayan açıklamalar, sonra '----
+Ayarlar ----' bölümü var.</li>
+</ul>
+<p>Neden: Önce bilgisayardaki kopyayı açıyoruz, ayar satırını değiştirip
+Pico'ya kaydedeceğiz.</p>
+<h3 id="56-ayar-satırını-araca-göre-değiştir">5.6 Ayar satırını araca
+göre değiştir</h3>
+<ul>
+<li>'---- Ayarlar ----' altındaki ilk satır SURUCU satırıdır. Araca göre
+şöyle olmalı:</li>
+<li>Diğer satırlara (SERVO_ORTA_US, ..._TERS) şimdi dokunma; onları
+Bölüm 12'deki testte gerekirse değiştireceksin.</li>
+</ul>
+<p>| Araç | Satır tam olarak böyle olmalı | Neden | |---|---|---|| | 1.
+araç (Pololu) | SURUCU = "VNH5019" | Pololu kartının yongası VNH5019'dur
+| | 2. araç (BTS7960) | SURUCU = "BTS7960" | İki BTS7960 kartı farklı
+sinyal ister |</p>
+<p>Neden: İki sürücü kartı motorları farklı sinyallerle sürer. Kod
+ikisini de bilir; hangisini kullanacağını bu satırdan anlar. Yanlış
+yazarsan motorlar dönmez.</p>
+<p>Dikkat: Tırnak işaretleri (") ve büyük harfler aynen kalmalı.
+"bts7960" yazarsan çalışmaz.</p>
+<h3 id="57-picoya-kaydet">5.7 Pico'ya kaydet</h3>
+<ul>
+<li>File → Save as... (Dosya → Farklı kaydet). 'Where to save to?'
+sorusunda Raspberry Pi Pico seç.</li>
+<li>Açılan pencerede en alttaki 'File name' kutusuna tam olarak main.py
+yaz → OK. 'Üzerine yazılsın mı?' sorarsa Yes.</li>
+<li>Thonny sekmesinde artık [main.py] (köşeli parantezli) görünür: bu,
+dosyanın Pico'nun içinde olduğunu gösterir.</li>
+</ul>
+<p>Neden: Pico açıldığında main.py adlı dosyayı kendiliğinden
+çalıştırır. Başka bir ad verirsen (ör. Main.py, main (1).py) araçta
+hiçbir şey olmaz.</p>
+<h3 id="58-dene">5.8 Dene</h3>
+<ul>
+<li>Yeşil Run (Çalıştır, F5) düğmesine bas. Shell bir şey yazmaz;
+program Jetson’dan komut bekliyor.</li>
+<li>Shell'e ? yaz, Enter. DURUM surucu=VNH5019 hiz=0 dir=0 buton=0
+kumanda=yok ... gibi bir satır gelmeli (2. araçta surucu=BTS7960).</li>
+<li>kumanda=yok normaldir (alıcı takılı değil). buton=0 normaldir (buton
+bağlı değil).</li>
+<li>Kırmızı STOP'a bas. Thonny'yi kapat, kabloyu çıkar. Pico'ya bant
+yapıştırıp '1. araç' ya da '2. araç' yaz.</li>
+</ul>
+<p>Neden: ? komutu Pico'ya 'durumunu söyle' der. Cevap geliyorsa kod
+doğru yüklendi ve doğru sürücü seçili.</p>
+<p>Dikkat: Araçta Pico, Jetson'a takılıyken Thonny ona bağlanamaz; aynı
+anda yalnız bir program Pico ile konuşabilir. Thonny ile çalışacağın
+zaman Pico'yu Jetson'dan çıkarıp bilgisayara tak.</p>
+<h3 id="59-yedek-pico">5.9 Yedek Pico</h3>
+<ul>
+<li>Yedek Pico'ya da MicroPython yükle ve main.py'yi 1. araç ayarıyla
+kaydet. YEDEK kutusuna koy.</li>
+</ul>
+<p>Neden: Yarışta bir Pico bozulursa yedeği takıp SURUCU satırını
+değiştirmen 2 dakika sürer.</p>
+<p>Kontrol listesi: Thonny kurulu. · Shell'de &gt;&gt;&gt; ve
+MicroPython yazıyor. · Pico'da [main.py] var, SURUCU araca uygun. · ?
+komutu DURUM satırı veriyor. · Pico'lar etiketlendi.</p>
 <h2 id="bölüm-6-şasi-motorları-değiştir">Bölüm 6: Şasi: motorları
 değiştir</h2>
-<p>Şasiyi aç, ölç, enkoderli motorları çıkar, enkodersiz JGB37'leri tak.
+<p>Şasiyi ölç, enkoderli motorları çıkar, enkodersiz JGB37'leri tak.
 Süre: 1–2 saat.</p>
 <p>Aletler: Multimetre, Küçük yıldız ve düz tornavida, Şasi kutusundan
 çıkan alyen anahtarları, Yan keski, Kablo soyucu (yoksa dikkatle maket
 bıçağı), Maskeleme bandı + kalem (etiket için), Havya ve lehim.</p>
 <h3 id="61-ölç">6.1 Ölç</h3>
 <ul>
-<li>Teker dış yüzleri arasındaki genişliği, uzunluğu ve yüksekliği ölç,
-not al.</li>
-<li>Kural: araç 20 × 30 cm kutuya sığmalı, yükseklik en fazla 25 cm,
-teker çapı en fazla 10 cm.</li>
+<li>Şeritle ya da cetvelle ölç ve not al: genişlik (iki arka tekerin dış
+yüzleri arası), uzunluk (en ön ile en arka), yükseklik (yerden en üst
+noktaya).</li>
+<li>Kural: araç 20 cm (en) × 30 cm (boy) kutuya sığmalı, yükseklik en
+fazla 25 cm, teker çapı en fazla 10 cm.</li>
 </ul>
-<p>Dikkat: Genişlik 20 cm'yi aşıyorsa durma noktası: montaja geçmeden
-önce çözüm bul (dar teker ya da kısa motor braketi).</p>
+<p>Neden: Kurala uymayan araç yarışa alınmaz. Şimdi ölçersen sonra
+kamera direği ve paneli bu ölçülere göre yaparsın.</p>
+<p>Dikkat: Genişlik 20 cm'yi aşıyorsa dur: montaja geçmeden önce bize
+yaz, çözüm bulalım.</p>
 <h3 id="62-üst-plakayı-sök">6.2 Üst plakayı sök</h3>
 <ul>
-<li>Üst plakayı tutan vidaları sök, plakayı kaldır. Vidaları ayrı bir
-kaba koy.</li>
+<li>Üst plakayı ara direklere tutan vidaları alyen anahtarıyla sök,
+plakayı kaldır. Vidaları bir kaba koy, kaba 'üst plaka' yaz.</li>
 </ul>
 <h3 id="63-enkoderli-motorları-çıkar">6.3 Enkoderli motorları çıkar</h3>
 <ul>
-<li>Arka tekerin vidasını gevşet, tekeri milden çek.</li>
-<li>Motoru brakete tutan vidaları sök, motoru çıkar.</li>
-<li>Kural: kameradan başka sensör yok. Enkoder de sensördür; bu motorlar
-kullanılmaz.</li>
+<li>Arka tekerin göbeğindeki küçük vidayı gevşet, tekeri milden
+çek.</li>
+<li>Motorun kablosunu fişinden çıkar. Motoru brakete tutan vidaları sök,
+motoru çıkar. Enkoderli motorları kutusuna geri koy.</li>
 </ul>
+<p>Neden: Şasinin motorlarının arkasında enkoder (dönüş sayan sensör)
+var. Kural: kameradan başka sensör yasak. Bu yüzden enkodersiz aynı boy
+motorlarla değiştiriyoruz.</p>
 <h3 id="64-jgb37-motorları-tak">6.4 JGB37 motorları tak</h3>
 <ul>
 <li>Motorun etiketinde 12 V ve 320 RPM (ya da sipariş ettiğin değer)
-yazdığını kontrol et.</li>
-<li>Motor uçlarına ≈25 cm kırmızı ve siyah kablo lehimle. Motorun
-gövdesinde + işareti varsa kırmızıyı oraya; yoksa önemli değil, yön
-yazılımdan düzeltilir.</li>
-<li>Motoru eski motorun yerine aynı vidalarla tak, tekeri D kesitli mile
-oturt, vidasını sık.</li>
+yazdığını kontrol et. 4 motorun hepsi aynı olmalı.</li>
+<li>Motorun kablosu yoksa iki lehim ucuna ≈25 cm kırmızı ve siyah kablo
+lehimle. Gövdede + işareti varsa kırmızıyı oraya; yoksa önemli değil,
+yön yazılımdan düzeltilir.</li>
+<li>Motoru eski motorun yerine aynı vidalarla tak. Tekeri D kesitli
+mile, düz tarafı vidaya bakacak şekilde oturt, vidasını sık.</li>
 <li>Kabloların ucuna maskeleme bandıyla 'SOL' ve 'SAĞ' yaz (araca
-arkadan bakarken sol/sağ).</li>
+ARKADAN bakarken sol/sağ).</li>
 </ul>
+<p>Neden: Kodda sol motor M1'e, sağ motor M2'ye gider. Etiket yanlış
+olursa araç virajda ters tarafa döner.</p>
 <h3 id="65-tekerleri-dene">6.5 Tekerleri dene</h3>
 <ul>
-<li>Elinle çevir: teker sürtmeden dönmeli. Ön tekerleri sağa sola çevir:
-servo kolu takılmadan rahat hareket etmeli.</li>
+<li>Elinle çevir: teker sürtmeden dönmeli, yalpalamamalı.</li>
+<li>Ön tekerleri elinle sağa sola çevir: servo ile birlikte ağır ama
+düzgün hareket etmeli.</li>
 </ul>
 <p>Kontrol listesi: Ölçüler not edildi, 20 × 30 × 25 cm içinde. · İki
 JGB37 takılı, tekerler sağlam. · Motor kabloları SOL / SAĞ etiketli.</p>
@@ -504,23 +974,32 @@ fişi kolay sökülecek yöne baksın.</li>
 sığıyor, not al.</li>
 <li>Şimdilik bataryayı takma.</li>
 </ul>
+<p>Neden: Batarya en ağır parçadır. Ortada ve altta olursa araç virajda
+devrilmez.</p>
 <h3 id="72-ana-kabloyu-ve-yleri-yerleştir">7.2 Ana kabloyu ve Y'leri
 yerleştir</h3>
 <ul>
-<li>Ana kabloyu bataryanın yanına koy. Şalteri şimdilik geçici olarak
-bantla; kontrol paneli 11. bölümde.</li>
-<li>Ana kablonun çıkışına 1. XT60 Y'yi tak. Y'nin bir çıkışına 2. XT60
-Y'yi tak. Böylece 3 boş çıkış olur: motor, Jetson, UBEC.</li>
+<li>Ana kabloyu bataryanın yanına koy. Şalteri şimdilik bantla sabitle;
+panel Bölüm 11'de.</li>
+<li>Ana kablonun dişi çıkışına 1. XT60 Y'nin erkek girişini tak. Y'nin
+bir dişi çıkışına 2. XT60 Y'yi tak. Böylece 3 boş dişi çıkış olur: motor
+kolu, Jetson kolu, UBEC kolu.</li>
 </ul>
+<p>Neden: Tek bataryadan üç ayrı cihaz beslenir. Y kablolar gücü
+lehimsiz böler; bir kol sorun çıkarırsa onu söküp diğerlerini
+çalıştırabilirsin.</p>
 <h3 id="73-voltajı-ölç-cihazlar-takılı-değilken">7.3 Voltajı ölç
 (cihazlar takılı değilken)</h3>
 <ul>
-<li>Ana şalter kapalı. Bataryayı tak.</li>
-<li>Ana şalteri aç. Multimetreyle her boş Y çıkışını ölç: 11,1–12,6 V
-görmelisin. − işareti görürsen probları ters tutmuşsundur.</li>
+<li>Ana şalter kapalı. Bataryayı ana kablonun girişine tak.</li>
+<li>Ana şalteri aç. Multimetreyle (V⎓ 20 V) her boş Y çıkışını ölç:
+11,1–12,6 V görmelisin. Başında − işareti görürsen probları ters
+tutmuşsundur.</li>
 <li>Ana şalteri kapat: hiçbir çıkışta voltaj olmamalı.</li>
 <li>Bataryayı çıkar.</li>
 </ul>
+<p>Neden: Cihazları takmadan önce hattın doğru olduğunu görürsün. Ters
+kutuplu ya da şaltersiz bir hat cihazı anında yakar.</p>
 <p>Dikkat: Voltaj yoksa sigortayı kontrol et. Sigorta yandıysa
 (ortasındaki tel kopuk) bir yerde kısa devre vardır: yenisini takmadan
 önce bul.</p>
@@ -532,87 +1011,141 @@ kapalıyken 0 V. · Batarya çıkarıldı.</p>
 kabloları. Süre: 1–2 saat.</li>
 </ol>
 <p>Aletler: Küçük düz tornavida (klemens vidası), Dişi-dişi jumper
-kablolar, Aralayıcı (M3) ve vida.</p>
-<h3 id="81-1-araç-pololuyu-yerleştir-ve-güç-bağla">8.1 1. araç:
+kablolar, Bölüm 2'de yaptığın Y jumper'lar, Aralayıcı (M3) ve vida.</p>
+<h3 id="81-pico-pin-numaralarını-okumayı-öğren">8.1 Pico pin
+numaralarını okumayı öğren</h3>
+<ul>
+<li>Pico'yu USB girişi yukarıda olacak şekilde önüne koy (yazılı yüzü
+sana baksın). Sol üst köşedeki pin 1'dir; sol kenar boyunca aşağı 1'den
+20'ye sayılır.</li>
+<li>Sağ kenarda sayma alttan başlar: sağ alt köşe 21, sağ üst köşe
+40'tır.</li>
+<li>Kılavuzda 'GP2 (4)' yazar: GP2 pinin adı, (4) fiziksel sırası.
+Takarken parantezdeki sayıyı say, sonra kartın altındaki yazıdan (GP2)
+kontrol et.</li>
+<li>GND (toprak) pinleri: 3, 8, 13, 18, 23, 28, 38. Hepsi içeride
+birbirine bağlıdır; hangisini kullansan olur.</li>
+</ul>
+<p>Neden: Bir pin kaydırırsan motor ters döner ya da hiç dönmez. En sık
+hata budur; bu yüzden her kabloyu iki kez kontrol edeceksin.</p>
+<h3 id="82-1-araç-pololuyu-yerleştir-ve-güç-bağla">8.2 1. araç:
 Pololu'yu yerleştir ve güç bağla</h3>
 <ul>
-<li>Pololu'yu alt kata, motorlara yakın, aralayıcılarla sabitle. Karta
-metal değmesin.</li>
-<li>Motor kolu kablosu: kırmızı → VIN, siyah → GND klemensi. Vidayı sık,
-kabloyu çekip dene.</li>
-<li>Sol motor → M1A ve M1B. Sağ motor → M2A ve M2B.</li>
+<li>Pololu'yu alt kata, motorlara yakın, aralayıcılarla sabitle. Kartın
+altı metale değmesin.</li>
+<li>Motor kolunun kırmızı ucu → VIN klemensi, siyah ucu → GND klemensi.
+Klemensin vidasını gevşet, kabloyu sok, vidayı sık, kabloyu hafifçe
+çekip dene.</li>
+<li>Sol motorun iki kablosu → M1A ve M1B. Sağ motorun iki kablosu → M2A
+ve M2B.</li>
 </ul>
-<h3 id="82-1-araç-pico--pololu-sinyal-kabloları">8.2 1. araç: Pico →
+<p>Neden: VIN/GND batarya gücünü karta getirir. M1 ve M2 kartın iki
+çıkışıdır; kart bunlara verdiği gücün yönünü değiştirerek motoru
+ileri-geri döndürür.</p>
+<h3 id="83-1-araç-pico--pololu-sinyal-kabloları">8.3 1. araç: Pico →
 Pololu sinyal kabloları</h3>
 <ul>
-<li>Dişi-dişi jumper ile şemadaki sırayla bağla. Numaralar şemadaki
-kablolarla aynı.</li>
-<li>EN/DIAG ve CS pinleri boş kalır: EN hatları kartın içinde VDD'ye
-çekilidir, bu yüzden VDD mutlaka 3V3'e bağlanır. Seviye dönüştürücü yok:
-kart 2,1 V üstünü 'yüksek' sayar, Pico'nun 3,3 V'u yeter.</li>
+<li>Dişi-dişi jumper ile tablodaki sırayla bağla. Numaralar şemadaki
+kablolarla aynı. Her kablodan sonra tabloda o satırı işaretle.</li>
+<li>EN/DIAG ve CS pinleri boş kalır.</li>
 </ul>
-<p>| No | Pico pini | Pololu pini | Görev | |---|---|---|---|| | 1 | GP2
-(4) | M1INA | Sol motor yönü | | 2 | GP3 (5) | M1INB | Sol motor yönü |
-| 3 | GP4 (6) | M1PWM | Sol motor hızı | | 4 | GP6 (9) | M2INA | Sağ
-motor yönü | | 5 | GP7 (10) | M2INB | Sağ motor yönü | | 6 | GP8 (11) |
-M2PWM | Sağ motor hızı | | 7 | 3V3(OUT) (36) | VDD | Mantık beslemesi |
-| 8 | GND (38) | GND | Ortak toprak |</p>
-<h3 id="83-2-araç-bts7960ları-yerleştir-ve-güç-bağla">8.3 2. araç:
+<p>| No | Pico pini (fiziksel sıra) | Pololu pini | Görev |
+|---|---|---|---|| | 1 | GP2 (4) | M1INA | Sol motor yönü | | 2 | GP3
+(5) | M1INB | Sol motor yönü | | 3 | GP4 (6) | M1PWM | Sol motor hızı |
+| 4 | GP6 (9) | M2INA | Sağ motor yönü | | 5 | GP7 (10) | M2INB | Sağ
+motor yönü | | 6 | GP8 (11) | M2PWM | Sağ motor hızı | | 7 | 3V3(OUT)
+(36) | VDD | Kartın mantık beslemesi | | 8 | GND (38) | GND | Ortak
+toprak |</p>
+<p>Neden: INA/INB motorun yönünü, PWM hızını belirler (PWM: çok hızlı
+açıp kapama; ne kadar uzun açık kalırsa motor o kadar hızlı). Pololu'nun
+kendi belgesine göre kart 2,1 V üstünü 'açık' sayar, bu yüzden Pico'nun
+3,3 V'u yeterlidir; seviye dönüştürücü gerekmez. EN pinleri kartın
+içinde VDD'ye bağlıdır, bu yüzden VDD mutlaka 3V3'e bağlanır.</p>
+<p>Dikkat: Kumandayı da kullanacaksan VDD'ye 3V3 doğrudan değil, Bölüm
+2'deki '3V3-Y (2 uç)' kablosuyla gelir; ikinci ucu kumanda
+dönüştürücüsüne gider.</p>
+<h3 id="84-2-araç-bts7960ları-yerleştir-ve-güç-bağla">8.4 2. araç:
 BTS7960'ları yerleştir ve güç bağla</h3>
 <ul>
 <li>İki BTS7960'ı yan yana sabitle; soğutucuların üstü açık kalsın.
-Kartları 'SOL' ve 'SAĞ' diye etiketle.</li>
-<li>Motor kolundaki üçüncü XT60 Y'nin iki çıkışından: + → B+, − → B−
-(her iki kart).</li>
+Kartlara 'SOL' ve 'SAĞ' yaz.</li>
+<li>Motor kolundaki üçüncü XT60 Y'nin iki çıkışına Bölüm 2'deki kısa
+kabloları tak: kırmızı → B+, siyah → B− (her iki kart).</li>
 <li>Sol motor → sol kartın M+ ve M−. Sağ motor → sağ kartın M+ ve
 M−.</li>
 </ul>
+<p>Neden: BTS7960 tek kanallıdır: bir kart bir motoru sürer. Bu yüzden
+iki kart kullanıyoruz ve batarya gücünü ikisine Y ile bölüyoruz.</p>
 <h3
-id="84-2-araç-pico--seviye-dönüştürücü--bts7960-sinyal-kabloları">8.4 2.
+id="85-2-araç-pico--seviye-dönüştürücü--bts7960-sinyal-kabloları">8.5 2.
 araç: Pico → seviye dönüştürücü → BTS7960 sinyal kabloları</h3>
 <ul>
-<li>Önce besleme: Pico 3V3(OUT) (36) → iki dönüştürücünün LV pini. Pico
-VBUS (40) → iki dönüştürücünün HV pini ve iki BTS kartının VCC pini.
-Pico GND → bütün GND pinleri.</li>
-<li>Sonra sinyaller: şemadaki sırayla.</li>
+<li>Dönüştürücüleri '1' (sol kart) ve '2' (sağ kart) diye etiketle. LV
+tarafı Pico'ya, HV tarafı BTS kartlarına bakar.</li>
+<li>Önce besleme: Pico 3V3(OUT) (36) → 3V3-Y → iki dönüştürücünün LV
+pini. Pico VBUS (40) → 5V-Y → iki dönüştürücünün HV pini ve iki BTS
+kartının VCC pini.</li>
+<li>Toprak: dönüştürücü 1 GND → Pico GND (3). Dönüştürücü 2 GND → Pico
+GND (8). Sol BTS GND → Pico GND (13). Sağ BTS GND → Pico GND (38).</li>
+<li>Sonra sinyaller: tablodaki sırayla. R_EN + L_EN için Bölüm 2'deki
+EN-Y kablolarını kullan.</li>
 <li>R_IS ve L_IS boş kalır.</li>
 </ul>
-<p>| Pico pini | Dönüştürücü | BTS7960 pini | |---|---|---|| | GP2 (4) |
-1: LV1 → HV1 | Sol RPWM | | GP3 (5) | 1: LV2 → HV2 | Sol LPWM | | GP4
-(6) | 1: LV3 → HV3 | Sol R_EN + L_EN | | GP6 (9) | 2: LV1 → HV1 | Sağ
-RPWM | | GP7 (10) | 2: LV2 → HV2 | Sağ LPWM | | GP8 (11) | 2: LV3 → HV3
-| Sağ R_EN + L_EN | | 3V3(OUT) (36) | 1 ve 2: LV | — | | VBUS (40) | 1
-ve 2: HV | İki kartın VCC | | GND | 1 ve 2: her iki GND | İki kartın GND
+<p>| Pico pini | Dönüştürücü | BTS7960 pini | Görev | |---|---|---|---||
+| GP2 (4) | 1: LV1 → HV1 | Sol RPWM | Sol motor ileri | | GP3 (5) | 1:
+LV2 → HV2 | Sol LPWM | Sol motor geri | | GP4 (6) | 1: LV3 → HV3 | Sol
+R_EN + L_EN (EN-Y) | Sol kartı aç | | GP6 (9) | 2: LV1 → HV1 | Sağ RPWM
+| Sağ motor ileri | | GP7 (10) | 2: LV2 → HV2 | Sağ LPWM | Sağ motor
+geri | | GP8 (11) | 2: LV3 → HV3 | Sağ R_EN + L_EN (EN-Y) | Sağ kartı aç
+| | 3V3(OUT) (36) | 1 ve 2: LV (3V3-Y) | — | Düşük taraf beslemesi | |
+VBUS (40) | 1 ve 2: HV (5V-Y) | İki kartın VCC (5V-Y) | 5 V besleme | |
+GND (3, 8, 13, 38) | 1 GND, 2 GND | Sol GND, sağ GND | Ortak toprak
 |</p>
+<p>Neden: BTS7960 'açık' sinyali için 5 V ister, Pico 3,3 V verir.
+Dönüştürücü her kanalda 3,3 V'u 5 V'a çevirir. VBUS, Jetson'dan USB ile
+gelen 5 V'tur.</p>
 <p>Dikkat: VBUS 5 V'tur. Pico'nun GP pinlerine asla doğrudan 5 V
 gelmemeli; 5 V yalnızca dönüştürücünün HV tarafına ve kartların VCC'sine
 gider.</p>
 <p>Kontrol listesi: Motor kabloları sürücüye sıkı bağlı. · Sinyal
-kabloları tabloyla tek tek karşılaştırıldı. · Pico'daki SURUCU ayarı
-karta uygun.</p>
+kabloları tabloyla tek tek karşılaştırıldı. · Hiçbir GP pinine 5 V
+gelmiyor. · Pico'daki SURUCU ayarı karta uygun.</p>
 <h2 id="bölüm-9-servo-ve-ubec">Bölüm 9: Servo ve UBEC</h2>
 <p>UBEC'i 6,0 V'a ayarla, ölç, sonra servoyu bağla. Süre: 30 dk.</p>
-<p>Aletler: Multimetre, Erkek-dişi jumper kablolar.</p>
+<p>Aletler: Multimetre, Erkek-dişi ve erkek-erkek jumper, Bölüm 2'deki
+Servo-GND-Y.</p>
 <h3 id="91-ubeci-ayarla-ve-ölç">9.1 UBEC'i ayarla ve ölç</h3>
 <ul>
-<li>UBEC'in üzerindeki ya da kutusundaki voltaj seçimini 6,0 V yap.</li>
+<li>UBEC'in üzerindeki ya da kutusundaki voltaj seçimini (jumper ya da
+anahtar) 6,0 V yap. Kutusundaki tabloya bak.</li>
 <li>UBEC'in XT60 fişini Y'nin boş çıkışına tak. Bataryayı tak, ana
 şalteri aç.</li>
-<li>UBEC çıkış fişinde + ile − arasını ölç: 5,9–6,1 V olmalı.</li>
+<li>UBEC'in çıkış fişinde ortadaki kırmızı (+) ile kahverengi/siyah (−)
+delik arasını ölç: 5,9–6,1 V olmalı.</li>
 <li>Ana şalteri kapat, bataryayı çıkar.</li>
 </ul>
+<p>Neden: Servo 12 V'a dayanamaz. UBEC bataryanın 12 V'unu servo için 6
+V'a düşürür. Servo çok akım çektiği için Pico ya da Jetson'dan
+beslenmez.</p>
 <p>Dikkat: 7 V'tan yüksek görürsen servoyu bağlama; ayarı düzelt. Servo
 bataryaya doğrudan asla bağlanmaz.</p>
 <h3 id="92-servoyu-bağla">9.2 Servoyu bağla</h3>
 <ul>
 <li>Servo fişinin 3 kablosu: açık renk (turuncu/sarı/beyaz) sinyal,
 ortadaki kırmızı +, koyu renk (kahve/siyah) −.</li>
-<li>Erkek-dişi jumper'larla: sinyal → Pico GP15 (20). + → UBEC +. − →
-UBEC −.</li>
-<li>Pico GND (18) → UBEC − (ortak toprak).</li>
+<li>Sinyal: erkek-dişi jumper'ın erkek ucunu servo fişinin sinyal
+deliğine, dişi ucunu Pico GP15 (20)'ye tak.</li>
+<li>+: erkek-erkek jumper ile servo fişinin + deliği → UBEC fişinin +
+deliği.</li>
+<li>−: Servo-GND-Y'nin bir erkek ucu servo fişinin − deliğine, diğer
+erkek ucu UBEC fişinin − deliğine, dişi ucu Pico GND (18)'e.</li>
+<li>Jumper uçlarını fişlere sokunca bir parça bantla sar, çıkmasın.</li>
 </ul>
+<p>Neden: Servo gücünü UBEC'ten alır, komutu (hangi açıya döneceğini)
+Pico'dan alır. Sinyalin anlaşılması için ikisinin toprağı (−) birleşik
+olmalı; Y kablo bunu yapar.</p>
 <p>Kontrol listesi: UBEC çıkışı 6,0 V ölçüldü. · Servo sinyali GP15'te.
-· Pico GND ile UBEC − birleşik.</p>
+· Servo −, UBEC − ve Pico GND birleşik.</p>
 <h2 id="bölüm-10-jetson-pico-ve-kamerayı-yerleştir">Bölüm 10: Jetson,
 Pico ve kamerayı yerleştir</h2>
 <p>Üst katı kapat, Jetson'u, Pico'yu ve kamerayı sabitle, USB'leri tak.
@@ -623,25 +1156,30 @@ yazıcı (kamera direği).</p>
 <ul>
 <li>Bütün kabloları üst kattaki deliklerden geçir. Üst plakayı ara
 direklere vidala.</li>
-<li>Kabloları kablo bağıyla topla: tekere ve direksiyon koluna
-değmesin.</li>
+<li>Kabloları kablo bağıyla topla: tekere ve direksiyon koluna değmesin.
+Ön tekerleri tam sağa ve tam sola çevirip kontrol et.</li>
 </ul>
+<p>Neden: Virajda dönen teker gevşek kabloyu koparır. Kablo bağı bunu
+önler.</p>
 <h3 id="102-jetsonu-sabitle">10.2 Jetson'u sabitle</h3>
 <ul>
 <li>Jetson'u üst katın ortasına, aralayıcılarla vidala. Fanın üstü açık
 kalsın.</li>
 <li>M3 aralayıcı Jetson'un deliklerine girmezse M2.5 aralayıcı kullan;
 zorlama.</li>
-<li>Jetson kolundaki DC fişi Jetson'un DC IN girişine tak (araçta 19 V
-adaptör kullanılmaz).</li>
+<li>Jetson kolundaki DC fişi Jetson'un DC girişine (yuvarlak siyah
+giriş) tak. Araçta 19 V adaptör kullanılmaz.</li>
 </ul>
+<p>Neden: Jetson'un fanı kartı soğutur. Önü kapanırsa Jetson ısınır ve
+yavaşlar; araç görüntüyü geç işler.</p>
 <h3 id="103-picoyu-sabitle">10.3 Pico'yu sabitle</h3>
 <ul>
 <li>Pico'yu Jetson'un yanına çift taraflı köpük bantla yapıştır (alttaki
 lehimler plakaya değmesin).</li>
-<li>Micro USB kablosuyla Jetson'un bir USB-A portuna bağla. Pico'nun
-gücü bu kablodan gelir.</li>
+<li>Micro USB kablosuyla Jetson'un bir USB-A portuna bağla.</li>
 </ul>
+<p>Neden: Bu kablo hem Pico'nun gücünü hem Jetson ile konuşmasını
+sağlar. Ayrıca VBUS pinindeki 5 V buradan gelir.</p>
 <h3 id="104-kamerayı-tak">10.4 Kamerayı tak</h3>
 <ul>
 <li>3B baskı kamera direğini üst katın önüne vidala. Kamerayı öne ve
@@ -650,6 +1188,8 @@ biraz yere bakacak şekilde vidala.</li>
 bağıyla tuttur.</li>
 <li>QR kodu gövdede görünür yere yapıştır.</li>
 </ul>
+<p>Neden: Kamera yüksekte ve öne eğik olursa şeritleri uzaktan görür.
+Kod, kameranın açısını Bölüm 14'teki kalibrasyonla öğrenir.</p>
 <p>Dikkat: Kamera açısı kalibrasyondan sonra değişirse kalibrasyon
 yeniden yapılır. Vidaları iyi sık.</p>
 <p>Kontrol listesi: Jetson, Pico ve kamera sabit. · Kablolar tekere
@@ -658,7 +1198,8 @@ değmiyor. · Araç 20 × 30 × 25 cm içinde.</p>
 paneli: şalterler, buton, LED</h2>
 <p>İki şalteri, başlat butonunu ve LED'i kolay ulaşılan panele tak.
 Süre: 1 saat.</p>
-<p>Aletler: 3B baskı kontrol paneli, Dişi jumper kablolar.</p>
+<p>Aletler: 3B baskı kontrol paneli, Bölüm 2'deki buton ve LED
+kabloları.</p>
 <h3 id="111-paneli-hazırla">11.1 Paneli hazırla</h3>
 <ul>
 <li>Paneli 3B yazıcıda bas: iki şalter için şalterin satıcı sayfasındaki
@@ -666,6 +1207,8 @@ delik ölçüsüne göre dikdörtgen delik, buton için 16 mm yuvarlak delik,
 LED için 5 mm delik.</li>
 <li>Şalterlerin üstüne etiket yapıştır: 'ANA' ve 'MOTOR'.</li>
 </ul>
+<p>Neden: Hakem ve sen aracı tek bakışta açıp kapatabilmelisin. Etiket,
+acil durumda yanlış şaltere basmanı önler.</p>
 <h3 id="112-şalterleri-yerleştir">11.2 Şalterleri yerleştir</h3>
 <ul>
 <li>Ana şalteri ve motor kesme şalterini panele bastırarak oturt.</li>
@@ -673,9 +1216,14 @@ LED için 5 mm delik.</li>
 </ul>
 <h3 id="113-buton-ve-ledi-bağla">11.3 Buton ve LED'i bağla</h3>
 <ul>
-<li>Butonun bir ayağı → Pico GP16 (21). Diğer ayağı → GND.</li>
-<li>LED: GP17 (22) → 330 Ω → uzun bacak. Kısa bacak → GND.</li>
+<li>Butonun bir kablosu → Pico GP16 (21). Diğer kablosu → Pico GND
+(23).</li>
+<li>LED: dirençli (+) kablo → Pico GP17 (22). Diğer (−) kablo → Pico GND
+(28).</li>
 </ul>
+<p>Neden: Pico, GP16'nın GND'ye değdiğini (butona basıldığını) anlar ve
+Jetson'a 'BUTON' yazar. Jetson hazır olunca GP17 üzerinden LED'i
+yakar.</p>
 <p>Dikkat: Başlat butonu 50 puan değerinde. Hakemin kolayca basabileceği
 yerde olmalı.</p>
 <p>Kontrol listesi: İki şalter etiketli ve yerinde. · Buton GP16'da, LED
@@ -684,44 +1232,68 @@ GP17'de.</p>
 donanım testi</h2>
 <p>Kısa devre yok mu bak, sırayla enerji ver, her parçayı programla
 dene. Süre: 1 saat.</p>
-<p>Aletler: Multimetre, Aracı tekerleri havada tutacak bir kutu.</p>
+<p>Aletler: Multimetre, Aracı tekerleri havada tutacak bir kutu, Dizüstü
+(Bölüm 4).</p>
 <h3 id="121-enerji-vermeden-önce">12.1 Enerji vermeden önce</h3>
 <ul>
 <li>Aracı bir kutunun üstüne koy: tekerler havada olsun.</li>
 <li>Batarya takılı değilken: ana kablonun giriş fişinde + ile − arasını
-bip modunda ölç. Ötmemeli.</li>
+bip modunda ölç. Ötmemeli. Ötüyorsa bir yerde kısa devre var; bulmadan
+devam etme.</li>
 </ul>
+<p>Neden: Kısa devreyi bataryasızken bulmak güvenlidir. Bataryayla
+bulursan sigorta yanar ya da kablo erir.</p>
 <h3 id="122-sırayla-enerji-ver">12.2 Sırayla enerji ver</h3>
 <ul>
 <li>İki şalter kapalı. Bataryayı tak.</li>
-<li>Ana şalteri aç. Jetson açılmalı, fan dönmeli. Pico'nun üzerindeki
-küçük LED bir kez yanıp sönebilir.</li>
+<li>Ana şalteri aç. Jetson'un yeşil ışığı yanmalı, fan dönmeli. Açılış
+≈1 dakika sürer.</li>
 <li>Motor kesme şalteri şimdilik kapalı kalsın.</li>
 </ul>
+<p>Neden: Önce beyin açılır, motorlar kapalı kalır. Böylece bir ayar
+yanlışsa araç birden hareket etmez.</p>
 <h3 id="123-donanım-testini-çalıştır">12.3 Donanım testini çalıştır</h3>
 <ul>
-<li>Dizüstünden ssh ile bağlan (4. bölüm) ya da Jetson'a ekran-klavye
-tak.</li>
-<li>Testin motor kısmına gelince motor kesme şalterini aç.</li>
+<li>Dizüstünden bağlan (Bölüm 4: PowerShell'de ssh <a
+href="mailto:otonom@192.168.55.1">otonom@192.168.55.1</a> ya da VS Code
+terminali).</li>
+<li>Aşağıdaki iki satırı çalıştır. Program sırayla kamera, Pico, LED,
+buton, direksiyon ve motorları dener; her adımda ne yapacağını ekrana
+yazar.</li>
+<li>Buton adımında 10 saniye içinde butona bas. Direksiyon ve motor
+adımlarında 'doğru yöne döndü mü?' diye sorar: evetse Enter, hayırsa h
+yaz ve Enter.</li>
+<li>Motor adımına gelince motor kesme şalterini aç.</li>
 </ul>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> test_donanim.py</span></code></pre></div>
-<p>Dikkat: Test kamera, LED, buton, direksiyon, motorlar ve güvenlik
-durdurmasını sırayla dener. Bir parça ters çalışırsa aşağıdaki tabloya
-bak.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> test_donanim.py</span></code></pre></div>
+<p>Neden: Parçaları tek tek denemek, sorun çıkarsa hangisi olduğunu
+hemen gösterir. Pistte deneseydin 'neden çalışmıyor?' sorusunun yüz
+cevabı olurdu.</p>
+<p>Dikkat: '2) PICO' adımında hata verirse: Pico'nun USB kablosu takılı
+mı? Pico'da main.py var mı (Bölüm 5)? Yarışma servisi (Bölüm 14)
+çalışıyorsa önce durdur. Bölüm 3'teki usermod satırından sonra oturumu
+kapatıp açtın mı?</p>
 <h3 id="124-ters-çalışanı-düzelt">12.4 Ters çalışanı düzelt</h3>
 <ul>
-<li>Düzeltmeler Pico'daki main.py'nin en üstündeki satırlarda yapılır
-(Thonny ya da mpremote ile, 4. ve 5. bölüm).</li>
+<li>Düzeltmeler Pico'daki main.py'nin en üstündeki satırlarda
+yapılır.</li>
+<li>Nasıl: Pico'nun USB kablosunu Jetson'dan çıkar, okul bilgisayarına
+tak, Thonny'yi aç, STOP'a bas, File → Open → Raspberry Pi Pico →
+main.py. Satırı değiştir, Ctrl + S (doğrudan Pico'ya kaydeder). Kabloyu
+Jetson'a geri tak.</li>
 </ul>
 <p>| Belirti | Düzeltme (main.py) | |---|---|| | Sol teker geri dönüyor
 | SOL_MOTOR_TERS = True | | Sağ teker geri dönüyor | SAG_MOTOR_TERS =
 True | | Direksiyon ters | SERVO_TERS = True | | Tekerler düz değil |
-Thonny Shell'de P 1450, P 1550 dene; düz olan sayıyı SERVO_ORTA_US'e yaz
-| | Motor hiç dönmüyor | SURUCU doğru mu? Shell'de ? yaz. Motor kesme
-şalteri açık mı? | | Jetson yeniden başlıyor | Batarya zayıf olabilir
-(10,5 V altı). Şarj et; yine olursa bize yaz. |</p>
+Thonny'de Run'a bas, Shell'e P 1450 yaz, sonra P 1550; tekerleri düz
+yapan sayıyı SERVO_ORTA_US'e yaz | | Motor hiç dönmüyor | SURUCU doğru
+mu? Shell'de ? yaz. Motor kesme şalteri açık mı? Sigorta sağlam mı? | |
+Jetson yeniden başlıyor | Batarya zayıf olabilir (10,5 V altı). Şarj et;
+yine olursa bize yaz. |</p>
+<p>Neden: Motor kablolarını ve servoyu söküp ters takmak yerine kodda
+tek kelimeyi değiştirmek daha hızlı ve hatasızdır.</p>
 <h3 id="125-bataryaları-karşılaştır">12.5 Bataryaları karşılaştır</h3>
 <ul>
 <li>Aynı testleri 2200 ve 4200 mAh ile yap. Hangisinin daha rahat
@@ -732,11 +1304,11 @@ ver.</li>
 </ul>
 <p>Kontrol listesi: Kısa devre yok. · Jetson bataryayla açılıyor. ·
 test_donanim.py bütün adımları geçti. · Tekerler düz, yönler doğru.</p>
-<h2 id="bölüm-13-kumanda-ile-sürüş-yalnız-geliştirme">Bölüm 13: Kumanda
-ile sürüş (yalnız geliştirme)</h2>
+<h2 id="bölüm-13-kumanda-ile-sürüş-yalnız-antrenman">Bölüm 13: Kumanda
+ile sürüş (yalnız antrenman)</h2>
 <p>FlySky alıcıyı eşle, Pico'ya bağla, aracı elle sür. Süre: 1 saat.</p>
 <p>Aletler: 4 kalem pil (AA, kumanda için), Dişi-dişi jumper, Alıcıyla
-gelen bind kablosu.</p>
+gelen bind kablosu, Bölüm 2'deki 5V-Y ve 3V3-Y (1. araç).</p>
 <h3 id="131-kumandayı-hazırla">13.1 Kumandayı hazırla</h3>
 <ul>
 <li>Kumandaya 4 kalem pil tak, aç.</li>
@@ -747,6 +1319,9 @@ Kaydetmek için CANCEL tuşuna basılı tut.</li>
 <li>Functions setup → Aux. channels: Channel 5 kaynağını SwA anahtarı
 yap. CANCEL'e basılı tutarak kaydet.</li>
 </ul>
+<p>Neden: i-BUS, alıcının bütün kanalları tek kabloda göndermesidir;
+Pico'da tek pin (GP1) yeter. SwA anahtarı 'kumanda modu aç/kapat'
+düğmesi olur.</p>
 <h3 id="132-alıcıyı-eşle-bind">13.2 Alıcıyı eşle (bind)</h3>
 <ul>
 <li>Bind kablosunu alıcının B/VCC pinine tak.</li>
@@ -756,13 +1331,28 @@ beslenirken). Alıcının ışığı hızlı yanıp söner.</li>
 Alıcının ışığı sürekli yanınca eşleşme tamam.</li>
 <li>Bind kablosunu çıkar, alıcının ve kumandanın gücünü kapatıp aç.</li>
 </ul>
+<p>Neden: Eşleme, alıcının yalnız senin kumandanı dinlemesini
+sağlar.</p>
 <h3 id="133-alıcıyı-picoya-bağla">13.3 Alıcıyı Pico'ya bağla</h3>
 <ul>
 <li>Alıcının iBUS SERVO çıkışından 3 kablo: − (GND), + (5 V), S
 (sinyal).</li>
-<li>Sinyal seviye dönüştürücüden geçer: S → HV1, LV1 → Pico GP1 (2). 2.
-araçta dönüştürücü 1'in boş 4. kanalını kullan.</li>
+<li><ol type="1">
+<li>araç: alıcı + → 5V-Y; 5V-Y'nin diğer ucu → dönüştürücü HV; 5V-Y'nin
+Pico ucu → VBUS (40). 3V3-Y: Pico 3V3(OUT) (36) → Pololu VDD ve
+dönüştürücü LV. Dönüştürücü GND → Pico GND (3). Alıcı − → Pico GND
+(8).</li>
+</ol></li>
+<li>Sinyal: alıcı S → dönüştürücü HV1, dönüştürücü LV1 → Pico GP1
+(2).</li>
+<li><ol start="2" type="1">
+<li>araç: dönüştürücü 1'in boş 4. kanalını kullan: alıcı S → HV4, LV4 →
+Pico GP1 (2). Alıcı + → 5V-Y'nin 5. ucu. Alıcı − → dönüştürücü 1'in
+boştaki GND pini.</li>
+</ol></li>
 </ul>
+<p>Neden: Alıcı 5 V ile çalışır; sinyali Pico'ya gelmeden dönüştürücüden
+geçer, böylece Pico'nun 3,3 V'luk pini korunur.</p>
 <p>Dikkat: Alıcının sinyalini doğrudan Pico'ya bağlama; dönüştürücü
 Pico'yu korur.</p>
 <h3 id="134-arıza-güvenliğini-failsafe-ayarla">13.4 Arıza güvenliğini
@@ -773,12 +1363,15 @@ Pico'yu korur.</p>
 <li>Böylece kumanda sinyali kesilirse alıcı 'kumanda kapalı' gönderir.
 Pico ayrıca 0,1 sn sinyal gelmezse aracı durdurur.</li>
 </ul>
+<p>Neden: Kumandanın pili biterse ya da menzil dışına çıkarsan araç
+kendi kendine durur.</p>
 <h3 id="135-tekerler-havadayken-dene">13.5 Tekerler havadayken dene</h3>
 <ul>
-<li>Thonny Shell'de ? yaz: kumanda=var ve CH1, CH2, CH5 sayıları
-görünmeli. Cubukları oynat: sayılar 1000–2000 arası değişmeli.</li>
-<li>SwA anahtarını aşağı indir: kumanda modu açılır (mod=1). Sağ çubuk
-ileri-geri: hız; sağa-sola: direksiyon.</li>
+<li>Pico'yu okul bilgisayarına bağla, Thonny'de Run, Shell'e ? yaz:
+kumanda=var ve CH1, CH2, CH5 sayıları görünmeli. Çubukları oynat, ? yaz:
+sayılar 1000–2000 arası değişmeli.</li>
+<li>Pico'yu Jetson'a geri tak. SwA anahtarını aşağı indir: kumanda modu
+açılır. Sağ çubuk ileri-geri: hız; sağa-sola: direksiyon.</li>
 <li>Kumandayı kapat: tekerler 0,1 sn içinde durmalı. Durmuyorsa aracı
 yere indirme; failsafe ayarını tekrar yap.</li>
 <li>Hız sınırı main.py'de KUMANDA_MAKS_HIZ (başta 50). Yerde ilk sürüşü
@@ -792,49 +1385,81 @@ kumandayla sürülüyor. · Kumanda kapanınca araç duruyor.</p>
 ve yazılım: aracı otonom çalıştır</h2>
 <p>Kamerayı kalibre et, renkleri ve tabelaları öğret, pistte dene,
 yarışmaya hazırla. Süre: Yarışmaya kadar.</p>
-<p>Aletler: Bant ve metre (kalibrasyon için), Yerel test pisti, Ekran
-(pencereleri görmek için).</p>
-<h3 id="141-kamerayı-kalibre-et">14.1 Kamerayı kalibre et</h3>
+<p>Aletler: Bant ve metre (kalibrasyon için), Yerel test pisti, Ekran,
+klavye, fare (pencereleri görmek için).</p>
+<h3 id="141-pencere-açan-programlar-için-jetsona-ekran-tak">14.1 Pencere
+açan programlar için Jetson'a ekran tak</h3>
 <ul>
-<li>Kameranın tam altındaki noktayı yere işaretle.</li>
-<li>Dört noktaya bant yapıştır: 20 cm sol + 30 cm ileri, 20 cm sağ + 30
-cm ileri, 20 cm sağ + 80 cm ileri, 20 cm sol + 80 cm ileri.</li>
-<li>Dört noktaya sırayla tıkla, s tuşuna bas. Kuşbakışı pencerede
-şeritler paralel görünmeli.</li>
-</ul>
-<div class="sourceCode" id="cb8"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> kalibrasyon.py</span></code></pre></div>
-<h3
-id="142-renkleri-ve-tabelaları-öğret-yarışma-salonunda-tekrarla">14.2
-Renkleri ve tabelaları öğret (yarışma salonunda tekrarla)</h3>
-<ul>
-<li>Renk ayarında çıkan sayıları ayarlar.py'deki ilgili satıra yaz (VS
-Code ile).</li>
-<li>Her tabeladan 2–3 şablon kaydet.</li>
+<li>Kalibrasyon, renk ayarı ve şablon kaydı pencere açar. Jetson'a
+DisplayPort ekran, klavye ve fare tak. Jetson'da Ctrl + Alt + T ile
+terminal aç, komutları orada çalıştır.</li>
+<li>Her komuttan önce klasöre gir:</li>
 </ul>
 <div class="sourceCode" id="cb9"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> renk_ayar.py turuncu     <span class="co"># sari, kirmizi, yesil, mavi, beyaz</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sablon_kaydet.py yaya    <span class="co"># hemzemin, tumsek, sollama_serbest, cikmaz_yol, park</span></span></code></pre></div>
-<h3 id="143-pistte-dene">14.3 Pistte dene</h3>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span></code></pre></div>
+<p>Neden: ssh ile bağlıyken pencereler dizüstünde görünmez. Ekransız
+çalışmak gerekiyorsa --kayit ile resim kaydedip sonra bakarsın.</p>
+<h3 id="142-kamerayı-kalibre-et">14.2 Kamerayı kalibre et</h3>
 <ul>
-<li>Butona bas: araç yeşil ışığı bekler, sonra gider. Ekran açıkken q
-tuşu programı kapatır.</li>
-<li>Hızları ve mesafeleri ayarlar.py'de küçük adımlarla değiştir, her
-değişiklikten sonra dene.</li>
+<li>Aracı düz zemine koy. Kameranın tam altındaki noktayı yere
+işaretle.</li>
+<li>Dört noktaya bant yapıştır: 20 cm sol + 30 cm ileri, 20 cm sağ + 30
+cm ileri, 20 cm sağ + 80 cm ileri, 20 cm sol + 80 cm ileri.</li>
+<li>Programı çalıştır. Açılan pencerede dört banda aynı sırayla tıkla, s
+tuşuna bas. Kuşbakışı pencerede şeritler paralel görünmeli.</li>
 </ul>
 <div class="sourceCode" id="cb10"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span>           <span class="co"># ne gördüğünü ve kararını ekranda gösterir</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span> <span class="at">--kayit</span>   <span class="co"># ayrıca kayit/ klasörüne yazar</span></span></code></pre></div>
-<h3 id="144-yarışma-modu-jetson-açılınca-kendiliğinden-başlasın">14.4
-Yarışma modu (Jetson açılınca kendiliğinden başlasın)</h3>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> kalibrasyon.py</span></code></pre></div>
+<p>Neden: Kod, görüntüdeki bir pikselin yerde kaç cm ötede olduğunu bu
+dört noktadan hesaplar. Böylece 'geçide 15 cm kala dur' gibi kuralları
+uygulayabilir.</p>
+<h3
+id="143-renkleri-ve-tabelaları-öğret-yarışma-salonunda-tekrarla">14.3
+Renkleri ve tabelaları öğret (yarışma salonunda tekrarla)</h3>
+<ul>
+<li>renk_ayar.py çubuklu bir pencere açar. Nesneyi kameraya göster,
+maske penceresinde yalnız o nesne beyaz kalana kadar çubukları kaydır. p
+tuşuna bas: sayılar terminale yazılır. O sayıları ayarlar.py'deki aynı
+adlı satıra yaz (ör. TURUNCU = ...).</li>
+<li>sablon_kaydet.py ile her tabeladan 2–3 şablon kaydet: tabelayı
+kameranın 40–80 cm önüne koy, pencerede fareyle tabelanın etrafına kutu
+çiz, Enter'a bas. Farklı uzaklık ve açıdan 2–3 kez tekrarla.</li>
+</ul>
 <div class="sourceCode" id="cb11"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp otonom.service /etc/systemd/system/</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable otonom.service</span></code></pre></div>
-<p>Dikkat: Kapatmak için: sudo systemctl disable --now
-otonom.service</p>
-<h3 id="145-yarış-öncesi-kontrol-listesi">14.5 Yarış öncesi kontrol
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> renk_ayar.py turuncu     <span class="co"># sari, kirmizi, yesil, mavi, beyaz</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sablon_kaydet.py yaya    <span class="co"># hemzemin, tumsek, sollama_serbest, cikmaz_yol, park</span></span></code></pre></div>
+<p>Neden: Salonun ışığı renkleri değiştirir. Yarışma salonunda yeniden
+öğretmek, aracın tabelaları ve engelleri doğru tanımasını sağlar.</p>
+<h3 id="144-pistte-dene">14.4 Pistte dene</h3>
+<ul>
+<li>Programı çalıştır. Butona bas: araç yeşil ışığı bekler, sonra gider.
+Ekran açıkken q tuşu programı kapatır, b tuşu buton yerine geçer.</li>
+<li>Hızları ve mesafeleri ayarlar.py'de küçük adımlarla değiştir (ör.
+HIZ_DUZ 60 → 55), kaydet, programı yeniden çalıştır, dene.</li>
+</ul>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span>           <span class="co"># ne gördüğünü ve kararını ekranda gösterir</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span> <span class="at">--kayit</span>   <span class="co"># ayrıca kayit/ klasörüne yazar</span></span></code></pre></div>
+<p>Neden: Her seferinde tek sayıyı değiştirirsen neyin işe yaradığını
+anlarsın. Birden çok sayı değiştirirsen hangisinin sorun çıkardığını
+bulamazsın.</p>
+<h3 id="145-yarışma-modu-jetson-açılınca-kendiliğinden-başlasın">14.5
+Yarışma modu (Jetson açılınca kendiliğinden başlasın)</h3>
+<ul>
+<li>Terminalde (ssh ya da Jetson'da) sırayla:</li>
+</ul>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp otonom.service /etc/systemd/system/</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable otonom.service</span></code></pre></div>
+<p>Neden: Yarışta ekran ve klavye yok. Bu ayar sayesinde ana şalteri
+açınca program kendiliğinden başlar, LED yanar, butona basınca araç
+hazır olur.</p>
+<p>Dikkat: Kapatmak için: sudo systemctl disable --now otonom.service.
+Servis açıkken test_donanim.py ya da Thonny Pico'ya bağlanamaz; önce
+servisi durdur: sudo systemctl stop otonom.service</p>
+<h3 id="146-yarış-öncesi-kontrol-listesi">14.6 Yarış öncesi kontrol
 listesi</h3>
 <ul>
 <li>Wi-Fi kartı takılı değil (zarfta, hakeme gösterilebilir).</li>
