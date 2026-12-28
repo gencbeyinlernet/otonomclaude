@@ -307,13 +307,43 @@ def jetson():
     return s.svg("Jetson bağlantı noktaları")
 
 
+def yerlesim():
+    """Iki katin ustten gorunusu: hangi parca nereye. Olcekli degil."""
+    s = Sema(1060, 800)
+    s.notu(20, 30, "Yerleşim planı · üstten bakış · ÖN yukarıda", "#0c1a33", 17, True)
+    s.notu(20, 52, "Plaka 270 mm boy × 120,5 mm en (Hiwonder ölçüsü, tekerler hariç). Ölçekli değil; parçayı en yakın vida deliğine göre yerleştir.", "#475569", 13)
+    for x0, ad in ((50, "ALT KAT"), (600, "ÜST KAT")):
+        s.kutular.append((x0, 90, 410, 600, ad, "ARKA", "#94a3b8", ()))
+        s.notu(x0 + 205, 84, "ÖN", "#0c1a33", 14, True, True)
+        for wx, wy in ((x0 - 32, 130), (x0 + 416, 130), (x0 - 32, 560), (x0 + 416, 560)):
+            s.kutular.append((wx, wy, 26, 90, "", "", "#1f2937", ()))
+    # alt kat
+    s.kutu("srv", 175, 130, 160, 60, "Servo", "şasiyle takılı", RENK["tur"])
+    s.kutu("ube", 70, 210, 150, 60, "UBEC", "servoya yakın", RENK["mor"])
+    s.kutu("bat", 150, 290, 190, 130, "Batarya", "ortada, cırt bantla", "#334155")
+    s.kutu("ana", 350, 290, 100, 130, "Ana kablo", "sigorta + Y", RENK["kir"])
+    s.kutu("sur", 110, 450, 290, 80, "Motor sürücü", "1. araç: Pololu · 2. araç: iki BTS7960", "#0c1a33")
+    s.kutu("ms", 65, 560, 140, 70, "Sol motor", "arkadan bakınca", RENK["gri"])
+    s.kutu("mg", 305, 560, 140, 70, "Sağ motor", "arkadan bakınca", RENK["gri"])
+    # ust kat
+    s.kutu("kam", 740, 130, 130, 60, "Kamera", "direkte, öne bakar", RENK["mav"])
+    s.kutu("jet", 620, 230, 210, 190, "Jetson", "100 × 79 mm, uzun kenar boyuna", "#16a34a")
+    s.kutu("pic", 845, 230, 150, 85, "Pico", "Jetson'un yanında", "#15803d")
+    s.kutu("sev", 845, 335, 150, 85, "Dönüştürücü", "Pico'nun önünde", RENK["v33"])
+    s.kutu("pan", 680, 560, 250, 100, "Kontrol paneli", "ANA · MOTOR · buton · LED", RENK["kir"])
+    s.notu(20, 725, "Tekerler (siyah) dönerken hiçbir kabloya değmemeli. Batarya en ağır parça: altta ve ortada olursa araç virajda devrilmez.", "#475569", 13)
+    s.notu(20, 750, "Alt kattan üst kata plakanın deliklerinden geçen kablolar: Jetson DC fişi, servo sinyali ve −, sürücü sinyalleri, motor şalteri kabloları.", "#475569", 13)
+    s.notu(20, 775, "Kontrol paneli arkada: hakem aracın arkasından şalterlere ve butona kolayca ulaşır.", "#475569", 13)
+    return s.svg("Yerleşim planı")
+
+
 def hepsi():
     kul = {4: ("#f97316", "sol motor"), 5: ("#ca8a04", "sol motor"), 6: ("#16a34a", "sol motor"), 9: ("#f97316", "sağ motor"),
            10: ("#ca8a04", "sağ motor"), 11: ("#16a34a", "sağ motor"), 20: ("#f97316", "servo"), 2: ("#0f766e", "iBUS (kumanda)"),
            21: ("#f97316", "buton"), 22: ("#16a34a", "LED"), 36: ("#0891b2", "3,3 V"), 40: ("#db2777", "5 V (USB)"),
            38: ("#1f2937", "GND"), 18: ("#1f2937", "GND"), 23: ("#1f2937", "GND")}
     return {"guc": guc(), "pololu": pololu(), "bts": bts(), "bts_guc": bts_guc(), "servo": servo(), "buton": buton(),
-            "flysky": flysky(), "jetson": jetson(), "pico": pico_pinleri(kul)}
+            "flysky": flysky(), "jetson": jetson(), "yerlesim": yerlesim(), "pico": pico_pinleri(kul)}
 
 
 CSS = """.sema{width:100%;height:auto;display:block;border-radius:16px;box-shadow:var(--sh)}

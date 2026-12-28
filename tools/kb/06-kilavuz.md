@@ -1,4 +1,4 @@
-# Adım adım kurulum kılavuzu (Bölüm 0–14)
+# Adım adım kurulum kılavuzu (Bölüm 0–15)
 Sitede: kilavuz.html. Bölümler bu sırayla yapılır.
 
 ## Bölüm 0: Önce bunu oku: araç nasıl çalışır?
@@ -80,7 +80,7 @@ Neden: Montajda 'bu ne?' diye durmamak için. Yanlış parçayı yanlış yere t
 |---|---|---|---|---|---||
 | Hiwonder Ackermann şasi (servolu) | 2 | 1 | 1 | — | Gövde, tekerler, ön direksiyon servosu |
 | Jetson Orin Nano Super kiti (+19 V adaptör) | 2 | 1 | 1 | — | Beyin. Adaptör yalnız masada kullanılır |
-| WD SN580 500 GB NVMe SSD | 2 | 1 | 1 | — | Jetson'un diski |
+| 500 GB M.2 NVMe SSD (gelen: Kingston NV3) | 2 | 1 | 1 | — | Jetson'un diski |
 | Arducam B0200 USB kamera | 2 | 1 | 1 | — | Göz |
 | JGB37-520 motor (enkodersiz) | 6 | 2 | 2 | 2 | Arka tekerleri döndürür |
 | Raspberry Pi Pico | 3 | 1 | 1 | 1 | Motor ve servo sinyali, buton, LED |
@@ -608,6 +608,7 @@ Kontrol listesi: Thonny kurulu. · Shell'de >>> ve MicroPython yazıyor. · Pico
 Aletler: Multimetre, Küçük yıldız ve düz tornavida, Şasi kutusundan çıkan alyen anahtarları, Yan keski, Kablo soyucu (yoksa dikkatle maket bıçağı), Maskeleme bandı + kalem (etiket için), Havya ve lehim.
 
 ### 6.1 Ölç
+- Bilinen: plaka 270 mm boy, 120,5 mm en (Hiwonder ölçüsü). Tekerler plakanın dışına taştığı için aracın toplam eni bundan büyüktür; bunu sen ölçeceksin.
 - Şeritle ya da cetvelle ölç ve not al: genişlik (iki arka tekerin dış yüzleri arası), uzunluk (en ön ile en arka), yükseklik (yerden en üst noktaya).
 - Kural: araç 20 cm (en) × 30 cm (boy) kutuya sığmalı, yükseklik en fazla 25 cm, teker çapı en fazla 10 cm.
 
@@ -625,7 +626,7 @@ Dikkat: Genişlik 20 cm'yi aşıyorsa dur: montaja geçmeden önce bize yaz, ç�
 Neden: Şasinin motorlarının arkasında enkoder (dönüş sayan sensör) var. Kural: kameradan başka sensör yasak. Bu yüzden enkodersiz aynı boy motorlarla değiştiriyoruz.
 
 ### 6.4 JGB37 motorları tak
-- Motorun etiketinde 12 V ve 320 RPM (ya da sipariş ettiğin değer) yazdığını kontrol et. 4 motorun hepsi aynı olmalı.
+- Motorun etiketinde 12 V ve 320 RPM (ya da sipariş ettiğin değer) yazdığını kontrol et. Her araçta 2 motor var; ikisi de aynı model olmalı.
 - Motorun kablosu yoksa iki lehim ucuna ≈25 cm kırmızı ve siyah kablo lehimle. Gövdede + işareti varsa kırmızıyı oraya; yoksa önemli değil, yön yazılımdan düzeltilir.
 - Motoru eski motorun yerine aynı vidalarla tak. Tekeri D kesitli mile, düz tarafı vidaya bakacak şekilde oturt, vidasını sık.
 - Kabloların ucuna maskeleme bandıyla 'SOL' ve 'SAĞ' yaz (araca ARKADAN bakarken sol/sağ).
@@ -644,20 +645,25 @@ Bataryayı, ana kabloyu ve XT60 Y'leri yerleştir; her kolun voltajını ölç. 
 
 Aletler: Multimetre, Cırt cırt bant, Kablo bağı.
 
-### 7.1 Bataryayı yerleştir
+### 7.1 Yerleşim planına bak
+- Bölüm 15'teki yerleşim planını ve kendi aracının tam kablo listesini yazdır, yanında tut. Bu bölümden Bölüm 11'e kadar her kabloyu takınca listede işaretle.
+
+Neden: Bütün kabloları tek listede görmek, hangi parçanın nereye konduğunu ve hangi kablonun nereden geçtiğini baştan planlamanı sağlar.
+
+### 7.2 Bataryayı yerleştir
 - Bataryayı alt katın ortasına koy, cırt cırt bantla sabitle. XT60 fişi kolay sökülecek yöne baksın.
 - 2200 ve 4200 mAh'ı ayrı ayrı yerleştirip dene: hangisi rahat sığıyor, not al.
 - Şimdilik bataryayı takma.
 
 Neden: Batarya en ağır parçadır. Ortada ve altta olursa araç virajda devrilmez.
 
-### 7.2 Ana kabloyu ve Y'leri yerleştir
+### 7.3 Ana kabloyu ve Y'leri yerleştir
 - Ana kabloyu bataryanın yanına koy. Şalteri şimdilik bantla sabitle; panel Bölüm 11'de.
 - Ana kablonun dişi çıkışına 1. XT60 Y'nin erkek girişini tak. Y'nin bir dişi çıkışına 2. XT60 Y'yi tak. Böylece 3 boş dişi çıkış olur: motor kolu, Jetson kolu, UBEC kolu.
 
 Neden: Tek bataryadan üç ayrı cihaz beslenir. Y kablolar gücü lehimsiz böler; bir kol sorun çıkarırsa onu söküp diğerlerini çalıştırabilirsin.
 
-### 7.3 Voltajı ölç (cihazlar takılı değilken)
+### 7.4 Voltajı ölç (cihazlar takılı değilken)
 - Ana şalter kapalı. Bataryayı ana kablonun girişine tak.
 - Ana şalteri aç. Multimetreyle (V⎓ 20 V) her boş Y çıkışını ölç: 11,1–12,6 V görmelisin. Başında − işareti görürsen probları ters tutmuşsundur.
 - Ana şalteri kapat: hiçbir çıkışta voltaj olmamalı.
@@ -1004,3 +1010,128 @@ Dikkat: Kapatmak için: sudo systemctl disable --now otonom.service. Servis aç�
 - Ana şalter açılınca program kendiliğinden başlıyor, LED yanıyor; butona basınca araç ışığı bekliyor.
 
 Kontrol listesi: Kalibrasyonda şeritler paralel. · Renk ve tabela şablonları kaydedildi. · Yerel pistte bir tur tamamlandı. · Servis açılışta başlıyor. · Yarış öncesi kontrol listesi tamam.
+
+## Bölüm 15: Ek: Yerleşim planı ve tam kablo listesi
+
+Hangi parça şasinin neresine konur, her kablo nereden nereye gider: iki araç için tek sayfada. Yazdır, takarken işaretle. Süre: Montaj boyunca.
+
+Aletler: Bu sayfanın çıktısı, Kalem (takılan kabloyu işaretlemek için).
+
+### 15.1 Önce yerleşimi gör
+- Şasiyi önüne, ön tarafı (servo olan taraf) karşına bakacak şekilde koy. Şemada ÖN yukarıdadır.
+- Alt kat: önde servo (şasiyle takılı gelir) ve UBEC; ortada batarya ve ana kablo; arkada motor sürücü ve iki motor.
+- Üst kat: önde kamera direği; ortada Jetson; Jetson'un yanında Pico ve seviye dönüştürücü; arkada kontrol paneli.
+- Plaka ölçüsü (Hiwonder): 270 mm boy, 120,5 mm en, 2 mm alüminyum. Arka kısım (uzun yarıklı taraf) geniş, ön kısım (servo tarafı, sivri uçlu) daha dardır.
+- Jetson geliştirme kiti 100 × 79 mm'dir. Uzun kenarı aracın boyuna gelecek şekilde koy: yanda ≈40 mm boşluk kalır; Pico (21 × 51 mm) ve dönüştürücü buraya sığar.
+- Parçayı plakanın en yakın vida deliğine göre yerleştir. Delik tutmazsa köpük bant ya da kablo bağı kullan; plakayı delme.
+
+Neden: Ağır parçalar (batarya) altta ve ortada olursa araç devrilmez. Motor sürücü motorlara yakın olursa kalın motor kabloları kısa kalır. Pico Jetson'un yanında olursa USB kablosu kısa olur, sinyal kabloları tekerlere uzanmaz.
+
+### 15.2 Kablo sırası
+- Kabloları bu sırayla tak: önce güç (G), sonra motor (M), sonra Pico beslemesi (P), sonra sinyal (S), servo (V), buton (B), LED (L), en son USB (U).
+- Her kabloyu taktıktan sonra tabloda o satırın No'sunu kalemle işaretle. Bütün satırlar işaretlenmeden bataryayı takma.
+
+Neden: Güç kabloları kalın ve serttir; önce onlar yerleşir, ince jumper'lar sonra üstten geçer. İşaretlemek, bir kabloyu unutmanı ya da iki kez takmanı önler.
+
+### 15.3 1. araç (Pololu): tam kablo listesi
+- Bütün kablolar bunlar; başka kablo yok. Batarya bu sırada takılı olmasın.
+
+| No | Nereden (parça · uç) | Nereye (parça · uç) | Kablo | Bölüm |
+|---|---|---|---|---||
+| G1 | Batarya · dişi XT60 | Ana kablo · erkek XT60 girişi | Bataryanın kendi kablosu | 7 |
+| G2 | Ana kablo · dişi XT60 çıkışı (sigorta + ana şalter içinde) | XT60 Y-1 · erkek giriş | Fiş fişe | 7 |
+| G3 | XT60 Y-1 · dişi çıkış A | XT60 Y-2 · erkek giriş | Fiş fişe | 7 |
+| G4 | XT60 Y-2 · dişi çıkış A | Jetson kolu · erkek XT60 → 4 A sigorta → DC fiş → Jetson DC girişi | 16 AWG, Bölüm 2 | 10 |
+| G5 | XT60 Y-2 · dişi çıkış B | UBEC · erkek XT60 girişi | UBEC'in kendi kablosu | 9 |
+| G6 | XT60 Y-1 · dişi çıkış B | Motor kolu · erkek XT60 → motor şalteri → Pololu VIN (+) ve GND (−) klemensi | 16 AWG, Bölüm 2 | 8 |
+| M1 | Sol motor · iki kablo | Pololu · M1A ve M1B klemensi | Motorun kablosu | 8 |
+| M2 | Sağ motor · iki kablo | Pololu · M2A ve M2B klemensi | Motorun kablosu | 8 |
+| S1 | Pico GP2 (pin 4) | Pololu · M1INA | Dişi-dişi jumper | 8 |
+| S2 | Pico GP3 (pin 5) | Pololu · M1INB | Dişi-dişi jumper | 8 |
+| S3 | Pico GP4 (pin 6) | Pololu · M1PWM | Dişi-dişi jumper | 8 |
+| S4 | Pico GP6 (pin 9) | Pololu · M2INA | Dişi-dişi jumper | 8 |
+| S5 | Pico GP7 (pin 10) | Pololu · M2INB | Dişi-dişi jumper | 8 |
+| S6 | Pico GP8 (pin 11) | Pololu · M2PWM | Dişi-dişi jumper | 8 |
+| S7 | Pico 3V3(OUT) (pin 36) | Pololu · VDD (kumanda takılıysa 3V3-Y ile) | Dişi-dişi jumper | 8 |
+| S8 | Pico GND (pin 38) | Pololu · GND (sol kenardaki küçük pin) | Dişi-dişi jumper | 8 |
+| V1 | Pico GP15 (pin 20) | Servo fişi · sinyal (turuncu/sarı/beyaz) | Erkek-dişi jumper | 9 |
+| V2 | UBEC çıkış fişi · + (orta, kırmızı) | Servo fişi · + (orta, kırmızı) | Erkek-erkek jumper | 9 |
+| V3 | Servo fişi · − + UBEC fişi · − | Pico GND (pin 18) | Servo-GND-Y | 9 |
+| B1 | Buton · bir ayak | Pico GP16 (pin 21) | Bölüm 2'deki buton kablosu | 11 |
+| B2 | Buton · diğer ayak | Pico GND (pin 23) | Bölüm 2'deki buton kablosu | 11 |
+| L1 | LED · uzun bacak (+), 330 Ω dirençli | Pico GP17 (pin 22) | Bölüm 2'deki LED kablosu | 11 |
+| L2 | LED · kısa bacak (−) | Pico GND (pin 28) | Bölüm 2'deki LED kablosu | 11 |
+| U1 | Pico · micro USB | Jetson · USB-A | Micro USB veri kablosu | 10 |
+| U2 | Kamera · USB | Jetson · USB-A | Kameranın kablosu | 10 |
+
+Dikkat: Kumandayı (antrenman) kullanacaksan alıcı kabloları Bölüm 13'tedir. Yarışta alıcı sökülür.
+
+### 15.4 2. araç (BTS7960): tam kablo listesi
+- Bütün kablolar bunlar; başka kablo yok. Batarya bu sırada takılı olmasın.
+
+| No | Nereden (parça · uç) | Nereye (parça · uç) | Kablo | Bölüm |
+|---|---|---|---|---||
+| G1 | Batarya · dişi XT60 | Ana kablo · erkek XT60 girişi | Bataryanın kendi kablosu | 7 |
+| G2 | Ana kablo · dişi XT60 çıkışı (sigorta + ana şalter içinde) | XT60 Y-1 · erkek giriş | Fiş fişe | 7 |
+| G3 | XT60 Y-1 · dişi çıkış A | XT60 Y-2 · erkek giriş | Fiş fişe | 7 |
+| G4 | XT60 Y-2 · dişi çıkış A | Jetson kolu · erkek XT60 → 4 A sigorta → DC fiş → Jetson DC girişi | 16 AWG, Bölüm 2 | 10 |
+| G5 | XT60 Y-2 · dişi çıkış B | UBEC · erkek XT60 girişi | UBEC'in kendi kablosu | 9 |
+| G6 | XT60 Y-1 · dişi çıkış B | Motor kolu · erkek XT60 → motor şalteri → dişi XT60 | 16 AWG, Bölüm 2 | 8 |
+| G7 | Motor kolu · dişi XT60 | XT60 Y-3 · erkek giriş | Fiş fişe | 8 |
+| G8 | XT60 Y-3 · dişi çıkış A | Sol BTS · B+ (kırmızı) ve B− (siyah) | Kısa XT60 kablo, Bölüm 2 | 8 |
+| G9 | XT60 Y-3 · dişi çıkış B | Sağ BTS · B+ (kırmızı) ve B− (siyah) | Kısa XT60 kablo, Bölüm 2 | 8 |
+| M1 | Sol motor · iki kablo | Sol BTS · M+ ve M− | Motorun kablosu | 8 |
+| M2 | Sağ motor · iki kablo | Sağ BTS · M+ ve M− | Motorun kablosu | 8 |
+| P1 | Pico 3V3(OUT) (pin 36) | Dönüştürücü 1 LV ve dönüştürücü 2 LV | 3V3-Y (2 uç) | 8 |
+| P2 | Pico VBUS (pin 40) | Dönüştürücü 1 HV, dönüştürücü 2 HV, sol BTS VCC, sağ BTS VCC (5. uç: alıcı +) | 5V-Y (5 uç) | 8 |
+| P3 | Pico GND (pin 3) | Dönüştürücü 1 · GND | Dişi-dişi jumper | 8 |
+| P4 | Pico GND (pin 8) | Dönüştürücü 2 · GND | Dişi-dişi jumper | 8 |
+| P5 | Pico GND (pin 13) | Sol BTS · GND | Dişi-dişi jumper | 8 |
+| P6 | Pico GND (pin 38) | Sağ BTS · GND | Dişi-dişi jumper | 8 |
+| S1 | Pico GP2 (pin 4) → dönüştürücü 1 LV1 | Dönüştürücü 1 HV1 → sol BTS RPWM | 2 dişi-dişi jumper | 8 |
+| S2 | Pico GP3 (pin 5) → dönüştürücü 1 LV2 | Dönüştürücü 1 HV2 → sol BTS LPWM | 2 dişi-dişi jumper | 8 |
+| S3 | Pico GP4 (pin 6) → dönüştürücü 1 LV3 | Dönüştürücü 1 HV3 → sol BTS R_EN + L_EN | Jumper + EN-Y | 8 |
+| S4 | Pico GP6 (pin 9) → dönüştürücü 2 LV1 | Dönüştürücü 2 HV1 → sağ BTS RPWM | 2 dişi-dişi jumper | 8 |
+| S5 | Pico GP7 (pin 10) → dönüştürücü 2 LV2 | Dönüştürücü 2 HV2 → sağ BTS LPWM | 2 dişi-dişi jumper | 8 |
+| S6 | Pico GP8 (pin 11) → dönüştürücü 2 LV3 | Dönüştürücü 2 HV3 → sağ BTS R_EN + L_EN | Jumper + EN-Y | 8 |
+| V1 | Pico GP15 (pin 20) | Servo fişi · sinyal (turuncu/sarı/beyaz) | Erkek-dişi jumper | 9 |
+| V2 | UBEC çıkış fişi · + (orta, kırmızı) | Servo fişi · + (orta, kırmızı) | Erkek-erkek jumper | 9 |
+| V3 | Servo fişi · − + UBEC fişi · − | Pico GND (pin 18) | Servo-GND-Y | 9 |
+| B1 | Buton · bir ayak | Pico GP16 (pin 21) | Bölüm 2'deki buton kablosu | 11 |
+| B2 | Buton · diğer ayak | Pico GND (pin 23) | Bölüm 2'deki buton kablosu | 11 |
+| L1 | LED · uzun bacak (+), 330 Ω dirençli | Pico GP17 (pin 22) | Bölüm 2'deki LED kablosu | 11 |
+| L2 | LED · kısa bacak (−) | Pico GND (pin 28) | Bölüm 2'deki LED kablosu | 11 |
+| U1 | Pico · micro USB | Jetson · USB-A | Micro USB veri kablosu | 10 |
+| U2 | Kamera · USB | Jetson · USB-A | Kameranın kablosu | 10 |
+
+Dikkat: VBUS 5 V'tur: yalnız dönüştürücünün HV tarafına ve BTS VCC'lerine gider. Hiçbir GP pinine 5 V değmemeli.
+
+### 15.5 Pico'nun her pini: hangi araçta neye gider
+- Kablo takarken Pico'yu USB yukarıda tut: sol kenar yukarıdan aşağı 1–20, sağ kenar aşağıdan yukarı 21–40.
+
+| Pico pini | 1. araç (Pololu) | 2. araç (BTS7960) |
+|---|---|---||
+| GP1 (2) | Kumanda iBUS (yalnız antrenman) | Kumanda iBUS (yalnız antrenman) |
+| GND (3) | Kumanda dönüştürücü GND (antrenman) | Dönüştürücü 1 GND |
+| GP2 (4) | M1INA | Dön. 1 LV1 → sol RPWM |
+| GP3 (5) | M1INB | Dön. 1 LV2 → sol LPWM |
+| GP4 (6) | M1PWM | Dön. 1 LV3 → sol EN |
+| GND (8) | Alıcı − (antrenman) | Dönüştürücü 2 GND |
+| GP6 (9) | M2INA | Dön. 2 LV1 → sağ RPWM |
+| GP7 (10) | M2INB | Dön. 2 LV2 → sağ LPWM |
+| GP8 (11) | M2PWM | Dön. 2 LV3 → sağ EN |
+| GND (13) | — | Sol BTS GND |
+| GND (18) | Servo-GND-Y | Servo-GND-Y |
+| GP15 (20) | Servo sinyali | Servo sinyali |
+| GP16 (21) | Buton | Buton |
+| GP17 (22) | LED + | LED + |
+| GND (23) | Buton | Buton |
+| GND (28) | LED − | LED − |
+| 3V3(OUT) (36) | Pololu VDD | 3V3-Y → iki dönüştürücü LV |
+| GND (38) | Pololu GND | Sağ BTS GND |
+| VBUS (40) | 5V-Y → kumanda (antrenman) | 5V-Y → iki dönüştürücü HV, iki BTS VCC |
+| Diğer pinler | Boş | Boş |
+
+Neden: Bir pine yalnız bir kablo takılır. Bir pinden birden çok yere gidiyorsa Bölüm 2'deki Y jumper kullanılır.
+
+Kontrol listesi: Parçalar yerleşim planındaki yerinde. · Tablodaki bütün satırlar işaretlendi. · Hiçbir kablo tekere ya da direksiyon koluna değmiyor. · Pico pin tablosu ile kablolar tek tek karşılaştırıldı.

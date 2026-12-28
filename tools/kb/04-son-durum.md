@@ -8,7 +8,7 @@ Takım: Rize Borsa İstanbul MTAL, Bilişim Teknolojileri. Hedef: MEB Robot Yar�
 |---|---|---|
 | Hiwonder Ackermann şasi | Gövde ve direksiyon; LD-1501MG servo ile gelir | 2 (alındı) |
 | NVIDIA Jetson Orin Nano Super Developer Kit 8 GB | Kamera görüntüsünü işler, karar verir (67 TOPS) | 2 |
-| 500 GB NVMe SSD, M.2 2280 (WD SN580) | İşletim sistemi ve modeller; Jetson'un altına takılır | 2 |
+| 500 GB NVMe SSD, M.2 2280 (gelen: Kingston NV3) | İşletim sistemi ve modeller; Jetson'un altına takılır | 2 |
 | Arducam B0200 (Sony IMX291, 1080p, ≈100°, USB UVC) | Aracın tek sensörü | 2 (+1 yedek önerilir) |
 | JGB37-520 12 V ≈320 RPM enkodersiz motor (6 mm D mil) | Arka tekerler | 6 (4 takılı + 2 yedek) |
 | LD-1501MG servo (17 kg·cm, metal dişli, 6–8,4 V) | Ön tekerleri çevirir | şasiyle gelir |
@@ -123,7 +123,11 @@ Kamera →USB→ Jetson →USB→ Pico →PWM→ motor sürücü + servo. Pinler
 8. Buton ve LED'i dene. Batarya 10,5 V'a inince şarja al.
 9. Hepsi tamamsa yerel pistte ilk sürüş.
 
-## 7. Ölçü durumu (şasi fotoğrafından tahmin)
+## 7. Ölçü durumu
+
+Hiwonder'ın verdiği plaka ölçüsü: 270 mm boy, 120,5 mm en, 2 mm alüminyum, 126 g. Tekerli toplam en ve yükseklik araç üzerinde ölçülecek.
+
+Tahmini ölçüler (fotoğraftan):
 
 | Ölçü | Araç (tahmini) | Sınır | Durum |
 |---|---|---|---|
@@ -176,7 +180,7 @@ Sitede her parçanın animasyonu ve görseli var (Parçalar bölümü).
 - Bağlantı: Güç: 4 A sigorta → DC jak 5,5 × 2,5 (iç uç +) → giriş 9–20 V. Kamera ve Pico USB ile bağlanır.
 - Dikkat: DC jakı takmadan önce multimetreyle ölç: iç uç + olmalı. Ekran için DisplayPort kullan (HDMI yok).
 
-### 3. 500 GB NVMe SSD (WD SN580) (Adım 7, 2 adet)
+### 3. 500 GB NVMe SSD (gelen: Kingston NV3) (Adım 7, 2 adet)
 
 - Nedir: NVMe M.2 2280 hızlı depolama.
 - Ne işe yarar: İşletim sistemi (JetPack), yazılım ve yapay zekâ modelleri burada durur. microSD'den çok daha hızlı ve dayanıklı.
