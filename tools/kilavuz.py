@@ -425,7 +425,20 @@ cd ~/otonomclaude/kod/pico
          uyari="Önce main.py'nin SURUCU satırını araca göre düzenle (VS Code ile kod/pico/main.py). Bu sırada araç programı kapalı olmalı."),
        A("Pencereleri görmek",
          "ana.py --goster ve kalibrasyon.py pencere açar. Pencereler ssh'ta görünmez; bunlar için Jetson'a ekran tak, programı Jetson'un kendi terminalinde (Ctrl + Alt + T) çalıştır.",
-         "Ekransız denemede --kayit kullan: görüntüler kayit/ klasörüne yazılır; sonra VS Code'da kayit klasöründeki resimlere tıklayıp bakarsın.")],
+         "Ekransız denemede --kayit kullan: görüntüler kayit/ klasörüne yazılır; sonra VS Code'da kayit klasöründeki resimlere tıklayıp bakarsın.",
+         "Ekran takmadan Jetson'un masaüstünü görmek istersen bir sonraki adımdaki NoMachine'i kur."),
+       A("Uzak masaüstü: NoMachine ile Jetson'u kendi bilgisayarından kullan",
+         "NoMachine ücretsiz bir uzak masaüstü programıdır: Jetson'un ekranını bilgisayarında bir pencerede görürsün, fare ve klavyeyle kullanırsın. İki tarafa da kurulur: Windows bilgisayara ve Jetson'a.",
+         "1) Windows bilgisayara: tarayıcıda nomachine.com → Download → Windows sürümünü indir, kur (Next → kabul et → Install), bilgisayarı yeniden başlat.",
+         "2) Jetson için dosyayı indir: aynı sitede 'NoMachine for ARM' bölümüne gir, 'NoMachine for Linux ARMv8 DEB' (arm64, .deb uzantılı) dosyasını indir. Jetson'un işlemcisi ARM'dır; normal Linux (x86_64) dosyası Jetson'da çalışmaz.",
+         "3) Dosyayı Jetson'a gönder: Windows'ta İndirilenler klasöründe adres çubuğuna powershell yaz, Enter. Açılan pencereye aşağıdaki ilk satırı yaz (Jetson USB-C kabloyla bağlı olmalı), şifreni sorarsa yaz.",
+         "4) Jetson'a bağlan ve kur: ikinci ve üçüncü satırları yaz. Kurulum bitince NoMachine Jetson'da kendiliğinden çalışır ve her açılışta başlar.",
+         "5) Windows'ta NoMachine'i aç → Add (ya da + simgesi) → Host: 192.168.55.1, Port: 4000, Protocol: NX → Connect. Kullanıcı adı otonom ve şifreni yaz. Jetson'un masaüstü açılır.",
+         kod="""scp nomachine_*_arm64.deb otonom@192.168.55.1:~
+ssh otonom@192.168.55.1
+sudo dpkg -i ~/nomachine_*_arm64.deb""",
+         neden="Kalibrasyon, renk ayarı ve şablon kaydı pencere açar. NoMachine ile bunları ekran, klavye ve fare taşımadan dizüstünden yaparsın. USB-C kablo üzerinden bağlandığın için kablosuz bağlantı kullanılmaz.",
+         uyari="Yarışta NoMachine'le araca bağlanma: aracı yalnız başlat butonu çalıştırır. Bağlantı açılmazsa ya da siyah ekran gelirse önce Jetson'a ekran takılıyken kullanıcı adıyla giriş yapılmış mı bak; olmuyorsa ekranın fotoğrafını bize gönder.")],
       ["PowerShell'den ssh otonom@192.168.55.1 bağlanıyor.", "VS Code sol altta SSH: 192.168.55.1 yazıyor.", "ayarlar.py açılıp kaydedilebiliyor.",
        "VS Code terminalinde ls ana.py'yi gösteriyor.", "git pull çalışıyor (Ethernet ile)."])
 
@@ -718,7 +731,7 @@ bolum(14, "Pist ve yazılım: aracı otonom çalıştır", "Kamerayı kalibre et
       ["kamera", "jetson", "baslat"],
       ["Bant ve metre (kalibrasyon için)", "Yerel test pisti", "Ekran, klavye, fare (pencereleri görmek için)"],
       [A("Pencere açan programlar için Jetson'a ekran tak",
-         "Kalibrasyon, renk ayarı ve şablon kaydı pencere açar. Jetson'a DisplayPort ekran, klavye ve fare tak. Jetson'da Ctrl + Alt + T ile terminal aç, komutları orada çalıştır.",
+         "Kalibrasyon, renk ayarı ve şablon kaydı pencere açar. Jetson'a DisplayPort ekran, klavye ve fare tak ya da dizüstünden NoMachine ile bağlan (Bölüm 4). Jetson'da Ctrl + Alt + T ile terminal aç, komutları orada çalıştır.",
          "Her komuttan önce klasöre gir:",
          kod="cd ~/otonomclaude/kod/jetson",
          neden="ssh ile bağlıyken pencereler dizüstünde görünmez. Ekransız çalışmak gerekiyorsa --kayit ile resim kaydedip sonra bakarsın."),

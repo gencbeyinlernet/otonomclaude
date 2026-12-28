@@ -770,7 +770,55 @@ terminalinde (Ctrl + Alt + T) çalıştır.</li>
 <li>Ekransız denemede --kayit kullan: görüntüler kayit/ klasörüne
 yazılır; sonra VS Code'da kayit klasöründeki resimlere tıklayıp
 bakarsın.</li>
+<li>Ekran takmadan Jetson'un masaüstünü görmek istersen bir sonraki
+adımdaki NoMachine'i kur.</li>
 </ul>
+<h3
+id="411-uzak-masaüstü-nomachine-ile-jetsonu-kendi-bilgisayarından-kullan">4.11
+Uzak masaüstü: NoMachine ile Jetson'u kendi bilgisayarından kullan</h3>
+<ul>
+<li>NoMachine ücretsiz bir uzak masaüstü programıdır: Jetson'un ekranını
+bilgisayarında bir pencerede görürsün, fare ve klavyeyle kullanırsın.
+İki tarafa da kurulur: Windows bilgisayara ve Jetson'a.</li>
+<li><ol type="1">
+<li>Windows bilgisayara: tarayıcıda nomachine.com → Download → Windows
+sürümünü indir, kur (Next → kabul et → Install), bilgisayarı yeniden
+başlat.</li>
+</ol></li>
+<li><ol start="2" type="1">
+<li>Jetson için dosyayı indir: aynı sitede 'NoMachine for ARM' bölümüne
+gir, 'NoMachine for Linux ARMv8 DEB' (arm64, .deb uzantılı) dosyasını
+indir. Jetson'un işlemcisi ARM'dır; normal Linux (x86_64) dosyası
+Jetson'da çalışmaz.</li>
+</ol></li>
+<li><ol start="3" type="1">
+<li>Dosyayı Jetson'a gönder: Windows'ta İndirilenler klasöründe adres
+çubuğuna powershell yaz, Enter. Açılan pencereye aşağıdaki ilk satırı
+yaz (Jetson USB-C kabloyla bağlı olmalı), şifreni sorarsa yaz.</li>
+</ol></li>
+<li><ol start="4" type="1">
+<li>Jetson'a bağlan ve kur: ikinci ve üçüncü satırları yaz. Kurulum
+bitince NoMachine Jetson'da kendiliğinden çalışır ve her açılışta
+başlar.</li>
+</ol></li>
+<li><ol start="5" type="1">
+<li>Windows'ta NoMachine'i aç → Add (ya da + simgesi) → Host:
+192.168.55.1, Port: 4000, Protocol: NX → Connect. Kullanıcı adı otonom
+ve şifreni yaz. Jetson'un masaüstü açılır.</li>
+</ol></li>
+</ul>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> nomachine_<span class="pp">*</span>_arm64.deb otonom@192.168.55.1:~</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> otonom@192.168.55.1</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dpkg <span class="at">-i</span> ~/nomachine_<span class="pp">*</span>_arm64.deb</span></code></pre></div>
+<p>Neden: Kalibrasyon, renk ayarı ve şablon kaydı pencere açar.
+NoMachine ile bunları ekran, klavye ve fare taşımadan dizüstünden
+yaparsın. USB-C kablo üzerinden bağlandığın için kablosuz bağlantı
+kullanılmaz.</p>
+<p>Dikkat: Yarışta NoMachine'le araca bağlanma: aracı yalnız başlat
+butonu çalıştırır. Bağlantı açılmazsa ya da siyah ekran gelirse önce
+Jetson'a ekran takılıyken kullanıcı adıyla giriş yapılmış mı bak;
+olmuyorsa ekranın fotoğrafını bize gönder.</p>
 <p>Kontrol listesi: PowerShell'den ssh <a
 href="mailto:otonom@192.168.55.1">otonom@192.168.55.1</a> bağlanıyor. ·
 VS Code sol altta SSH: 192.168.55.1 yazıyor. · ayarlar.py açılıp
@@ -1278,9 +1326,9 @@ adımlarında 'doğru yöne döndü mü?' diye sorar: evetse Enter, hayırsa h
 yaz ve Enter.</li>
 <li>Motor adımına gelince motor kesme şalterini aç.</li>
 </ul>
-<div class="sourceCode" id="cb8"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> test_donanim.py</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> test_donanim.py</span></code></pre></div>
 <p>Neden: Parçaları tek tek denemek, sorun çıkarsa hangisi olduğunu
 hemen gösterir. Pistte deneseydin 'neden çalışmıyor?' sorusunun yüz
 cevabı olurdu.</p>
@@ -1404,12 +1452,13 @@ klavye, fare (pencereleri görmek için).</p>
 açan programlar için Jetson'a ekran tak</h3>
 <ul>
 <li>Kalibrasyon, renk ayarı ve şablon kaydı pencere açar. Jetson'a
-DisplayPort ekran, klavye ve fare tak. Jetson'da Ctrl + Alt + T ile
-terminal aç, komutları orada çalıştır.</li>
+DisplayPort ekran, klavye ve fare tak ya da dizüstünden NoMachine ile
+bağlan (Bölüm 4). Jetson'da Ctrl + Alt + T ile terminal aç, komutları
+orada çalıştır.</li>
 <li>Her komuttan önce klasöre gir:</li>
 </ul>
-<div class="sourceCode" id="cb9"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span></code></pre></div>
 <p>Neden: ssh ile bağlıyken pencereler dizüstünde görünmez. Ekransız
 çalışmak gerekiyorsa --kayit ile resim kaydedip sonra bakarsın.</p>
 <h3 id="142-kamerayı-kalibre-et">14.2 Kamerayı kalibre et</h3>
@@ -1421,8 +1470,8 @@ cm ileri, 20 cm sağ + 80 cm ileri, 20 cm sol + 80 cm ileri.</li>
 <li>Programı çalıştır. Açılan pencerede dört banda aynı sırayla tıkla, s
 tuşuna bas. Kuşbakışı pencerede şeritler paralel görünmeli.</li>
 </ul>
-<div class="sourceCode" id="cb10"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> kalibrasyon.py</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> kalibrasyon.py</span></code></pre></div>
 <p>Neden: Kod, görüntüdeki bir pikselin yerde kaç cm ötede olduğunu bu
 dört noktadan hesaplar. Böylece 'geçide 15 cm kala dur' gibi kuralları
 uygulayabilir.</p>
@@ -1438,9 +1487,9 @@ adlı satıra yaz (ör. TURUNCU = ...).</li>
 kameranın 40–80 cm önüne koy, pencerede fareyle tabelanın etrafına kutu
 çiz, Enter'a bas. Farklı uzaklık ve açıdan 2–3 kez tekrarla.</li>
 </ul>
-<div class="sourceCode" id="cb11"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> renk_ayar.py turuncu     <span class="co"># sari, kirmizi, yesil, mavi, beyaz</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sablon_kaydet.py yaya    <span class="co"># hemzemin, tumsek, sollama_serbest, cikmaz_yol, park</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> renk_ayar.py turuncu     <span class="co"># sari, kirmizi, yesil, mavi, beyaz</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sablon_kaydet.py yaya    <span class="co"># hemzemin, tumsek, sollama_serbest, cikmaz_yol, park</span></span></code></pre></div>
 <p>Neden: Salonun ışığı renkleri değiştirir. Yarışma salonunda yeniden
 öğretmek, aracın tabelaları ve engelleri doğru tanımasını sağlar.</p>
 <h3 id="144-pistte-dene">14.4 Pistte dene</h3>
@@ -1450,9 +1499,9 @@ Ekran açıkken q tuşu programı kapatır, b tuşu buton yerine geçer.</li>
 <li>Hızları ve mesafeleri ayarlar.py'de küçük adımlarla değiştir (ör.
 HIZ_DUZ 60 → 55), kaydet, programı yeniden çalıştır, dene.</li>
 </ul>
-<div class="sourceCode" id="cb12"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span>           <span class="co"># ne gördüğünü ve kararını ekranda gösterir</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span> <span class="at">--kayit</span>   <span class="co"># ayrıca kayit/ klasörüne yazar</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span>           <span class="co"># ne gördüğünü ve kararını ekranda gösterir</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ana.py <span class="at">--goster</span> <span class="at">--kayit</span>   <span class="co"># ayrıca kayit/ klasörüne yazar</span></span></code></pre></div>
 <p>Neden: Her seferinde tek sayıyı değiştirirsen neyin işe yaradığını
 anlarsın. Birden çok sayı değiştirirsen hangisinin sorun çıkardığını
 bulamazsın.</p>
@@ -1461,11 +1510,11 @@ Yarışma modu (Jetson açılınca kendiliğinden başlasın)</h3>
 <ul>
 <li>Terminalde (ssh ya da Jetson'da) sırayla:</li>
 </ul>
-<div class="sourceCode" id="cb13"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp otonom.service /etc/systemd/system/</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable otonom.service</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/otonomclaude/kod/jetson</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp otonom.service /etc/systemd/system/</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable otonom.service</span></code></pre></div>
 <p>Neden: Yarışta ekran ve klavye yok. Bu ayar sayesinde ana şalteri
 açınca program kendiliğinden başlar, LED yanar, butona basınca araç
 hazır olur.</p>
