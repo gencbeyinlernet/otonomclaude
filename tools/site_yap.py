@@ -636,6 +636,8 @@ def indir(kod_boy):
     govde = hero("İndir", "Dosyanın adına bas, iner. Hepsi tek seferde: <a style='color:#ffb27a' href='%s/archive/refs/heads/%s.zip'>bütün siteyi ZIP indir</a>." % (REPO, DAL), "İndir")
     govde += """<section class="band"><div class="wrap">
 <h3>Kodlar</h3><ul class="files"><li><a href="kod.zip" download><span>Arabanın bütün kodları<br><small>ZIP · Jetson + Pico + testler + kurulum rehberi</small></span><small class="sz">{kb} KB</small></a></li>
+<li><a href="Jetson_Yazilim_Kurulumu.pdf" download><span>Jetson yazılım kurulumu (PDF)<br><small>sırayla bütün komutlar, hata ve çözüm tablosu</small></span><small class="sz">PDF</small></a></li>
+<li><a href="Jetson_Yazilim_Kurulumu.docx" download><span>Jetson yazılım kurulumu (Word)<br><small>aynı belge, düzenlenebilir</small></span><small class="sz">DOCX</small></a></li>
 <li><a href="kod/pico/main.py" download><span>Pico programı (main.py)<br><small>Thonny ile Pico'ya kaydet</small></span><small class="sz">PY</small></a></li></ul>
 {h}
 <h3>Belgeler (sayfa olarak)</h3><ul class="files">

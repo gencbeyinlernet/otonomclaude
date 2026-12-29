@@ -370,30 +370,32 @@ Dikkat: En sık yapılan hata: Y sorusunu kaçırmak. Kaçırırsan kurulum sonr
 
 Neden: Kullanıcı adını otonom yapıyoruz çünkü bütün komutlar ve yarışma servisi bu adı kullanır. Farklı bir ad verirsen komutlar çalışmaz.
 
-### 3.9 Gerekli programları kur
-- Terminali aç: Ctrl + Alt + T. Aşağıdaki satırları sırayla kopyala, yapıştır, Enter'a bas. Şifre sorarsa yaz (yazarken görünmez).
+### 3.9 Gerekli programları kur (tek komutla, hata kontrollü)
+- Terminali aç: Ctrl + Alt + T. Aşağıdaki üç satırı sırayla yaz, her birinden sonra Enter'a bas. Şifre sorarsa yaz (yazarken görünmez). 2. satır 'already exists' derse kodlar zaten inmiş; 3. satıra geç.
+- Betik her adımı kontrol ederek yapar: internet var mı, sistem güncellemesi (7.2.1 → 7.2.2), paketler, Python kütüphaneleri, USB ve kamera izni, ModemManager, kodların indirilmesi, mpremote, güç modu ve kamera. Her adımın sonunda TAMAM, UYARI ya da HATA yazar.
+- Bu adımın yazdırılabilir hali: depoda docs/Jetson_Yazilim_Kurulumu.pdf (Word: .docx); İndir sayfasından da açılır.
+- Sonunda 'KURULUM BİTTİ, HATA YOK' yazınca sudo reboot ile yeniden başlat. HATA varsa ekrandaki HATA satırının fotoğrafını gönder. Yazılanların hepsi ~/kurulum_kaydi.txt dosyasına da kaydedilir.
 
-| Satır | Ne yapar |
+| Betiğin yaptığı | Neden |
 |---|---||
-| sudo apt update | Program listesini yeniler |
-| sudo apt install -y ... | Python kütüphanelerini (seri port, numpy, OpenCV), kamera aracını, git ve pipx'i kurar |
-| python3 -c "import ..." | Kütüphanelerin çalıştığını dener, OpenCV sürümünü yazar |
-| sudo usermod -aG dialout,video otonom | Kullanıcına Pico'nun seri portuna ve kameraya erişim izni verir |
-| sudo systemctl disable --now ModemManager | Pico'yu modem sanıp ona karışan programı kapatır |
-| git clone ... | Kodları ev klasörüne otonomclaude adıyla indirir |
+| apt update + dist-upgrade | Sistemi JetPack 7.2.2'ye yükseltir (NVIDIA'nın önerdiği yol) |
+| python3-serial, python3-numpy, python3-opencv, v4l-utils, git, pipx | Kodun kullandığı kütüphaneler ve araçlar. OpenCV zaten kuruluysa atlar |
+| python3 -c "import cv2, serial, numpy" | Kütüphanelerin çalıştığını dener |
+| usermod -aG dialout,video | Kullanıcına Pico'nun seri portuna ve kameraya izin |
+| ModemManager kapatılır | Pico'yu modem sanıp ona karışmasın |
+| git clone (varsa git pull) | Kodları ~/otonomclaude klasörüne indirir |
+| pipx install mpremote | Pico'yu Jetson'dan güncelleme aracı |
+| nvpmodel -q, v4l2-ctl | Güç modunu ve kamerayı kontrol eder |
 
 ```bash
-sudo apt update
-sudo apt install -y python3-serial python3-numpy python3-opencv v4l-utils git pipx
-python3 -c "import cv2, serial, numpy; print(cv2.__version__)"
-sudo usermod -aG dialout,video otonom
-sudo systemctl disable --now ModemManager
-cd ~ && git clone https://github.com/gencbeyinlernet/otonomclaude.git
+sudo apt update && sudo apt install -y git
+git clone https://github.com/gencbeyinlernet/otonomclaude.git ~/otonomclaude
+bash ~/otonomclaude/kod/jetson/kurulum.sh
 ```
 
-Neden: Aracın kodu Python ile yazıldı ve OpenCV (görüntü işleme), pyserial (Pico ile konuşma) ve numpy (hesap) kütüphanelerini kullanır. git, kodu GitHub'dan indirir.
+Neden: Komutları tek tek yazınca yazım hatası yapmak ve bir adımı atlamak kolaydır. Betik her adımı denetler, kurulu olanı atlar; ikinci kez çalıştırmak zararsızdır.
 
-Dikkat: 3. satır bir sürüm numarası yazmalı (ör. 4.x). 4. satırdan sonra oturumu kapatıp yeniden aç; yoksa Pico'ya erişim izni gelmez.
+Dikkat: Betiği sudo ile değil, düz bash ile çalıştır. Kodun kullandığı kütüphaneler yalnız bunlardır: PyTorch, YOLO, TensorRT gibi büyük paketleri kurma; gerekmez.
 
 ### 3.10 Hızı en yükseğe al
 - Ekranın üst çubuğundaki güç modu yazısına tıkla → Power Mode → MAXN SUPER.
@@ -1012,12 +1014,12 @@ Neden: Her seferinde tek sayıyı değiştirirsen neyin işe yaradığını anla
 
 ```bash
 cd ~/otonomclaude/kod/jetson
-sudo cp otonom.service /etc/systemd/system/
+sed "s#User=otonom#User=$USER#; s#/home/otonom#$HOME#" otonom.service | sudo tee /etc/systemd/system/otonom.service > /dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable otonom.service
 ```
 
-Neden: Yarışta ekran ve klavye yok. Bu ayar sayesinde ana şalteri açınca program kendiliğinden başlar, LED yanar, butona basınca araç hazır olur.
+Neden: İlk satır servis dosyasını senin kullanıcı adına ve ev klasörüne göre düzeltip yerine kopyalar; kullanıcı adın otonom olmasa da çalışır. Yarışta ekran ve klavye yok. Bu ayar sayesinde ana şalteri açınca program kendiliğinden başlar, LED yanar, butona basınca araç hazır olur.
 
 Dikkat: Kapatmak için: sudo systemctl disable --now otonom.service. Servis açıkken test_donanim.py ya da Thonny Pico'ya bağlanamaz; önce servisi durdur: sudo systemctl stop otonom.service
 
